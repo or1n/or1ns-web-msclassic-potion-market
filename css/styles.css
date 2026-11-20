@@ -285,7 +285,8 @@ td.is-good { font-weight: 900; color: var(--good) !important; background: var(--
 .filters { margin-top: 12px; }
 .filters-row { display: grid; gap: 10px 16px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; background: var(--panel); border: 1px solid var(--border); padding: 10px 12px; box-shadow: var(--shadow); }
 .rc { display: grid; gap: 4px; min-width: 0; }
-.rc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.rc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 6px; min-width: 0; }
+.rc-label { min-width: 0; max-width: 100%; }
 .rc-label { font-size: 0.74rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rc-readout { font-size: 0.78rem; font-variant-numeric: tabular-nums; color: var(--fg); white-space: nowrap; }
 .rc-track { position: relative; }

@@ -1,0 +1,16 @@
+{
+  "name": "msclassic-pot-checker",
+  "version": "0.4.0",
+  "description": "MapleStory Classic potion and food price checker: meso cost per HP and MP from imported meso.watch CSV exports.",
+  "author": "or1n",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/calc.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

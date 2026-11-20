@@ -1,0 +1,15 @@
+node_modules/
+.claude/
+*.log
+.DS_Store
+Thumbs.db
+# Personal imports and preferences stay on your machine unless you choose to commit them.
+data/imports/
+data/prefs.json
+
+data/profiles/
+data/scans/
+data/scripts/
+data/logs/
+data/history.json
+*.tmp

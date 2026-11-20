@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "snapshot": "2026-11-17",
+    "source": "meso.watch, user-exported CSV (Smart Scraper, personal use)",
+    "source_url": "https://meso.watch/",
+    "filter": "Potions and food with 5,000+ sales. Effects are NOT in the CSV and must be verified on meowdb before use.",
+    "note": "Typical price is the meso.watch typical range; not a guaranteed ask. Sales are the meso.watch sales count."
+  },
+  "items": [
+    { "name": "Red Potion", "typical": 40, "trend_24h": "+3%", "sales": 15964, "meowdb_id": 270, "effect": null, "status": "effect to verify" },
+    { "name": "Orange Potion", "typical": 139, "trend_24h": "0%", "sales": 30544, "meowdb_id": 271, "effect": null, "status": "effect to verify" },
+    { "name": "Blue Potion", "typical": 209, "trend_24h": "+1%", "sales": 15220, "meowdb_id": 273, "effect": null, "status": "effect to verify" },
+    { "name": "White Potion", "typical": 305, "trend_24h": "0%", "sales": 19467, "meowdb_id": 272, "effect": null, "status": "effect to verify" },
+    { "name": "Magic Potion", "typical": 299, "trend_24h": "0%", "sales": 11193, "meowdb_id": 0, "effect": null, "status": "effect to verify; id unknown" },
+    { "name": "Elixir", "typical": 800, "trend_24h": "0%", "sales": 13065, "meowdb_id": 274, "effect": null, "status": "effect to verify" },
+    { "name": "Pure Water", "typical": 850, "trend_24h": "0%", "sales": 24106, "meowdb_id": 0, "effect": null, "status": "effect to verify; id unknown" },
+    { "name": "Unagi", "typical": 550, "trend_24h": "0%", "sales": 20994, "meowdb_id": 0, "effect": null, "status": "food; effect to verify; id unknown" },
+    { "name": "Warrior Potion", "typical": 375, "trend_24h": "+1%", "sales": 5303, "meowdb_id": 0, "effect": null, "status": "likely a stat buff, not HP/MP; probably exclude" },
+    { "name": "Speed Potion", "typical": 300, "trend_24h": "0%", "sales": 7241, "meowdb_id": 0, "effect": null, "status": "likely a speed buff, not HP/MP; probably exclude" }
+  ],
+  "excluded_under_5000_sales": ["Lemon 1,745", "Cake 1,474", "Sniper Potion 1,985", "Mana Elixir 2,358", "Power Elixir 255", "Red Malady's Candy 3,568", "Blue Malady's Candy 3,465", "Green Malady's Candy 1,418", "Sap of Ancient Tree 3,972", "Drake's Blood 1,412"]
+}

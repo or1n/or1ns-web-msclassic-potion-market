@@ -1,0 +1,664 @@
+{
+  "Red Potion": {
+    "url": "https://ms-classic.com/items/red-potion",
+    "monsters": [
+      {
+        "monster": "Octopus Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/octopus",
+        "level": "12",
+        "drop_rate": "4.3% ( 23 kills counted)"
+      },
+      {
+        "monster": "Pig Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/pig",
+        "level": "7",
+        "drop_rate": "4.0% ( 249 kills counted)"
+      },
+      {
+        "monster": "Slime Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/slime",
+        "level": "6",
+        "drop_rate": "3.6% ( 769 kills counted)"
+      },
+      {
+        "monster": "Green Mushroom Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/green-mushroom",
+        "level": "14",
+        "drop_rate": "3.5% ( 620 kills counted)"
+      },
+      {
+        "monster": "Dark Stump Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/dark-stump",
+        "level": "11",
+        "drop_rate": "3.4% ( 118 kills counted)"
+      },
+      {
+        "monster": "Stump Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/stump",
+        "level": "5",
+        "drop_rate": "3.4% ( 207 kills counted)"
+      },
+      {
+        "monster": "Snail Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/snail",
+        "level": "1",
+        "drop_rate": "2.9% ( 103 kills counted)"
+      },
+      {
+        "monster": "Blue Snail Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/blue-snail",
+        "level": "2",
+        "drop_rate": "2.9% ( 105 kills counted)"
+      },
+      {
+        "monster": "Axe Stump Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/axe-stump",
+        "level": "17",
+        "drop_rate": "2.7% ( 37 kills counted)"
+      },
+      {
+        "monster": "Orange Mushroom Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/orange-mushroom",
+        "level": "8",
+        "drop_rate": "2.2% ( 184 kills counted)"
+      },
+      {
+        "monster": "Red Snail Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/red-snail",
+        "level": "4",
+        "drop_rate": "1.7% ( 181 kills counted)"
+      },
+      {
+        "monster": "Shroom",
+        "monster_url": "https://ms-classic.com/monsters/shroom",
+        "level": "3",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Ribbon Pig",
+        "monster_url": "https://ms-classic.com/monsters/ribbon-pig",
+        "level": "10",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Bubbling",
+        "monster_url": "https://ms-classic.com/monsters/bubbling",
+        "level": "15",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Ghost Stump",
+        "monster_url": "https://ms-classic.com/monsters/ghost-stump",
+        "level": "19",
+        "drop_rate": "4.0%"
+      }
+    ],
+    "monster_count": 15,
+    "note": null
+  },
+  "Orange Potion": {
+    "url": "https://ms-classic.com/items/orange-potion",
+    "monsters": [
+      {
+        "monster": "Stirge Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/stirge",
+        "level": "20",
+        "drop_rate": "10% ( 20 kills counted)"
+      },
+      {
+        "monster": "Evil Eye Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/evil-eye",
+        "level": "27",
+        "drop_rate": "6.6% ( 61 kills counted)"
+      },
+      {
+        "monster": "Horny Mushroom Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/horny-mushroom",
+        "level": "22",
+        "drop_rate": "2.5% ( 633 kills counted)"
+      },
+      {
+        "monster": "Blue Mushroom",
+        "monster_url": "https://ms-classic.com/monsters/blue-mushroom",
+        "level": "19",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Jr. Necki",
+        "monster_url": "https://ms-classic.com/monsters/jr-necki",
+        "level": "21",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Dark Axe Stump",
+        "monster_url": "https://ms-classic.com/monsters/dark-axe-stump",
+        "level": "23",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Zombie Mushroom",
+        "monster_url": "https://ms-classic.com/monsters/zombie-mushroom",
+        "level": "24",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Wild Boar",
+        "monster_url": "https://ms-classic.com/monsters/wild-boar",
+        "level": "25",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Wooden Mask",
+        "monster_url": "https://ms-classic.com/monsters/wooden-mask",
+        "level": "23",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Rocky Mask",
+        "monster_url": "https://ms-classic.com/monsters/rocky-mask",
+        "level": "24",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Stumpy",
+        "monster_url": "https://ms-classic.com/monsters/stumpy",
+        "level": "35",
+        "drop_rate": "4.0% × 1 – 4"
+      }
+    ],
+    "monster_count": 11,
+    "note": null
+  },
+  "White Potion": {
+    "url": "https://ms-classic.com/items/white-potion",
+    "monsters": [
+      {
+        "monster": "Iron Hog",
+        "monster_url": "https://ms-classic.com/monsters/iron-hog",
+        "level": "28",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Ligator",
+        "monster_url": "https://ms-classic.com/monsters/ligator",
+        "level": "31",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Fire Boar",
+        "monster_url": "https://ms-classic.com/monsters/fire-boar",
+        "level": "32",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Curse Eye",
+        "monster_url": "https://ms-classic.com/monsters/curse-eye",
+        "level": "33",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Jr. Wraith",
+        "monster_url": "https://ms-classic.com/monsters/jr-wraith",
+        "level": "34",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Lorang",
+        "monster_url": "https://ms-classic.com/monsters/lorang",
+        "level": "38",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Cold Eye",
+        "monster_url": "https://ms-classic.com/monsters/cold-eye",
+        "level": "40",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Zombie Lupin",
+        "monster_url": "https://ms-classic.com/monsters/zombie-lupin",
+        "level": "41",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Tortie",
+        "monster_url": "https://ms-classic.com/monsters/tortie",
+        "level": "46",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Wraith",
+        "monster_url": "https://ms-classic.com/monsters/wraith",
+        "level": "48",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Drake",
+        "monster_url": "https://ms-classic.com/monsters/drake",
+        "level": "50",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Croco",
+        "monster_url": "https://ms-classic.com/monsters/croco",
+        "level": "52",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Malady",
+        "monster_url": "https://ms-classic.com/monsters/malady",
+        "level": "55",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Skeledog",
+        "monster_url": "https://ms-classic.com/monsters/skeledog",
+        "level": "44",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Mummydog",
+        "monster_url": "https://ms-classic.com/monsters/mummydog",
+        "level": "47",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Officer Skeleton",
+        "monster_url": "https://ms-classic.com/monsters/officer-skeleton",
+        "level": "63",
+        "drop_rate": "4.0%"
+      }
+    ],
+    "monster_count": 16,
+    "note": null
+  },
+  "Blue Potion": {
+    "url": "https://ms-classic.com/items/blue-potion",
+    "monsters": [
+      {
+        "monster": "Green Mushroom Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/green-mushroom",
+        "level": "14",
+        "drop_rate": "0.97% ( 620 kills counted)"
+      },
+      {
+        "monster": "Horny Mushroom Confirmed in Classic",
+        "monster_url": "https://ms-classic.com/monsters/horny-mushroom",
+        "level": "22",
+        "drop_rate": "0.95% ( 633 kills counted)"
+      },
+      {
+        "monster": "Octopus",
+        "monster_url": "https://ms-classic.com/monsters/octopus",
+        "level": "12",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Bubbling",
+        "monster_url": "https://ms-classic.com/monsters/bubbling",
+        "level": "15",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Axe Stump",
+        "monster_url": "https://ms-classic.com/monsters/axe-stump",
+        "level": "17",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Blue Mushroom",
+        "monster_url": "https://ms-classic.com/monsters/blue-mushroom",
+        "level": "19",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Stirge",
+        "monster_url": "https://ms-classic.com/monsters/stirge",
+        "level": "20",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Dark Axe Stump",
+        "monster_url": "https://ms-classic.com/monsters/dark-axe-stump",
+        "level": "23",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Zombie Mushroom",
+        "monster_url": "https://ms-classic.com/monsters/zombie-mushroom",
+        "level": "24",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Wild Boar",
+        "monster_url": "https://ms-classic.com/monsters/wild-boar",
+        "level": "25",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Evil Eye",
+        "monster_url": "https://ms-classic.com/monsters/evil-eye",
+        "level": "27",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Iron Hog",
+        "monster_url": "https://ms-classic.com/monsters/iron-hog",
+        "level": "28",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Ligator",
+        "monster_url": "https://ms-classic.com/monsters/ligator",
+        "level": "31",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Fire Boar",
+        "monster_url": "https://ms-classic.com/monsters/fire-boar",
+        "level": "32",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Curse Eye",
+        "monster_url": "https://ms-classic.com/monsters/curse-eye",
+        "level": "33",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Lupin",
+        "monster_url": "https://ms-classic.com/monsters/lupin",
+        "level": "37",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Lorang",
+        "monster_url": "https://ms-classic.com/monsters/lorang",
+        "level": "38",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Cold Eye",
+        "monster_url": "https://ms-classic.com/monsters/cold-eye",
+        "level": "40",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Zombie Lupin",
+        "monster_url": "https://ms-classic.com/monsters/zombie-lupin",
+        "level": "41",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Ghost Stump",
+        "monster_url": "https://ms-classic.com/monsters/ghost-stump",
+        "level": "19",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Tortie",
+        "monster_url": "https://ms-classic.com/monsters/tortie",
+        "level": "46",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Wooden Mask",
+        "monster_url": "https://ms-classic.com/monsters/wooden-mask",
+        "level": "23",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Wraith",
+        "monster_url": "https://ms-classic.com/monsters/wraith",
+        "level": "48",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Clang",
+        "monster_url": "https://ms-classic.com/monsters/clang",
+        "level": "49",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Croco",
+        "monster_url": "https://ms-classic.com/monsters/croco",
+        "level": "52",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Malady",
+        "monster_url": "https://ms-classic.com/monsters/malady",
+        "level": "55",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Stone Golem",
+        "monster_url": "https://ms-classic.com/monsters/stone-golem",
+        "level": "56",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Dark Stone Golem",
+        "monster_url": "https://ms-classic.com/monsters/dark-stone-golem",
+        "level": "58",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Rocky Mask",
+        "monster_url": "https://ms-classic.com/monsters/rocky-mask",
+        "level": "24",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Skeledog",
+        "monster_url": "https://ms-classic.com/monsters/skeledog",
+        "level": "44",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Mummydog",
+        "monster_url": "https://ms-classic.com/monsters/mummydog",
+        "level": "47",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Skeleton Soldier",
+        "monster_url": "https://ms-classic.com/monsters/skeleton-soldier",
+        "level": "57",
+        "drop_rate": "4.0%"
+      },
+      {
+        "monster": "Stumpy",
+        "monster_url": "https://ms-classic.com/monsters/stumpy",
+        "level": "35",
+        "drop_rate": "4.0% × 1 – 4"
+      }
+    ],
+    "monster_count": 33,
+    "note": null
+  },
+  "Lemon": {
+    "url": "https://ms-classic.com/items/lemon",
+    "monsters": [
+      {
+        "monster": "Stirge",
+        "monster_url": "https://ms-classic.com/monsters/stirge",
+        "level": "20",
+        "drop_rate": "0.30%"
+      }
+    ],
+    "monster_count": 1,
+    "note": null
+  },
+  "Orange": {
+    "url": "https://ms-classic.com/items/orange",
+    "monsters": [
+      {
+        "monster": "Jr. Necki",
+        "monster_url": "https://ms-classic.com/monsters/jr-necki",
+        "level": "21",
+        "drop_rate": "0.30%"
+      }
+    ],
+    "monster_count": 1,
+    "note": null
+  },
+  "Green Apple": {
+    "url": "https://ms-classic.com/items/green-apple",
+    "monsters": [
+      {
+        "monster": "Mano",
+        "monster_url": "https://ms-classic.com/monsters/mano",
+        "level": "20",
+        "drop_rate": "0.30% × 1 – 4"
+      }
+    ],
+    "monster_count": 1,
+    "note": null
+  },
+  "Apple": {
+    "url": "https://ms-classic.com/items/apple",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Egg": {
+    "url": "https://ms-classic.com/items/egg",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Meat": {
+    "url": "https://ms-classic.com/items/meat",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Fried Chicken": {
+    "url": "https://ms-classic.com/items/fried-chicken",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Dried Squid": {
+    "url": "https://ms-classic.com/items/dried-squid",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Hot Dog": {
+    "url": "https://ms-classic.com/items/hot-dog",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Ice Cream Pop": {
+    "url": "https://ms-classic.com/items/ice-cream-pop",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Unagi": {
+    "url": "https://ms-classic.com/items/unagi",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Salad": {
+    "url": "https://ms-classic.com/items/salad",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Red Bean Sundae": {
+    "url": "https://ms-classic.com/items/red-bean-sundae",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Pure Water": {
+    "url": "https://ms-classic.com/items/pure-water",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Red Malady's Candy": {
+    "url": "https://ms-classic.com/items/red-maladys-candy",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Blue Malady's Candy": {
+    "url": "https://ms-classic.com/items/blue-maladys-candy",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Fat Sausage": {
+    "url": "https://ms-classic.com/items/fat-sausage",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Hamburger": {
+    "url": "https://ms-classic.com/items/hamburger",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Hot Dog Supreme": {
+    "url": "https://ms-classic.com/items/hot-dog-supreme",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Melting Cheese": {
+    "url": "https://ms-classic.com/items/melting-cheese",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Pizza": {
+    "url": "https://ms-classic.com/items/pizza",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Reindeer Milk": {
+    "url": "https://ms-classic.com/items/reindeer-milk",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Grape Juice": {
+    "url": "https://ms-classic.com/items/grape-juice",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Orange Juice": {
+    "url": "https://ms-classic.com/items/orange-juice",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  },
+  "Sunrise Dew": {
+    "url": "https://ms-classic.com/items/sunrise-dew",
+    "monsters": [
+      {
+        "monster": "Mano",
+        "monster_url": "https://ms-classic.com/monsters/mano",
+        "level": "20",
+        "drop_rate": "0.30% × 1 – 4"
+      }
+    ],
+    "monster_count": 1,
+    "note": null
+  },
+  "Sunset Dew": {
+    "url": "https://ms-classic.com/items/sunset-dew",
+    "monsters": [],
+    "monster_count": 0,
+    "note": "No drop table on page"
+  }
+}

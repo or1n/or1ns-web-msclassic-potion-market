@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MapleStory Classic potion and food price checker: meso cost per HP and MP, from imported market snapshots.">
+<title>MSClassic Pot Price Checker</title>
+<link rel="stylesheet" href="/shared/design/tokens.css">
+<link rel="stylesheet" href="/shared/design/base.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="frame">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div>
+        <h1>MSClassic Pot Checker</h1>
+        <p class="subtitle">Meso per HP and MP</p>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab is-active" data-view="ranking" data-rank="HP" type="button" role="tab" aria-selected="true" aria-label="Best HP" title="Best HP">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.5C11.8 6.2 13.3 5 15.4 5 19 5 21.1 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>
+      </button>
+      <button class="tab" data-view="ranking" data-rank="MP" type="button" role="tab" aria-selected="false" aria-label="Best MP" title="Best MP">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-3.5 4.6-6 8.2-6 11.5A6 6 0 0 0 12 20a6 6 0 0 0 6-6.5C18 10.2 15.5 6.6 12 2z"/></svg>
+      </button>
+      <button class="tab" data-view="items" type="button" role="tab" aria-selected="false" aria-label="All items" title="All items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v4H4zM10 5h10v4H10zM4 11h4v4H4zM10 11h10v4H10zM4 17h4v4H4zM10 17h10v4H10z"/></svg>
+      </button>
+      <button class="tab" data-view="hidden" type="button" role="tab" aria-selected="false" aria-label="Hidden items" title="Hidden items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </button>
+      <button class="tab" data-view="history" type="button" role="tab" aria-selected="false" aria-label="Price history" title="Price history">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18v2H3zM5 16l4-5 3 3 6-8 1.5 1.1L13 16l-3-3-3.2 4.1z"/></svg>
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle light or dark mode" title="Toggle light or dark mode">
+        <span id="theme-icon" aria-hidden="true">☾</span>
+      </button>
+      <label class="btn btn-primary" for="csv">Import CSV</label>
+      <input id="csv" type="file" accept=".csv,text/csv" hidden>
+    </div>
+  </header>
+
+  <div class="infobar" role="status" aria-live="polite">
+    <span id="lastimport-text">No CSV imported yet.</span>
+    <span id="status" class="status"></span>
+    <span id="verified-text" class="muted"></span>
+    <span id="save-mode" class="muted"></span>
+  </div>
+
+  <section class="filters" aria-label="Filters">
+    <div id="filters" class="filters-row"></div>
+  </section>
+
+  <main>
+    <section id="view-ranking" class="view is-active" aria-label="Best value">
+      <div class="cards" id="best-cards"></div>
+      <div id="ranking" class="rank-list" aria-live="polite"></div>
+    </section>
+
+    <section id="view-items" class="view" aria-label="All items">
+      <div class="rank-head">
+        <div class="seg" role="group" aria-label="Show items">
+          <button class="seg-btn tf-btn is-active" data-filter="all" type="button" aria-pressed="true">Both</button>
+          <button class="seg-btn tf-btn seg-hp" data-filter="HP" type="button" aria-pressed="false">HP</button>
+          <button class="seg-btn tf-btn seg-mp" data-filter="MP" type="button" aria-pressed="false">MP</button>
+        </div>
+        <span class="small muted" id="items-count"></span>
+        <p class="small muted" id="baseline-note"></p>
+      </div>
+      <div class="table-wrap" id="items-table"></div>
+    </section>
+
+    <section id="view-hidden" class="view" aria-label="Hidden items">
+      <p class="small muted">Hidden items are kept in the data. Click Unhide to bring one back.</p>
+      <div class="table-wrap" id="hidden-table"></div>
+    </section>
+
+    <section id="view-history" class="view" aria-label="Price history">
+      <div class="panel">
+        <div class="tile-head">
+          <h2>Price history</h2>
+          <div class="row-gap">
+            <select id="history-item" class="select" aria-label="Item"></select>
+            <button id="export" class="btn btn-ghost" type="button">Export JSON</button>
+            <button id="clear" class="btn btn-ghost" type="button">Clear</button>
+          </div>
+        </div>
+        <div id="chart"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <p class="small strong">Data sources</p>
+        <ul id="sources" class="sources">
+          <li><a href="https://ms-classic.com/" target="_blank" rel="noopener">MS-Classic</a> · stats, icons, descriptions, NPC shops, drop tables, events</li>
+          <li><a href="https://meso.watch/" target="_blank" rel="noopener">MesoWatch</a> · free-market CSV export (you import it)</li>
+          <li><a href="https://meowdb.com/msclassic" target="_blank" rel="noopener">NiaDB / meowdb.com</a> · item IDs</li>
+          <li><a href="https://msclassic.wiki/" target="_blank" rel="noopener">MapleClassic Wiki</a> · shop records (CC BY-NC-SA)</li>
+          <li><a href="https://github.com/zaytri/maplestory-cursors" target="_blank" rel="noopener">zaytri</a> · cursor set (maplestory-cursors)</li>
+        </ul>
+      </div>
+      <div class="credit">
+        <p class="small strong">Created by or1n</p>
+        <a class="gh-link" href="https://github.com/or1n" target="_blank" rel="noopener" aria-label="GitHub profile of or1n">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.150 0 3.08-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>github.com/or1n</span>
+        </a>
+      </div>
+    </div>
+    <p class="small muted disclaimer">Not affiliated with Nexon. MapleStory is a trademark of Nexon Corporation. Prices come from your imported CSV and can change at any time.</p>
+  </footer>
+</div>
+
+<script type="module" src="js/app.js?v=13"></script>
+</body>
+</html>

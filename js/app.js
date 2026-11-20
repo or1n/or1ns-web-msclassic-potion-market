@@ -8,6 +8,9 @@ import { initTheme, initTabs, rangeControl, esc } from "/shared/js/ui.mjs";
 import { initTooltips } from "/shared/js/tooltip.mjs";
 import { initFeedback, toast, withBusy, flash } from "/shared/js/feedback.mjs";
 import { ask } from "/shared/js/dialog.mjs";
+import { initMapleCursor } from "./cursor.js";
+
+initMapleCursor();
 
 const $ = (id) => document.getElementById(id);
 const state = {

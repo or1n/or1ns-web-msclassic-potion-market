@@ -5,7 +5,7 @@
   --cursor: url("../assets/cursor/zaytri/point.cur"), default;
   --cursor-hand: url("../assets/cursor/zaytri/point_click.cur"), pointer;
   --cursor-grab: url("../assets/cursor/zaytri/grab.cur"), grab;
-  --cursor-busy: url("../assets/cursor/zaytri/meso_coin_gold.ani"), progress;
+  --cursor-busy: url("../assets/cursor/frames/meso_coin_gold_00.png") 12 12, progress;
 }
 :root[data-theme="dark"] {
   --bg: #1b1d21; --bg-2: #22252b; --panel: #2a2e35; --panel-2: #323740; --border: #3d434d;
@@ -30,6 +30,12 @@ a, button, label, select, .tab, .rank-row, .act-btn, .gh-link, .seg__btn { curso
 input, select { cursor: var(--cursor); }
 input[type="range"] { cursor: var(--cursor-grab); }
 html[data-loading], [aria-busy="true"] { cursor: var(--cursor-busy); }
+
+/* The animated MapleStory cursor (js/cursor.js) replaces the system one; text fields keep the text cursor. */
+html.has-ms-cursor, html.has-ms-cursor * { cursor: none !important; }
+html.has-ms-cursor :is(input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="file"]), textarea) { cursor: text !important; }
+.ms-cursor { position: fixed; top: 0; left: 0; z-index: 2147483647; pointer-events: none; will-change: transform; contain: layout paint size; width: 48px; height: 48px; }
+.ms-cursor img { display: block; width: 48px; height: 48px; image-rendering: pixelated; user-select: none; }
 
 #theme-icon { line-height: 1; }
 .view { display: none; }

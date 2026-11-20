@@ -38,6 +38,7 @@ pots/
 │   ├── csv.js          Parser for meso.watch exports
 │   ├── prefs.js        Hide and unhide choices
 │   ├── history.js      Imported snapshots (server or browser)
+│   ├── cursor.js       Animated MapleStory cursor: click, drag, scroll, busy, link and locked states
 │   ├── chart.js        Dependency-free SVG price chart
 │   └── data.js         Loads data/items.json
 ├── data/
@@ -48,7 +49,8 @@ pots/
 │   └── raw/            Scraping intermediates, kept for reference
 ├── assets/
 │   ├── icons/          Item icons (from ms-classic)
-│   └── cursor/zaytri/  Cursors by zaytri (credited in CREDITS.md)
+│   └── cursor/zaytri/  Cursors by zaytri (credited in CREDITS.md); frames/ holds them as PNG frames
+│                       (rebuild with: node scripts/build-cursors.mjs)
 ├── tests/              Unit tests (npm test)
 ├── docs/               Roadmap and suggestions
 ├── LICENSE             Attribution license

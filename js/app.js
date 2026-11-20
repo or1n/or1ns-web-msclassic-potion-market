@@ -2,9 +2,12 @@ import { loadItems } from "./data.js";
 import { mergeAll, enrich, buildSnapshot, BASELINE, GOOD_BELOW } from "./model.js";
 import { addSnapshot, latestSnapshot, priceHistory, exportJson, clearHistory, listSnapshots, initHistory, storageMode } from "./history.js";
 import { initPrefs, isHidden, hideItem, unhideItem, prefsMode } from "./prefs.js";
-import { rangeControl } from "./filters.js";
 import { renderBest, renderRanking, renderItemsTable, renderHistoryOptions, ageText } from "./ui.js";
 import { renderLineChart } from "./chart.js";
+import { initTheme, initTabs, rangeControl, esc } from "/shared/js/ui.mjs";
+import { initTooltips } from "/shared/js/tooltip.mjs";
+import { initFeedback, toast, withBusy, flash } from "/shared/js/feedback.mjs";
+import { ask } from "/shared/js/dialog.mjs";
 
 const $ = (id) => document.getElementById(id);
 const state = {
@@ -18,28 +21,20 @@ const state = {
 };
 const controls = {};
 
-// ---- theme -------------------------------------------------------------
-function applyTheme(t) {
-  document.documentElement.dataset.theme = t;
-  $("theme-icon").textContent = t === "dark" ? "☾" : "☀";
-  try { localStorage.setItem("msclassic.theme", t); } catch { /* storage blocked */ }
-}
-applyTheme((() => { try { return localStorage.getItem("msclassic.theme") || "dark"; } catch { return "dark"; } })());
-$("theme-btn").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+// ---- shared look: theme, tooltips, messages ------------------------------
+initFeedback();
+initTooltips();
+initTheme({ button: $("theme-btn"), icon: $("theme-icon"), key: "msclassic.theme" });
 
-// ---- views (icon tabs, centred in the frame) ----------------------------
-function setView(v, rank) {
+// ---- views (icon tabs, centred in the frame; arrow keys move between them) ----
+function setView(tabView) {
+  const [v, rank] = tabView.split("-");
   state.view = v;
   if (rank) state.rank = rank;
   document.querySelectorAll(".view").forEach((el) => el.classList.toggle("is-active", el.id === `view-${v}`));
-  document.querySelectorAll(".tab").forEach((b) => {
-    const on = b.dataset.view === v && (!b.dataset.rank || b.dataset.rank === state.rank);
-    b.classList.toggle("is-active", on);
-    b.setAttribute("aria-selected", String(on));
-  });
   refresh();
 }
-document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view, b.dataset.rank)));
+initTabs($("tabs"), (view) => setView(view));
 
 // ---- filters -----------------------------------------------------------
 function buildFilters() {
@@ -92,11 +87,6 @@ function refresh() {
     .map((r) => ({ ...r, lowVolume: (r.market?.sales ?? 0) < 5000 }));
   renderBest($("best-cards"), ranked, state.rank);
   renderRanking($("ranking"), ranked.filter((r) => r.type === state.rank).sort((a, b) => a.mktPerPt - b.mktPerPt), state.rank, state.selectedId);
-  document.querySelectorAll(".seg-btn[data-rank]").forEach((b) => {
-    const on = b.dataset.rank === state.rank;
-    b.classList.toggle("is-active", on);
-    b.setAttribute("aria-selected", String(on));
-  });
 
   // All items (filtered by HP/MP/Both and the range filters)
   renderItemsTable($("items-table"), visible.filter(passes), { filter: state.tableFilter, action: "hide" });
@@ -137,7 +127,7 @@ function renderSourcesFrom(meta) {
   const el = $("sources");
   if (!el || !meta?.sources) return;
   el.innerHTML = meta.sources
-    .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a> · ${s.used_for}</li>`)
+    .map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> · ${esc(s.used_for)}</li>`)
     .join("");
 }
 
@@ -145,14 +135,20 @@ function renderSourcesFrom(meta) {
 $("csv").addEventListener("change", async (e) => {
   const file = e.target.files?.[0];
   if (!file) return;
+  const label = document.querySelector('label[for="csv"]');
+  label.setAttribute("aria-busy", "true");
   try {
     const text = await file.text();
     const snap = buildSnapshot(text, state.reference, new Date());
     if (!snap.items.length) throw new Error("No reference items were found in this CSV.");
     await addSnapshot(snap, text);
     $("status").textContent = `Imported ${snap.items.length} items.`;
+    toast(`Imported ${snap.items.length} items from ${file.name}.`, { tone: "good" });
   } catch (err) {
     $("status").textContent = err.message;
+    toast(`Import failed: ${err.message}`, { tone: "bad" });
+  } finally {
+    label.removeAttribute("aria-busy");
   }
   e.target.value = "";
   refresh();
@@ -188,11 +184,18 @@ $("export").addEventListener("click", () => {
   a.download = "msclassic-price-history.json";
   a.click();
   URL.revokeObjectURL(a.href);
+  flash($("export"), "Downloaded");
 });
 
 $("clear").addEventListener("click", async () => {
-  if (!confirm("Delete all saved price snapshots?")) return;
-  await clearHistory();
+  const yes = await ask({
+    title: "Delete all saved price snapshots?",
+    text: "The price history and every imported CSV snapshot are removed. Export JSON first if you want a copy.",
+    ok: "Delete history", tone: "danger",
+  });
+  if (!yes) return;
+  await withBusy($("clear"), "Deleting…", () => clearHistory());
+  toast("Price history deleted.", { tone: "good" });
   refresh();
 });
 

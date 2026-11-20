@@ -29,14 +29,13 @@ pots/
 ├── server.mjs          Local server: serves the app and saves data/ (no dependencies)
 ├── package.json        npm scripts: start, test
 ├── css/
-│   └── styles.css      Theme tokens, light and dark, layout, table
+│   └── styles.css      App-only styles (MapleStory colours over the shared tokens, cards, items table, cursors)
 ├── js/
-│   ├── app.js          Wiring: state, events, 60-second refresh
+│   ├── app.js          Wiring: state, events, 60-second refresh (theme, tabs, sliders, tooltips, messages, dialog from shared/js)
 │   ├── ui.js           Render functions (tables, cards, ranking, age text)
 │   ├── model.js        Joins CSV with reference data; ratios and thresholds
 │   ├── calc.js         Pure price maths (meso per point)
 │   ├── csv.js          Parser for meso.watch exports
-│   ├── filters.js      Slider and number range controls
 │   ├── prefs.js        Hide and unhide choices
 │   ├── history.js      Imported snapshots (server or browser)
 │   ├── chart.js        Dependency-free SVG price chart

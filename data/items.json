@@ -1435,9 +1435,9 @@
       "description": "Definitely lets you forget about the hot, hot summer. Restores around 1,500 MP.",
       "ms_classic_id": "02020013",
       "sold_by": [],
-      "how_to_get": "No confirmed source on ms-classic yet. If you've seen it drop, it's probably a rare equipment drop; we'll add the monster as soon as it's confirmed. Similar items Item Level Key stat Red Potion — — Orange Potion — — White Potion — — Blue Potion — — Elixir — —…",
-      "hidden": true,
-      "hidden_reason": "No NPC shop and no event on ms-classic; not confirmed available in game yet.",
+      "how_to_get": "Confirmed: a Grand Launch event reward (Oct 21, 2026), given as a stack of 30 (MapleStory Classic World Grand Launch release notes; ms-classic's GM events guide lists Red Bean Sundae x30 among the rewards). Those stacks are what is traded in the Free Market now. No NPC shop or monster drop is confirmed yet; a Florina Road shop (Valen) and Magic Box drops are only player reports.",
+      "obtain_sources": ["https://metaroad.gg/maplestory-classic/news/maplestory-classic-world-grand-launch-release-notes", "https://ms-classic.com/news/gm-events-schedule"],
+      "hidden": false,
       "drops": {
         "count": 0,
         "monsters": [],

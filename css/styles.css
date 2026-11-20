@@ -153,9 +153,21 @@ td.is-good { font-weight: 900; color: var(--good) !important; background: var(--
 .history-tile { margin-top: var(--space-3); }
 .chart { width: 100%; height: auto; }
 .chart .axis { stroke: var(--border); }
+.chart .grid { stroke: var(--border); stroke-dasharray: 2 4; opacity: 0.6; }
 .chart .tick { fill: var(--muted); font-size: 12px; }
-.chart .line { fill: none; stroke: var(--gold); stroke-width: 2.5; }
-.chart .dots circle { fill: var(--gold); }
+.chart .line { fill: none; stroke: var(--c, var(--gold)); stroke-width: 2.5; }
+.chart .dots circle { fill: var(--c, var(--gold)); }
+.chart .s-median-hp .line, .chart .s-median-mp .line { stroke-dasharray: 6 4; stroke-width: 2; }
+.s-best-hp, .s-median-hp { --c: var(--hp); }
+.s-best-mp, .s-median-mp { --c: var(--mp); }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0 0 6px; padding: 0; font-size: 0.8rem; color: var(--muted); }
+.chart-legend .swatch { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--c, var(--gold)); margin-right: 6px; vertical-align: middle; }
+.chart-legend :is(.s-median-hp, .s-median-mp) .swatch { border-top-style: dashed; }
+.history-table { margin-top: var(--space-3); box-shadow: none; }
+.history-table:empty { display: none; }
+.trend-table td { white-space: nowrap; }
+.chg-down { color: var(--good); font-weight: 800; }
+.chg-up { color: var(--hp); font-weight: 800; }
 
 @media (max-width: 760px) {
   .topbar { grid-template-columns: 1fr; }

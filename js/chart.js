@@ -1,33 +1,57 @@
-// Dependency-free SVG line chart for price history.
+// Dependency-free SVG line chart: one or more series over time, with dated ticks, a legend and a tooltip per point.
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const day = (t) => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+const when = (t) => new Date(t).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
-export function renderLineChart(el, points, { label = "Meso" } = {}) {
-  if (!points.length) {
-    el.innerHTML = `<p class="empty">No history yet. Import a CSV to start a price history.</p>`;
-    return;
-  }
-  if (points.length === 1) {
-    const p = points[0];
-    el.innerHTML = `<p class="empty">One snapshot so far: ${p.typical.toLocaleString("en-US")} ${esc(label)} at ${new Date(p.taken_at).toLocaleString()}. Import again later to see a trend.</p>`;
-    return;
-  }
-  const W = 640, H = 220, pad = { t: 16, r: 16, b: 28, l: 52 };
-  const xs = points.map((p) => new Date(p.taken_at).getTime());
-  const ys = points.map((p) => p.typical);
-  const x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1;
-  const yMin = Math.min(...ys), yMax = Math.max(...ys);
-  const yLo = yMin === yMax ? yMin * 0.9 : yMin;
-  const yHi = yMin === yMax ? yMax * 1.1 : yMax;
-  const sx = (x) => pad.l + ((x - x0) / (x1 - x0 || 1)) * (W - pad.l - pad.r);
-  const sy = (y) => pad.t + (1 - (y - yLo) / (yHi - yLo || 1)) * (H - pad.t - pad.b);
-  const path = points.map((p, i) => `${i ? "L" : "M"}${sx(xs[i]).toFixed(1)},${sy(p.typical).toFixed(1)}`).join(" ");
-  const dots = points.map((p, i) => `<circle cx="${sx(xs[i]).toFixed(1)}" cy="${sy(p.typical).toFixed(1)}" r="3.5"><title>${esc(new Date(p.taken_at).toLocaleString())}: ${p.typical.toLocaleString("en-US")}</title></circle>`).join("");
-  el.innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)} price history" class="chart">
-      <line x1="${pad.l}" x2="${W - pad.r}" y1="${sy(yLo)}" y2="${sy(yLo)}" class="axis"/>
-      <text x="${pad.l - 8}" y="${sy(yHi) + 4}" class="tick" text-anchor="end">${Math.round(yHi).toLocaleString("en-US")}</text>
-      <text x="${pad.l - 8}" y="${sy(yLo) + 4}" class="tick" text-anchor="end">${Math.round(yLo).toLocaleString("en-US")}</text>
-      <path d="${path}" class="line"/>
-      <g class="dots">${dots}</g>
-    </svg>`;
+/** Nice round tick values between lo and hi. */
+function ticks(lo, hi, n = 4) {
+  const span = hi - lo || Math.abs(hi) || 1;
+  const raw = span / n;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) || raw;
+  const out = [];
+  for (let v = Math.floor(lo / step) * step; v <= hi + step * 0.001; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+
+/**
+ * series: [{ key, name, cls, points: [{ t, y, note }] }]; opts: { unit, digits, empty }
+ * Series keep their colour by cls (css/styles.css .chart .s-*).
+ */
+export function renderSeriesChart(el, series, { unit = "", digits = 2, empty = "No history yet. Import a CSV to start a price history." } = {}) {
+  const all = series.flatMap((s) => s.points);
+  if (!all.length) { el.innerHTML = `<p class="empty">${esc(empty)}</p>`; return; }
+  const W = 1200, H = 300, pad = { t: 14, r: 24, b: 30, l: 60 };
+  const ts = all.map((p) => p.t);
+  let x0 = Math.min(...ts), x1 = Math.max(...ts);
+  if (x0 === x1) { x0 -= 12 * 3600e3; x1 += 12 * 3600e3; }
+  const ys = all.map((p) => p.y);
+  let lo = Math.min(...ys), hi = Math.max(...ys);
+  if (lo === hi) { lo *= 0.9; hi *= 1.1; }
+  lo = Math.max(0, lo - (hi - lo) * 0.1);
+  hi += (hi - lo) * 0.1;
+  const yt = ticks(lo, hi);
+  lo = Math.min(lo, yt[0]); hi = Math.max(hi, yt[yt.length - 1]);
+  const sx = (t) => pad.l + ((t - x0) / (x1 - x0)) * (W - pad.l - pad.r);
+  const sy = (y) => pad.t + (1 - (y - lo) / (hi - lo || 1)) * (H - pad.t - pad.b);
+  const fmt = (y) => y.toLocaleString("en-US", { maximumFractionDigits: digits });
+  const xTicks = [...new Set(ts)].sort((a, b) => a - b);
+  const xShown = xTicks.length <= 6 ? xTicks : xTicks.filter((_, i) => i % Math.ceil(xTicks.length / 6) === 0);
+
+  const grid = yt.map((v) => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" class="grid"/>
+    <text x="${pad.l - 8}" y="${(sy(v) + 4).toFixed(1)}" class="tick" text-anchor="end">${fmt(v)}</text>`).join("");
+  const xs = xShown.map((t) => `<text x="${sx(t).toFixed(1)}" y="${H - 8}" class="tick" text-anchor="middle">${esc(day(t))}</text>`).join("");
+  const lines = series.map((s) => {
+    const d = s.points.map((p, i) => `${i ? "L" : "M"}${sx(p.t).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+    const dots = s.points.map((p) => `<circle cx="${sx(p.t).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="4"><title>${esc(s.name)} · ${esc(when(p.t))}: ${fmt(p.y)} ${esc(unit)}${p.note ? ` (${esc(p.note)})` : ""}</title></circle>`).join("");
+    return `<g class="series ${esc(s.cls || "")}"><path d="${d}" class="line"/><g class="dots">${dots}</g></g>`;
+  }).join("");
+  const legend = series.length > 1
+    ? `<ul class="chart-legend">${series.map((s) => `<li class="${esc(s.cls || "")}"><span class="swatch" aria-hidden="true"></span>${esc(s.name)}</li>`).join("")}</ul>`
+    : "";
+  const note = xTicks.length === 1 ? `<p class="small muted">One import so far. Import again later to see a trend.</p>` : "";
+  el.innerHTML = `${legend}
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Price history in ${esc(unit)}" class="chart">
+      ${grid}<line x1="${pad.l}" x2="${W - pad.r}" y1="${sy(lo).toFixed(1)}" y2="${sy(lo).toFixed(1)}" class="axis"/>${xs}${lines}
+    </svg>${note}`;
 }

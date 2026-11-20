@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { costPerPoint, rankRows, cheapestByType } from "../js/calc.js";
 import { parseNumber, parseCsv, splitCsvLine } from "../js/csv.js";
-import { matchReferenceName, buildSnapshot, mergeForRanking } from "../js/model.js";
+import { matchReferenceName, buildSnapshot, mergeForRanking, mergeAll, enrich, suspectReason } from "../js/model.js";
+import { moments, itemTrend, groupTrend } from "../js/trends.js";
 
 const ref = JSON.parse(await readFile(new URL("../data/items.json", import.meta.url), "utf8")).items;
 const csv = await readFile(new URL("./fixture.csv", import.meta.url), "utf8");
@@ -77,5 +78,35 @@ assert.equal(cfBy["Pure Water"].sales, 13944);
 assert.ok(!("Orange" in cfBy), "cozy.markets' \"OOrange\" is not guessed to be Orange");
 assert.equal(snap.source, "meso.watch");
 assert.throws(() => buildSnapshot('"Name","Price"\n"Red Potion","40"', ref), /not a meso\.watch or cozy\.markets export/);
+
+// Prices far above an item's worth do not count (Apple "sold" for 50,000 while the NPC sells it for 20)
+const apple = ref.find((r) => r.name === "Apple");
+const meat = ref.find((r) => r.name === "Meat");
+assert.match(suspectReason(apple, 50000), /NPC price/);
+assert.equal(suspectReason(apple, 10), null);
+assert.equal(suspectReason(meat, 71), null);
+assert.match(suspectReason(ref.find((r) => r.name === "Green Apple"), 57500), /baseline/);
+const appleRow = enrich(mergeAll(ref, cf).find((r) => r.name === "Apple"));
+assert.ok(appleRow.market.suspect, "Apple at 50,000 is marked");
+assert.equal(appleRow.mktPerPt, null, "and left out of meso per point");
+
+// History: imports minutes apart are one moment; groups compare meso per point; suspect prices never count
+const t = (iso, src, items) => ({ taken_at: iso, source: src, items });
+const hist = [
+  t("2026-11-17T20:54:47.955Z", "meso.watch", [{ name: "Apple", typical: 10, sales: 8 }, { name: "Meat", typical: 75, sales: 904 }, { name: "Red Potion", typical: 40, sales: 15964 }]),
+  t("2026-11-20T23:38:52.278Z", "cozy.markets", [{ name: "Red Potion", typical: 39, sales: 11844 }]),
+  t("2026-11-20T23:38:52.279Z", "cozy.markets", [{ name: "Apple", typical: 50000, sales: 13 }, { name: "Meat", typical: 71, sales: 511 }]),
+];
+assert.equal(moments(hist).length, 2);
+const appleTrend = itemTrend(apple, hist);
+assert.equal(appleTrend.length, 2);
+assert.ok(appleTrend[1].suspect && appleTrend[1].perPt == null);
+const hpTrend = groupTrend(ref, hist, "HP");
+const bestHp = hpTrend.series.find((s) => s.key === "best-HP");
+assert.equal(bestHp.points.length, 2);
+assert.ok(hpTrend.series.every((s) => s.points.every((p) => p.y < 1)), "the 50,000 Apple never becomes the cheapest or the median");
+assert.equal(hpTrend.rows.find((r) => r.ref.name === "Apple").points.length, 1, "only the counted Apple price");
+const meatRow = hpTrend.rows.find((r) => r.ref.name === "Meat");
+assert.ok(Math.abs(meatRow.last - 71 / 160) < 1e-9);
 
 console.log("tests passed");

@@ -63,6 +63,7 @@ export function mergeForRanking(referenceItems, snapshot, { minSales = 5000 } = 
     if (!snap || snap.typical == null) continue;
     if (snap.sales == null || snap.sales < minSales) continue;
     if (ref.npc_buy != null && snap.typical > ref.npc_buy) continue;
+    if (suspectReason(ref, snap.typical)) continue;
     out.push({
       ...ref,
       id: ref.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
@@ -92,11 +93,32 @@ export function mergeAll(referenceItems, snapshot) {
       id,
       csv: snap ? "matched" : "missing",
       market: snap
-        ? { lowest_ask: snap.typical, sales: snap.sales, trend_24h: snap.trend_24h, snapshot: snapshot.taken_at }
+        ? { lowest_ask: snap.typical, sales: snap.sales, trend_24h: snap.trend_24h, snapshot: snap.taken_at ?? snapshot.taken_at, source: snap.source ?? null, suspect: suspectReason(ref, snap.typical) }
         : null,
       sold_by: ref.sold_by ?? null,
     };
   });
+}
+
+// ---- implausible market prices ------------------------------------------------
+// A market price far above what an item is worth is not a price but someone moving mesos (an Apple "sold" for
+// 50,000 while the NPC sells it for 20). Such prices are shown, marked "Not counted", and left out of the ranking,
+// the ratios and the price history.
+export const SUSPECT = { npcTimes: 10, baselineTimes: 20 };
+
+/** Why a market price does not count, or null when it is plausible. */
+export function suspectReason(ref, typical) {
+  if (typical == null) return null;
+  const value = ref.effect?.value;
+  const type = ref.effect?.type;
+  if (ref.npc_buy != null && typical > ref.npc_buy * SUSPECT.npcTimes) {
+    return `${Math.round(typical / ref.npc_buy).toLocaleString("en-US")}× the NPC price (${ref.npc_buy} meso): not a real price, likely mesos being traded`;
+  }
+  const base = BASELINE[type];
+  if (value && base && typical / value > base * SUSPECT.baselineTimes) {
+    return `${(typical / value).toFixed(1)} meso per ${type}, over ${SUSPECT.baselineTimes}× the ${base} baseline: not a real price, likely mesos being traded`;
+  }
+  return null;
 }
 
 // ---- ratios -------------------------------------------------------------
@@ -110,7 +132,7 @@ export function enrich(row) {
   const type = row.effect?.type;
   const value = row.effect?.value;
   const npcPerPt = row.npc_buy != null && value ? row.npc_buy / value : null;
-  const mktPerPt = row.market?.lowest_ask != null && value ? row.market.lowest_ask / value : null;
+  const mktPerPt = row.market?.lowest_ask != null && !row.market.suspect && value ? row.market.lowest_ask / value : null;
   const base = BASELINE[type] ?? null;
   const good = GOOD_BELOW[type];
   return {
@@ -121,7 +143,7 @@ export function enrich(row) {
     mktPerPt,
     npcRatio: npcPerPt != null && base ? npcPerPt / base : null,
     mktRatio: mktPerPt != null && base ? mktPerPt / base : null,
-    npcVsMarket: row.npc_buy != null && row.market?.lowest_ask ? row.npc_buy / row.market.lowest_ask : null,
+    npcVsMarket: row.npc_buy != null && row.market?.lowest_ask && !row.market.suspect ? row.npc_buy / row.market.lowest_ask : null,
     npcGood: npcPerPt != null && npcPerPt <= good,
     mktGood: mktPerPt != null && mktPerPt <= good,
   };

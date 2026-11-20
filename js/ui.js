@@ -123,7 +123,9 @@ export function renderItemsTable(el, rows, { filter = "all", action = "hide" } =
         ${ratioCell(r.mktRatio, r.mktGood)}
         <td class="num col-ratio">${fmtX(r.npcVsMarket)}</td>
         <td class="num col-money">${r.npc_buy == null ? `<span class="dash">—</span>` : fmt(r.npc_buy, 0)}</td>
-        <td class="num col-money">${missing ? `<span class="dash">No CSV</span>` : fmt(r.market?.lowest_ask, 0)}</td>
+        <td class="num col-money">${missing ? `<span class="dash">No CSV</span>` : r.market?.suspect
+          ? `<s class="dash">${fmt(r.market.lowest_ask, 0)}</s><br><span class="tag tag-warn" title="${esc(r.market.suspect)}">Not counted</span>`
+          : fmt(r.market?.lowest_ask, 0)}</td>
         <td class="num col-money">${missing ? `<span class="dash">—</span>` : fmt(r.market?.sales, 0)}</td>
         <td class="col-where">${renderWhere(r)}</td>
         <td class="col-match">${missing ? `<span class="tag tag-missing">No CSV</span>` : `<span class="tag tag-good">Matched</span>`}</td>
@@ -174,6 +176,42 @@ export function renderRanking(el, rows, rank, selectedId) {
     .join("");
 }
 
-export function renderHistoryOptions(el, names, selected) {
-  el.innerHTML = names.map((n) => `<option value="${esc(n)}"${n === selected ? " selected" : ""}>${esc(n)}</option>`).join("");
+/** History picker: the groups first, then every priced item by type. */
+export function renderHistoryOptions(el, groups, items, selected) {
+  const opt = (v, label) => `<option value="${esc(v)}"${v === selected ? " selected" : ""}>${esc(label)}</option>`;
+  const byType = (t) => items.filter((r) => r.effect?.type === t).sort((a, b) => a.name.localeCompare(b.name));
+  el.innerHTML = `<optgroup label="Compare">${groups.map(([v, l]) => opt(v, l)).join("")}</optgroup>`
+    + ["HP", "MP"].map((t) => byType(t).length ? `<optgroup label="${t} items">${byType(t).map((r) => opt(r.name, r.name)).join("")}</optgroup>` : "").join("");
+}
+
+const pct = (x) => (x == null ? `<span class="dash">—</span>` : `<span class="${x < 0 ? "chg-down" : x > 0 ? "chg-up" : ""}">${x > 0 ? "+" : ""}${(x * 100).toFixed(1)}%</span>`);
+
+/** Group history: every item's meso per point, first and latest import, and the change. Cheapest first. */
+export function renderTrendTable(el, rows) {
+  if (!rows.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<table class="trend-table"><thead><tr>
+      <th>Item</th><th class="num">First</th><th class="num">Latest</th><th class="num">Change</th><th class="num">Vs baseline</th><th class="num">Imports</th>
+    </tr></thead><tbody>${rows.map((r) => `<tr>
+      <td><span class="tag tag-${r.ref.effect.type.toLowerCase()}">${r.ref.effect.type}</span> ${esc(r.ref.name)}</td>
+      <td class="num">${fmt(r.first)}</td>
+      <td class="num strong">${fmt(r.last)}</td>
+      <td class="num" title="Cheaper is green">${pct(r.change)}</td>
+      <td class="num${r.vsBaseline <= 1 ? " is-good" : ""}">${fmtX(r.vsBaseline)}</td>
+      <td class="num">${r.points.length}</td>
+    </tr>`).join("")}</tbody></table>
+    <p class="small muted">Meso per point at each import. Only prices that count: enough sales (the Min. sales filter; event items always) and not far above the item's worth.</p>`;
+}
+
+/** One item: every import with its price, meso per point, sales and source; prices that do not count are struck out. */
+export function renderItemPoints(el, ref, pts) {
+  if (!pts.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<table class="trend-table"><thead><tr>
+      <th>Import</th><th class="num">Price</th><th class="num">Meso per ${esc(ref.effect.type)}</th><th class="num">Sales</th><th>Source</th>
+    </tr></thead><tbody>${[...pts].reverse().map((p) => `<tr>
+      <td>${esc(new Date(p.t).toLocaleString())}</td>
+      <td class="num">${p.suspect ? `<s class="dash">${fmt(p.typical, 0)}</s> <span class="tag tag-warn" title="${esc(p.suspect)}">Not counted</span>` : fmt(p.typical, 0)}</td>
+      <td class="num">${p.perPt == null ? `<span class="dash">—</span>` : fmt(p.perPt)}</td>
+      <td class="num">${fmt(p.sales, 0)}</td>
+      <td>${esc(p.source)}</td>
+    </tr>`).join("")}</tbody></table>`;
 }

@@ -1,9 +1,10 @@
 import { loadItems } from "./data.js";
 import { mergeAll, enrich, buildSnapshot, BASELINE, GOOD_BELOW } from "./model.js";
-import { addSnapshot, currentPrices, priceHistory, exportJson, clearHistory, listSnapshots, initHistory, storageMode } from "./history.js";
+import { addSnapshot, currentPrices, exportJson, clearHistory, listSnapshots, initHistory, storageMode } from "./history.js";
 import { initPrefs, isHidden, hideItem, unhideItem, prefsMode } from "./prefs.js";
-import { renderBest, renderRanking, renderItemsTable, renderHistoryOptions, ageText } from "./ui.js";
-import { renderLineChart } from "./chart.js";
+import { renderBest, renderRanking, renderItemsTable, renderHistoryOptions, renderTrendTable, renderItemPoints, ageText } from "./ui.js";
+import { renderSeriesChart } from "./chart.js";
+import { groupTrend, itemTrend } from "./trends.js";
 import { initTheme, initTabs, rangeControl, esc } from "/shared/js/ui.mjs";
 import { initTooltips } from "/shared/js/tooltip.mjs";
 import { initFeedback, toast, withBusy, flash } from "/shared/js/feedback.mjs";
@@ -20,7 +21,9 @@ const state = {
   tableFilter: "all",
   selectedId: null,
   historyItem: null,
-  filters: { minSales: 5000, hpMin: 0, hpMax: 2500, mpMin: 0, mpMax: 2500, ratioMin: 0, ratioMax: 4 },
+  // Min. sales starts at 500 (the slider's step): enough to skip one-off listings, low enough that real but quieter
+  // items (Meat, 511 sold on cozy.markets) still show, marked "low volume" under 5,000.
+  filters: { minSales: 500, hpMin: 0, hpMax: 2500, mpMin: 0, mpMax: 2500, ratioMin: 0, ratioMax: 4 },
 };
 const controls = {};
 
@@ -64,6 +67,32 @@ function passes(r) {
   return true;
 }
 
+// ---- price history -----------------------------------------------------
+// Groups (all HP, all MP, all items) compare meso per point; one item shows its price and meso per point.
+// The sales filter applies, like in the ranking, and prices that do not count (mesos being traded) are left out.
+const GROUPS = [["group:HP", "All HP items"], ["group:MP", "All MP items"], ["group:all", "All items (HP and MP)"]];
+function renderHistory() {
+  const snaps = listSnapshots();
+  const priced = new Set(snaps.flatMap((s) => s.items.map((i) => i.name)));
+  const items = state.reference.filter((r) => priced.has(r.name) && (r.effect?.type === "HP" || r.effect?.type === "MP"));
+  const keys = [...GROUPS.map(([k]) => k), ...items.map((r) => r.name)];
+  if (!state.historyItem || !keys.includes(state.historyItem)) state.historyItem = "group:HP";
+  renderHistoryOptions($("history-item"), GROUPS, items, state.historyItem);
+  const counts = (ref, it) => ref.event || (it?.sales ?? 0) >= state.filters.minSales;
+  if (state.historyItem.startsWith("group:")) {
+    const g = groupTrend(state.reference, snaps, state.historyItem.slice(6), counts);
+    g.series.forEach((s) => { s.cls = `s-${s.key.startsWith("best") ? "best" : "median"}-${s.type.toLowerCase()}`; });
+    renderSeriesChart($("chart"), g.series, { unit: "meso per point" });
+    renderTrendTable($("history-table"), g.rows);
+  } else {
+    const ref = state.reference.find((r) => r.name === state.historyItem);
+    const pts = itemTrend(ref, snaps);
+    const ok = pts.filter((p) => !p.suspect);
+    renderSeriesChart($("chart"), [{ key: "item", name: `${ref.name}, meso per ${ref.effect.type}`, cls: `s-best-${ref.effect.type.toLowerCase()}`, points: ok.map((p) => ({ t: p.t, y: p.perPt, note: `${p.typical.toLocaleString("en-US")} meso, ${p.source}` })) }], { unit: `meso per ${ref.effect.type}`, empty: "No counted price for this item yet." });
+    renderItemPoints($("history-table"), ref, pts);
+  }
+}
+
 // ---- data --------------------------------------------------------------
 function allRows() {
   return mergeAll(state.reference, currentPrices()).map((r) => ({ ...enrich(r), hiddenNow: isHidden(r) }));
@@ -104,10 +133,7 @@ function refresh() {
   renderItemsTable($("hidden-table"), hidden, { filter: "all", action: "unhide" });
 
   // History
-  const names = [...new Set(listSnapshots().flatMap((s) => s.items.map((i) => i.name)))].sort();
-  if (!state.historyItem || !names.includes(state.historyItem)) state.historyItem = names[0] ?? null;
-  renderHistoryOptions($("history-item"), names, state.historyItem);
-  renderLineChart($("chart"), state.historyItem ? priceHistory(state.historyItem) : [], { label: "meso" });
+  renderHistory();
 
   $("baseline-note").textContent = `Baseline: HP ${BASELINE.HP} meso per HP (Meat from NPC), MP ${BASELINE.MP} meso per MP. Good: HP ≤ ${GOOD_BELOW.HP}, MP ≤ ${GOOD_BELOW.MP}.`;
 }

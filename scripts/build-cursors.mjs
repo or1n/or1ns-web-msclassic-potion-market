@@ -1,8 +1,12 @@
-// Turns the MapleStory cursor files (.cur and animated .ani, by zaytri) into PNG frames the browser can draw,
-// plus assets/cursor/frames/cursors.json with each cursor's hotspot, size and frame timing.
-// Browsers cannot play .ani cursors, so the page draws the frames itself (js/cursor.js).
+// Builds assets/cursor/frames/cursors.json: every cursor the page can show, frame by frame, each frame with its own
+// hotspot (the pixel that sits on the mouse position) and delay.
+// - The game's own cursor (assets/cursor/game, from scripts/fetch-game-cursors.mjs), drawn at 2x like the game on a
+//   modern screen; its origins are the game's own, so the fingertip never moves between frames.
+// - zaytri's cursors (.cur and animated .ani in assets/cursor/zaytri/{static,animated}) for what the game has no
+//   cursor for (busy meso coin, locked). They hold game-size art in a 48 px canvas (Windows doubles them at pointer size 2), so they are drawn at 2x too. Browsers cannot play .ani, so their frames
+//   become PNGs here.
 // Run: node scripts/build-cursors.mjs   (no packages; only Node's zlib)
-import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, rm, copyFile } from "node:fs/promises";
 import { deflateSync } from "node:zlib";
 import { join, dirname, basename, extname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -110,29 +114,54 @@ function readAni(buf) {
 }
 
 // ---- build -----------------------------------------------------------------------------------
+const SCALE_GAME = 2;
+await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 const manifest = {};
-for (const file of (await readdir(SRC)).sort()) {
-  const ext = extname(file).toLowerCase();
-  if (ext !== ".cur" && ext !== ".ani") continue;
-  const name = basename(file, ext);
-  const buf = await readFile(join(SRC, file));
-  if (ext === ".cur") {
-    const c = readCur(buf);
-    await writeFile(join(OUT, `${name}.png`), c.png);
-    manifest[name] = { w: c.w, h: c.h, hotX: c.hotX, hotY: c.hotY, frames: [`${name}.png`], steps: [{ frame: 0, ms: 0 }] };
-  } else {
-    const a = readAni(buf);
-    const names = [];
-    for (const [i, f] of a.frames.entries()) {
-      const n = `${name}_${String(i).padStart(2, "0")}.png`;
-      await writeFile(join(OUT, n), f.png);
-      names.push(n);
-    }
-    const f0 = a.frames[0];
-    manifest[name] = { w: f0.w, h: f0.h, hotX: f0.hotX, hotY: f0.hotY, frames: names, steps: a.steps };
+
+// The game's cursor states, by their meaning.
+const GAME = join(ROOT, "assets", "cursor", "game");
+const game = JSON.parse(await readFile(join(GAME, "game.json"), "utf8"));
+const GAME_STATES = {
+  point: 0, clickable: 1, dice: 2, house: 3, pickup: 5, present: 6, scroll_v: 7, scroll_h: 8,
+  arrows_v: 9, arrows_h: 10, hold: 11, press: 12, magnifier: 14, magnifier_click: 15, magnifier_look: 16,
+};
+for (const [name, id] of Object.entries(GAME_STATES)) {
+  const st = game[id];
+  if (!st) continue;
+  manifest[name] = { scale: SCALE_GAME, frames: [] };
+  for (const f of st.frames) {
+    const out = `game_${f.file}`;
+    await copyFile(join(GAME, f.file), join(OUT, out));
+    manifest[name].frames.push({ src: out, w: f.w, h: f.h, ox: f.ox, oy: f.oy, ms: f.ms });
   }
-  console.log(`${file}: ${manifest[name].frames.length} frame(s), ${manifest[name].w}x${manifest[name].h}, hotspot ${manifest[name].hotX},${manifest[name].hotY}`);
+  console.log(`game ${id} -> ${name}: ${st.frames.length} frame(s)`);
 }
-await writeFile(join(OUT, "cursors.json"), JSON.stringify(manifest, null, 2) + "\n");
+
+// zaytri: animated wins over static of the same name; key "zaytri_<name>".
+for (const sub of ["static", "animated"]) {
+  const dir = join(SRC, sub);
+  for (const file of (await readdir(dir)).sort()) {
+    const ext = extname(file).toLowerCase();
+    const name = `zaytri_${basename(file, ext)}`;
+    const buf = await readFile(join(dir, file));
+    if (ext === ".cur") {
+      const c = readCur(buf);
+      const out = `${name}.png`;
+      await writeFile(join(OUT, out), c.png);
+      manifest[name] = { scale: 2, frames: [{ src: out, w: c.w, h: c.h, ox: c.hotX, oy: c.hotY, ms: 0 }] };
+    } else if (ext === ".ani") {
+      const a = readAni(buf);
+      const files = [];
+      for (const [i, f] of a.frames.entries()) {
+        const out = `${name}_${String(i).padStart(2, "0")}.png`;
+        await writeFile(join(OUT, out), f.png);
+        files.push({ out, f });
+      }
+      manifest[name] = { scale: 2, frames: a.steps.map((st) => { const { out, f } = files[st.frame]; return { src: out, w: f.w, h: f.h, ox: f.hotX, oy: f.hotY, ms: st.ms }; }) };
+    } else continue;
+    console.log(`zaytri ${sub}/${file}: ${manifest[name].frames.length} frame(s)`);
+  }
+}
+await writeFile(join(OUT, "cursors.json"), JSON.stringify(manifest, null, 1) + "\n");
 console.log(`Wrote ${Object.keys(manifest).length} cursors to assets/cursor/frames`);

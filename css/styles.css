@@ -2,10 +2,12 @@
    the theme toggle come from ../../shared (tokens.css, layout.css, components.css).
    The MapleStory look: stone-gray panels and gold accents, set by overriding the shared colour tokens. */
 :root {
-  --cursor: url("../assets/cursor/zaytri/point.cur"), default;
-  --cursor-hand: url("../assets/cursor/zaytri/point_click.cur"), pointer;
-  --cursor-grab: url("../assets/cursor/zaytri/grab.cur"), grab;
-  --cursor-busy: url("../assets/cursor/frames/meso_coin_gold_00.png") 12 12, progress;
+  /* Wide enough for the whole items table on a full-HD screen. */
+  --frame-max: 1560px;
+  --cursor: url("../assets/cursor/zaytri/static/point.cur"), default;
+  --cursor-hand: url("../assets/cursor/zaytri/static/point_click.cur"), pointer;
+  --cursor-grab: url("../assets/cursor/zaytri/static/grab.cur"), grab;
+  --cursor-busy: url("../assets/cursor/zaytri/static/meso_coin_gold.cur"), progress;
 }
 :root[data-theme="dark"] {
   --bg: #1b1d21; --bg-2: #22252b; --panel: #2a2e35; --panel-2: #323740; --border: #3d434d;
@@ -26,7 +28,7 @@
 
 /* MapleStory cursors */
 body { cursor: var(--cursor); }
-a, button, label, select, .tab, .rank-row, .act-btn, .gh-link, .seg__btn { cursor: var(--cursor-hand); }
+a, button, label, select, .tab, .rank-row, .eye-btn, .gh-link, .seg__btn { cursor: var(--cursor-hand); }
 input, select { cursor: var(--cursor); }
 input[type="range"] { cursor: var(--cursor-grab); }
 html[data-loading], [aria-busy="true"] { cursor: var(--cursor-busy); }
@@ -34,8 +36,8 @@ html[data-loading], [aria-busy="true"] { cursor: var(--cursor-busy); }
 /* The animated MapleStory cursor (js/cursor.js) replaces the system one; text fields keep the text cursor. */
 html.has-ms-cursor, html.has-ms-cursor * { cursor: none !important; }
 html.has-ms-cursor :is(input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="file"]), textarea) { cursor: text !important; }
-.ms-cursor { position: fixed; top: 0; left: 0; z-index: 2147483647; pointer-events: none; will-change: transform; contain: layout paint size; width: 48px; height: 48px; }
-.ms-cursor img { display: block; width: 48px; height: 48px; image-rendering: pixelated; user-select: none; }
+.ms-cursor { position: fixed; top: 0; left: 0; z-index: 2147483647; pointer-events: none; will-change: transform; }
+.ms-cursor img { display: block; max-width: none; image-rendering: pixelated; user-select: none; }
 
 #theme-icon { line-height: 1; }
 .view { display: none; }
@@ -93,25 +95,34 @@ html.has-ms-cursor :is(input:not([type="range"], [type="checkbox"], [type="radio
 .tag-good { color: var(--good); }
 .tag-missing { color: var(--muted); }
 
-/* Items table: fixed layout so every column stays on screen; text wraps inside each column */
-.table-wrap { background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); overflow-x: hidden; }
-.table-wrap table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.8rem; }
-.table-wrap th, .table-wrap td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; background: var(--panel); }
+/* Items table: every column gets the room its content needs; the table scrolls sideways inside its frame
+   when the window is narrower than all columns together (the first two columns stay in view). */
+.table-wrap { background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); overflow-x: auto; }
+.table-wrap table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: auto; font-size: 0.8rem; }
+.table-wrap th, .table-wrap td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; background: var(--panel); }
 .table-wrap th {
-  background: var(--panel-2); color: var(--muted); font-weight: 800; position: sticky; top: 0;
-  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.03em; vertical-align: bottom;
+  background: var(--panel-2); color: var(--muted); font-weight: 800; position: sticky; top: 0; z-index: 2;
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.03em; vertical-align: bottom; white-space: normal;
 }
 .table-wrap tbody tr:hover > td { background: color-mix(in srgb, var(--panel), var(--fg) 4%); }
 .table-wrap .num { text-align: right; font-variant-numeric: tabular-nums; }
-.c-icon { width: 4.2%; } .c-name { width: 9%; } .c-desc { width: 15%; } .c-effect { width: 6.5%; }
-.c-drops { width: 5%; } .c-pp { width: 5.5%; } .c-ratio { width: 5.5%; } .c-money { width: 5.2%; }
-.c-where { width: 17%; } .c-match { width: 5%; } .c-action { width: 5%; }
+.table-wrap td.num { white-space: nowrap; }
+.table-wrap :is(th, td).col-icon { width: 52px; min-width: 52px; position: sticky; left: 0; z-index: 1; }
+.table-wrap :is(th, td).col-name { min-width: 150px; position: sticky; left: 52px; z-index: 1; box-shadow: 1px 0 0 var(--border); }
+.table-wrap th:is(.col-icon, .col-name) { z-index: 3; }
+.table-wrap td.col-desc { min-width: 200px; }
+.table-wrap td.col-effect, .table-wrap td.col-drops, .table-wrap td.col-match { white-space: nowrap; }
+.table-wrap :is(th, td).num { min-width: 70px; }
+.table-wrap th.num { max-width: 90px; }
+.table-wrap td.col-where { min-width: 250px; }
+.table-wrap :is(th, td).col-action { width: 56px; text-align: center; }
+.table-wrap .tag { margin-left: 0; }
 td img { width: 36px; height: 36px; image-rendering: pixelated; object-fit: contain; background: transparent; display: block; }
 .desc { color: var(--muted); font-size: 0.78rem; }
 tr.is-missing td { opacity: 0.75; }
 .dash { color: var(--muted); }
 .drops-count { font-weight: 700; color: var(--money); }
-.verified { font-size: 0.7rem; color: var(--muted); font-style: italic; }
+.verified { font-size: 0.7rem; color: var(--muted); font-style: italic; white-space: nowrap; }
 
 /* Colour bands per column group */
 .col-price { background: rgba(127, 127, 127, 0.07) !important; }
@@ -123,14 +134,11 @@ th.col-price { color: var(--fg); }
 .col-money { color: var(--money); }
 td.is-good { font-weight: 900; color: var(--good) !important; background: var(--good-bg) !important; }
 
-/* Hide / Unhide */
-.act-btn {
-  font: inherit; font-size: 0.74rem; font-weight: 800; padding: 4px 6px; border: 1px solid var(--border);
-  background: var(--panel-2); color: var(--fg); width: 100%;
-  transition: color var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease);
-}
-.act-btn.act-hide:hover { color: var(--hp); border-color: var(--hp); }
-.act-btn:not(.act-hide):hover { color: var(--good); border-color: var(--good); }
+/* Hide / show: an eye (shown) or a crossed-out eye (hidden); the colour on hover says what a click does. */
+.eye-btn { width: 34px; height: 34px; }
+.eye-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.eye-btn[data-hide]:hover { color: var(--hp); border-color: var(--hp); }
+.eye-btn[data-unhide]:hover { color: var(--good); border-color: var(--good); }
 
 /* Shops and events */
 .shops { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
@@ -147,10 +155,6 @@ td.is-good { font-weight: 900; color: var(--good) !important; background: var(--
 .chart .tick { fill: var(--muted); font-size: 12px; }
 .chart .line { fill: none; stroke: var(--gold); stroke-width: 2.5; }
 .chart .dots circle { fill: var(--gold); }
-
-/* Footer */
-.credit { display: grid; gap: 6px; justify-items: start; }
-.disclaimer { margin-top: 12px; }
 
 @media (max-width: 760px) {
   .topbar { grid-template-columns: 1fr; }

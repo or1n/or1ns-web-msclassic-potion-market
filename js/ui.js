@@ -14,6 +14,9 @@ export function ageText(iso, now = Date.now()) {
   return `${Math.round(hrs / 24)} d ago`;
 }
 
+const EYE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C5.6 5 2 12 2 12s3.6 7 10 7 10-7 10-7-3.6-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>`;
+const EYE_OFF = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.3 3.7 3.7 2.3l18 18-1.4 1.4-3.3-3.3A10.6 10.6 0 0 1 12 19C5.6 19 2 12 2 12a17.6 17.6 0 0 1 4.2-4.9L2.3 3.7zM12 5c6.4 0 10 7 10 7a17.4 17.4 0 0 1-2.9 3.9L15.9 12.7A4 4 0 0 0 11.3 8.1L8.9 5.6A10.3 10.3 0 0 1 12 5zm-3.8 4.6A4 4 0 0 0 14.4 15.8z"/></svg>`;
+
 const effectTag = (r) => `<span class="tag tag-${(r.type || "").toLowerCase()}">${r.type} +${fmt(r.value, 0)}</span>`;
 
 /** Shops grouped by price: one line per price, towns listed once. */
@@ -75,12 +78,13 @@ function ppCell(value, good) {
 }
 
 /**
- * Items table. Columns always fit the frame (fixed widths; text wraps).
+ * Items table. Each column gets the room its content needs (minimum widths in css/styles.css); the table scrolls
+ * sideways inside its frame when the window is narrower than all columns together.
  * opts.action: "hide" (default) or "unhide"
  */
 export function renderItemsTable(el, rows, { filter = "all", action = "hide" } = {}) {
   const shown = rows.filter((r) => filter === "all" || r.type === filter);
-  const actionHead = action === "unhide" ? "Unhide" : "Hide";
+  const actionHead = action === "unhide" ? "Show" : "Hide";
   const head = `
     <tr>
       <th class="col-icon">Icon</th>
@@ -104,8 +108,8 @@ export function renderItemsTable(el, rows, { filter = "all", action = "hide" } =
     .map((r) => {
       const missing = r.csv === "missing";
       const btn = action === "unhide"
-        ? `<button class="act-btn" type="button" data-unhide="${esc(r.id)}">Unhide</button>`
-        : `<button class="act-btn act-hide" type="button" data-hide="${esc(r.id)}">Hide</button>`;
+        ? `<button class="icon-btn eye-btn" type="button" data-unhide="${esc(r.id)}" aria-label="Unhide ${esc(r.name)}" title="Hidden. Click to show ${esc(r.name)} again">${EYE_OFF}</button>`
+        : `<button class="icon-btn eye-btn" type="button" data-hide="${esc(r.id)}" aria-label="Hide ${esc(r.name)}" title="Shown. Click to hide ${esc(r.name)}">${EYE}</button>`;
       return `
       <tr class="${missing ? "is-missing" : ""}">
         <td class="col-icon">${iconOf(r)}</td>
@@ -128,11 +132,7 @@ export function renderItemsTable(el, rows, { filter = "all", action = "hide" } =
     })
     .join("");
   el.innerHTML = shown.length
-    ? `<table><colgroup>
-         <col class="c-icon"><col class="c-name"><col class="c-desc"><col class="c-effect"><col class="c-drops">
-         <col class="c-pp"><col class="c-pp"><col class="c-ratio"><col class="c-ratio"><col class="c-ratio">
-         <col class="c-money"><col class="c-money"><col class="c-money"><col class="c-where"><col class="c-match"><col class="c-action">
-       </colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`
+    ? `<table><thead>${head}</thead><tbody>${body}</tbody></table>`
     : `<p class="empty">No items match these filters.</p>`;
 }
 

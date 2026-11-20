@@ -1303,14 +1303,24 @@
         "type": "HP",
         "value": 1500
       },
-      "npc_buy": null,
+      "npc_buy": 1500,
       "source_url": "https://ms-classic.com/items/ice-cream-pop",
       "icon": "assets/icons/ice-cream-pop.png",
       "description": "A tasty ice cream pop. Restores around 1,500 HP.",
       "ms_classic_id": "02020012",
-      "sold_by": [],
-      "how_to_get": "Confirmed: a Grand Launch event reward (Oct 21, 2026), given as a stack of 30 (MapleStory Classic World Grand Launch release notes). Those stacks are what is traded in the Free Market now. No NPC shop or monster drop is confirmed yet; a Florina Road shop (Valen) is only a player report.",
-      "obtain_sources": ["https://metaroad.gg/maplestory-classic/news/maplestory-classic-world-grand-launch-release-notes", "https://ms-classic.com/news/gm-events-schedule"],
+      "sold_by": [
+        {
+          "npc": "Valen",
+          "npc_url": "https://meowdb.com/msclassic/npcs/800",
+          "shop": "Grocer, Florina Road: Florina Beach",
+          "town": "Florina Beach",
+          "price": 1500,
+          "citizenship": null,
+          "note": "Launch price, community record on NiaDB; ms-classic has no stock recorded for Valen yet."
+        }
+      ],
+      "how_to_get": "Sold by Valen (Grocer) on Florina Road, Florina Beach, for 1,500 (launch price, community record). Most Free Market stock comes from the Magic Box: win a GM event through Paul in Lith Harbor (Physical Fitness Challenge, last stage of Up and Up, or the winning team in Coconut Harvest) for a Scroll of Secrets; trade it plus 5 Pig's Head to Chun Ji at the Kerning City Construction Site for a Magic Box; Mr. Pickall in Kerning City opens it (3 Aquamarine + 5 Slime Bubble, or 10,000 mesos). Players report Ice Cream Pop x15 among the random contents. It was also a Grand Launch reward (x30, Oct 21, 2026). No monster drop has been reported.",
+      "obtain_sources": ["https://meowdb.com/msclassic/item-db/259", "https://meowdb.com/msclassic/item-db/505", "https://meowdb.com/msclassic/item-db/503", "https://ms-classic.com/news/gm-events-schedule", "https://metaroad.gg/maplestory-classic/news/maplestory-classic-world-grand-launch-release-notes"],
       "hidden": false,
       "drops": {
         "count": 0,
@@ -1429,14 +1439,24 @@
         "type": "MP",
         "value": 1500
       },
-      "npc_buy": null,
+      "npc_buy": 2250,
       "source_url": "https://ms-classic.com/items/red-bean-sundae",
       "icon": "assets/icons/red-bean-sundae.png",
       "description": "Definitely lets you forget about the hot, hot summer. Restores around 1,500 MP.",
       "ms_classic_id": "02020013",
-      "sold_by": [],
-      "how_to_get": "Confirmed: a Grand Launch event reward (Oct 21, 2026), given as a stack of 30 (MapleStory Classic World Grand Launch release notes; ms-classic's GM events guide lists Red Bean Sundae x30 among the rewards). Those stacks are what is traded in the Free Market now. No NPC shop or monster drop is confirmed yet; a Florina Road shop (Valen) and Magic Box drops are only player reports.",
-      "obtain_sources": ["https://metaroad.gg/maplestory-classic/news/maplestory-classic-world-grand-launch-release-notes", "https://ms-classic.com/news/gm-events-schedule"],
+      "sold_by": [
+        {
+          "npc": "Valen",
+          "npc_url": "https://meowdb.com/msclassic/npcs/800",
+          "shop": "Grocer, Florina Road: Florina Beach",
+          "town": "Florina Beach",
+          "price": 2250,
+          "citizenship": null,
+          "note": "Launch price, community record on NiaDB; ms-classic has no stock recorded for Valen yet."
+        }
+      ],
+      "how_to_get": "Sold by Valen (Grocer) on Florina Road, Florina Beach, for 2,250 (launch price, community record). Most Free Market stock comes from the Magic Box: win a GM event through Paul in Lith Harbor (Physical Fitness Challenge, last stage of Up and Up, or the winning team in Coconut Harvest) for a Scroll of Secrets; trade it plus 5 Pig's Head to Chun Ji at the Kerning City Construction Site for a Magic Box; Mr. Pickall in Kerning City opens it (3 Aquamarine + 5 Slime Bubble, or 10,000 mesos). Players report Red Bean Sundae x15 among the random contents. It was also a Grand Launch reward (x30, Oct 21, 2026). No monster drop has been reported.",
+      "obtain_sources": ["https://meowdb.com/msclassic/item-db/260", "https://meowdb.com/msclassic/item-db/505", "https://meowdb.com/msclassic/item-db/503", "https://ms-classic.com/news/gm-events-schedule", "https://metaroad.gg/maplestory-classic/news/maplestory-classic-world-grand-launch-release-notes"],
       "hidden": false,
       "drops": {
         "count": 0,

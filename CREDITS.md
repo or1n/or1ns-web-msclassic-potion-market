@@ -11,7 +11,7 @@ Add yourself here when you contribute: name, link, and what you did.
 | [MS-Classic](https://ms-classic.com/) | Item stats, descriptions, icons, NPC shops and prices, drop tables, events | Check the site's terms before reuse |
 | [MesoWatch](https://meso.watch/) | Free-market CSV export (you import it yourself) | Price data may not be copied or crawled; use only your own exports |
 | [cozy.markets](https://cozy.markets/) | Free-market CSV export, potions and food (you import it yourself) | Use only your own exports; not crawled by this project |
-| [NiaDB / meowdb.com](https://meowdb.com/msclassic) | Item IDs and reference | Permission and credit required; not crawled by this project |
+| [NiaDB / meowdb.com](https://meowdb.com/msclassic) | Item IDs and reference; Valen shop prices and Magic Box chain for Ice Cream Pop and Red Bean Sundae (pasted by the user, community records) | Permission and credit required; not crawled by this project |
 | [MapleClassic Wiki](https://msclassic.wiki/) | Shop records | CC BY-NC-SA (non-commercial, share alike) |
 
 ## Cursors

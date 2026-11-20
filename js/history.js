@@ -62,6 +62,20 @@ export function latestSnapshot() {
   return list.length ? list[list.length - 1] : null;
 }
 
+/**
+ * The current price of every item: its newest entry across all imports. So a cozy.markets potions export and a
+ * food export (or a meso.watch export) each add their items, and a newer import of an item replaces the older price.
+ * Returns { taken_at (the newest import), sources, items } or null with no imports.
+ */
+export function currentPrices() {
+  const list = listSnapshots();
+  if (!list.length) return null;
+  const byName = new Map();
+  for (const s of list) for (const it of s.items) byName.set(it.name, { ...it, source: it.source || s.source || "meso.watch", taken_at: s.taken_at });
+  const items = [...byName.values()];
+  return { taken_at: list[list.length - 1].taken_at, sources: [...new Set(items.map((i) => i.source))], items };
+}
+
 /** Price history for one item name across all snapshots: [{ taken_at, typical }] */
 export function priceHistory(name) {
   return listSnapshots()

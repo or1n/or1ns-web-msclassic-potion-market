@@ -4,10 +4,10 @@
 :root {
   /* Wide enough for the whole items table on a full-HD screen. */
   --frame-max: 1560px;
-  --cursor: url("../assets/cursor/zaytri/static/point.cur"), default;
-  --cursor-hand: url("../assets/cursor/zaytri/static/point_click.cur"), pointer;
-  --cursor-grab: url("../assets/cursor/zaytri/static/grab.cur"), grab;
-  --cursor-busy: url("../assets/cursor/zaytri/static/meso_coin_gold.cur"), progress;
+  --cursor: url("../assets/cursor/game/0_0.png") 0 3, default;
+  --cursor-hand: url("../assets/cursor/game/1_0.png") 3 6, pointer;
+  --cursor-grab: url("../assets/cursor/game/11_0.png") 5 2, grab;
+  --cursor-busy: url("../assets/cursor/game/meso_0.png") 12 12, progress;
 }
 :root[data-theme="dark"] {
   --bg: #1b1d21; --bg-2: #22252b; --panel: #2a2e35; --panel-2: #323740; --border: #3d434d;
@@ -38,6 +38,7 @@ html.has-ms-cursor, html.has-ms-cursor * { cursor: none !important; }
 html.has-ms-cursor :is(input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="file"]), textarea) { cursor: text !important; }
 .ms-cursor { position: fixed; top: 0; left: 0; z-index: 2147483647; pointer-events: none; will-change: transform; }
 .ms-cursor img { display: block; max-width: none; image-rendering: pixelated; user-select: none; }
+.ms-cursor.is-unavailable { opacity: 0.5; }
 
 #theme-icon { line-height: 1; }
 .view { display: none; }

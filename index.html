@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/shared/design/tokens.css">
 <link rel="stylesheet" href="/shared/design/layout.css">
 <link rel="stylesheet" href="/shared/design/components.css">
-<link rel="stylesheet" href="css/styles.css?v=17">
+<link rel="stylesheet" href="css/styles.css?v=18">
 </head>
 <body>
 <div class="frame">
@@ -44,8 +44,8 @@
       <button id="theme-btn" class="icon-btn" type="button" aria-label="Switch to light mode">
         <span id="theme-icon" aria-hidden="true">☾</span>
       </button>
-      <label class="btn btn--primary" for="csv" title="Import a meso.watch CSV export to update market prices">Import CSV</label>
-      <input id="csv" type="file" accept=".csv,text/csv" hidden>
+      <label class="btn btn--primary" for="csv" title="Import meso.watch or cozy.markets CSV exports (you can pick several, e.g. potions and food)">Import CSV</label>
+      <input id="csv" type="file" accept=".csv,text/csv" multiple hidden>
     </div>
   </header>
 
@@ -104,6 +104,7 @@
         <ul id="sources" class="footer__list">
           <li><a href="https://ms-classic.com/" target="_blank" rel="noopener">MS-Classic</a> · stats, icons, descriptions, NPC shops, drop tables, events</li>
           <li><a href="https://meso.watch/" target="_blank" rel="noopener">MesoWatch</a> · free-market CSV export (you import it)</li>
+          <li><a href="https://cozy.markets/" target="_blank" rel="noopener">cozy.markets</a> · free-market CSV export, potions and food (you import it)</li>
           <li><a href="https://meowdb.com/msclassic" target="_blank" rel="noopener">NiaDB / meowdb.com</a> · item IDs</li>
           <li><a href="https://msclassic.wiki/" target="_blank" rel="noopener">MapleClassic Wiki</a> · shop records (CC BY-NC-SA)</li>
           <li><a href="https://github.com/zaytri/maplestory-cursors" target="_blank" rel="noopener">zaytri</a> · cursor set (maplestory-cursors)</li>
@@ -121,6 +122,6 @@
   </footer>
 </div>
 
-<script type="module" src="js/app.js?v=17"></script>
+<script type="module" src="js/app.js?v=18"></script>
 </body>
 </html>

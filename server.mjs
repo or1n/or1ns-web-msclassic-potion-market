@@ -90,7 +90,8 @@ async function handleApi(req, res, url) {
     if (typeof body.csv === "string" && body.csv.length) {
       await mkdir(IMPORTS, { recursive: true });
       const stamp = snap.taken_at.replace(/[:.]/g, "-");
-      await writeFile(join(IMPORTS, `meso-watch-${stamp}.csv`), body.csv, "utf8");
+      const site = snap.source === "cozy.markets" ? "cozy-markets" : "meso-watch";
+      await writeFile(join(IMPORTS, `${site}-${stamp}.csv`), body.csv, "utf8");
     }
     return send(res, 200, { ok: true, count: db.snapshots.length });
   }

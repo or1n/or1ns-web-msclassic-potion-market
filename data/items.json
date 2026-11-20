@@ -2,7 +2,7 @@
   "meta": {
     "game": "MapleStory Classic (official Nexon release)",
     "reference_updated": "2026-11-17",
-    "notes": "Reference data: HP/MP effects and NPC buy prices (what you pay the NPC). Effects and NPC prices come from ms-classic.com item pages and the general shop list (Mina, Lith Harbor, recorded before launch, may be stale). Live prices come from the imported meso.watch CSV, not from this file. Items with percent-based or both-stat effects are excluded on purpose.",
+    "notes": "Reference data: HP/MP effects and NPC buy prices (what you pay the NPC). Effects and NPC prices come from ms-classic.com item pages and the general shop list (Mina, Lith Harbor, recorded before launch, may be stale). Live prices come from the imported meso.watch or cozy.markets CSV, not from this file. Items with percent-based or both-stat effects are excluded on purpose.",
     "sources": [
       {
         "name": "MS-Classic: MapleStory Classic World Guides, Database and Tools",
@@ -13,6 +13,11 @@
         "name": "meso.watch (MesoWatch), market listings",
         "url": "https://meso.watch/",
         "used_for": "Typical free-market price and sales count (user CSV export)"
+      },
+      {
+        "name": "cozy.markets, market listings",
+        "url": "https://cozy.markets/",
+        "used_for": "Usual free-market price, listed and sold counts (user CSV export, potions and food)"
       },
       {
         "name": "meowdb.com (NiaDB), MapleStory Classic item DB",

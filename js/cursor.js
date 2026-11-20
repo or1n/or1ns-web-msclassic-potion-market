@@ -1,6 +1,11 @@
 // MapleStory cursor, drawn by the page so the animated ones play (browsers cannot play .ani cursors).
 // Frames come from assets/cursor/frames/cursors.json (scripts/build-cursors.mjs): the game's own cursor
-// (UI/Basic.img/Cursor) at 2x, plus zaytri's meso coin and lock for what the game has no cursor for.
+// (UI/Basic.img/Cursor) and its spinning gold meso coin, nothing else.
+//
+// Size: one game pixel is one CSS pixel, the size the game draws it, about as big as the system cursor. It grows
+// with the page zoom and the Windows display scale like everything else on the page.
+// Pace: the game's own delays (for example 500 ms per frame for the clicking mouse, 200 ms for the house) times
+// SLOWER, because on a page they read as hurried.
 //
 // Every frame is placed by its own origin (the game's hotspot), so the fingertip stays exactly on the mouse while
 // the rest of the picture animates, and switching state never makes the hand jump.
@@ -12,8 +17,8 @@
 //   pickup/hold  over a slider an open hand; pressing closes it (game state 5), dragging holds the fist (state 11)
 //   scroll_v/h   while the page or a table scrolls: the arrows animate (states 7 and 8); over a scrollbar they stand
 //                still (9 and 10) and animate while you drag it
-//   busy         the spinning meso coin while the page works (aria-busy, html[data-loading])
-//   lock         over something unavailable (disabled, aria-disabled)
+//   busy         the game's spinning gold meso coin while the page works (aria-busy, html[data-loading])
+//   unavailable  over something disabled: the normal pointer, faded (the game has no "locked" cursor)
 //   house        over a link that opens another site (game state 3)
 // Text fields keep the normal text cursor. Touch screens and pens keep the system cursor.
 // The cursors animate even with the system's "reduce motion" on: they are small, and the owner asked for them.
@@ -26,14 +31,14 @@ const LOCK = ':disabled, [aria-disabled="true"]';
 const LINK_OUT = 'a[target="_blank"]';
 const CLICK_MIN_MS = 110;
 const SCROLL_HOLD_MS = 260;
-const BUSY_NAME = "zaytri_meso_coin_gold";
-const LOCK_NAME = "zaytri_point_lock";
+const SCALE = 1;
+const SLOWER = 3;
 
 export async function initMapleCursor() {
   if (!matchMedia("(pointer: fine)").matches) return;
   let meta;
   try { meta = await (await fetch(new URL("cursors.json", BASE))).json(); } catch { return; }
-  const want = ["point", "clickable", "press", "pickup", "hold", "scroll_v", "scroll_h", "arrows_v", "arrows_h", "house", BUSY_NAME, LOCK_NAME];
+  const want = ["point", "clickable", "press", "pickup", "hold", "scroll_v", "scroll_h", "arrows_v", "arrows_h", "house", "busy"];
   const cursors = {};
   for (const name of want) if (meta[name]) cursors[name] = meta[name];
   if (!cursors.point) return;
@@ -67,20 +72,20 @@ export async function initMapleCursor() {
   const place = () => {
     const c = cursors[name];
     const f = c.frames[step % c.frames.length];
-    el.style.transform = `translate3d(${x - f.ox * c.scale}px, ${y - f.oy * c.scale}px, 0)`;
+    el.style.transform = `translate3d(${x - f.ox * SCALE}px, ${y - f.oy * SCALE}px, 0)`;
   };
   const showFrame = () => {
     const c = cursors[name];
     const f = c.frames[step % c.frames.length];
     img.src = f.url;
-    img.width = f.w * c.scale;
-    img.height = f.h * c.scale;
+    img.width = f.w * SCALE;
+    img.height = f.h * SCALE;
     place();
     clearTimeout(timer);
     if (c.frames.length < 2) return;
     // "once" plays a state to its last frame and then switches (the hand closing before it holds).
-    if (once && step >= c.frames.length - 1) { const next = once; once = null; timer = setTimeout(() => setState(next, true), f.ms || 100); return; }
-    timer = setTimeout(() => { step++; showFrame(); }, f.ms || 100);
+    if (once && step >= c.frames.length - 1) { const next = once; once = null; timer = setTimeout(() => setState(next, true), (f.ms || 100) * SLOWER); return; }
+    timer = setTimeout(() => { step++; showFrame(); }, (f.ms || 100) * SLOWER);
   };
   const setState = (next, force = false) => {
     if (!cursors[next]) next = "point";
@@ -114,8 +119,9 @@ export async function initMapleCursor() {
     if (dragKind === "scrollbar-h") return setState("scroll_h");
     if (scrolling) return setState(scrolling === "h" ? "scroll_h" : "scroll_v");
     if (pressed) return setState("press");
-    if (busyNow()) return setState(BUSY_NAME);
-    if (t?.closest?.(LOCK)) return setState(LOCK_NAME);
+    el.classList.toggle("is-unavailable", !!t?.closest?.(LOCK) && !pressed);
+    if (busyNow()) return setState("busy");
+    if (t?.closest?.(LOCK)) return setState("point");
     if (t?.closest?.(DRAG)) return setState("pickup");
     const bar = lastEvent ? scrollbarAt(lastEvent) : "";
     if (bar) return setState(bar === "h" ? "arrows_h" : "arrows_v");

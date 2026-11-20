@@ -43,17 +43,22 @@ await mkdir(OUT, { recursive: true });
 let manifest = {};
 try { manifest = JSON.parse(await readFile(join(OUT, "game.json"), "utf8")); } catch { /* first run */ }
 
-for (const [i, s] of states.entries()) {
-  const node = await getJson(`${BASE}/${s}`);
-  const pct = Math.round(((i + 1) / states.length) * 100);
+// Besides the cursor states: the spinning gold meso coin dropped in the game (Item/Special/0900.img/09000001),
+// used as the busy cursor, since the game's cursor set has none.
+const EXTRA = { meso: `https://maplestory.io/api/wz/${VERSION}/Item/Special/0900.img/09000001/iconRaw` };
+const jobs = [...states.map((s) => ({ key: String(s), url: `${BASE}/${s}` })), ...Object.entries(EXTRA).map(([key, url]) => ({ key, url }))];
+
+for (const [i, { key: s, url }] of jobs.entries()) {
+  const node = await getJson(url);
+  const pct = Math.round(((i + 1) / jobs.length) * 100);
   if (!node) { console.log(`${stamp()} ${pct}% state ${s}: not in the game data`); continue; }
   const frameIds = (node.children || []).filter((c) => /^\d+$/.test(c)).sort((a, b) => a - b);
   const frames = [];
   for (const f of frameIds) {
     const [img, origin, delay] = await Promise.all([
-      getJson(`${BASE}/${s}/${f}`),
-      getJson(`${BASE}/${s}/${f}/origin`),
-      getJson(`${BASE}/${s}/${f}/delay`),
+      getJson(`${url}/${f}`),
+      getJson(`${url}/${f}/origin`),
+      getJson(`${url}/${f}/delay`),
     ]);
     if (!img?.value) continue;
     const file = `${s}_${f}.png`;

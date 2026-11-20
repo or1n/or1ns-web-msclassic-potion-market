@@ -1,5 +1,5 @@
 // Joins imported meso.watch rows with reference data, applies the NPC and sales rules.
-import { parseNumber, parseCsv } from "./csv.js";
+import { readMarketCsv } from "./csv.js";
 
 // The CSV's Item cell is the name glued to its category, e.g. "Red PotionUse" or "Blue Frill BlouseCash Shop".
 // Match a reference name only when the remainder is empty or a known category.
@@ -18,22 +18,28 @@ export function matchReferenceName(rawItem, referenceNames) {
 
 /** Turn the CSV text into a snapshot: one entry per matched reference item. */
 export function buildSnapshot(csvText, referenceItems, now = new Date()) {
-  const { rows } = parseCsv(csvText);
+  const { source, rows } = readMarketCsv(csvText);
   const names = referenceItems.map((i) => i.name);
   const found = new Map();
   for (const row of rows) {
-    const name = matchReferenceName(row.Item ?? "", names);
+    const name = matchReferenceName(row.item, names);
     if (!name) continue;
     found.set(name, {
       name,
-      typical: parseNumber(row.Typical),
-      trend_24h: row["24h"] || null,
-      sales: parseNumber(row.Sales),
-      source_url: row["Source url"] || null,
+      source,
+      typical: row.typical,
+      trend_24h: source === "meso.watch" ? row.trend : null,
+      trend_7d: source === "cozy.markets" ? row.trend : null,
+      sales: row.sales,
+      listed: row.listed,
+      last_seen: row.last_seen,
+      source_url: row.source_url,
+      icon_url: row.icon_url,
     });
   }
   return {
     taken_at: now.toISOString(),
+    source,
     stamp: {
       year: now.getFullYear(),
       month: now.getMonth() + 1,

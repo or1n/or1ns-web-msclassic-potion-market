@@ -56,4 +56,26 @@ assert.equal(best.MP.name, "Blue Potion");
 assert.equal(best.MP.perPoint, costPerPoint(209, 200));
 assert.ok(ranked.every((r) => r.perPoint > 0));
 
+// cozy.markets exports (potions and food), with their sort arrows in the titles and "~" prices
+assert.equal(parseNumber("~139"), 139);
+assert.equal(parseNumber("~57.5k"), 57500);
+assert.equal(parseNumber("—"), null);
+const cozyPots = await readFile(new URL("./fixture-cozy-pots.csv", import.meta.url), "utf8");
+const cozyFood = await readFile(new URL("./fixture-cozy-food.csv", import.meta.url), "utf8");
+const cp = buildSnapshot(cozyPots, ref);
+assert.equal(cp.source, "cozy.markets");
+const cpBy = Object.fromEntries(cp.items.map((i) => [i.name, i]));
+assert.equal(cpBy["Orange Potion"].typical, 139);
+assert.equal(cpBy["Orange Potion"].sales, 26537);
+assert.equal(cpBy["Orange Potion"].listed, 32185);
+assert.equal(cpBy["Red Potion"].trend_7d, "▼ 2.5%");
+const cf = buildSnapshot(cozyFood, ref);
+const cfBy = Object.fromEntries(cf.items.map((i) => [i.name, i]));
+assert.equal(cfBy["Green Apple"].typical, 57500);
+assert.equal(cfBy["Grape Juice"].typical, null, "a — price stays empty");
+assert.equal(cfBy["Pure Water"].sales, 13944);
+assert.ok(!("Orange" in cfBy), "cozy.markets' \"OOrange\" is not guessed to be Orange");
+assert.equal(snap.source, "meso.watch");
+assert.throws(() => buildSnapshot('"Name","Price"\n"Red Potion","40"', ref), /not a meso\.watch or cozy\.markets export/);
+
 console.log("tests passed");

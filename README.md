@@ -10,7 +10,7 @@ Requires Node.js 18 or newer.
 npm start
 ```
 
-or `node server.mjs`, then open http://localhost:8765 and use **Import CSV** with a meso.watch export.
+or `node server.mjs`, then open http://localhost:8765 and use **Import CSV** with a meso.watch or cozy.markets export. On cozy.markets export potions and food separately and pick both files at once (or import them one after the other): each item keeps its newest price from any import.
 
 ## Features
 
@@ -35,10 +35,10 @@ pots/
 │   ├── ui.js           Render functions (tables, cards, ranking, age text)
 │   ├── model.js        Joins CSV with reference data; ratios and thresholds
 │   ├── calc.js         Pure price maths (meso per point)
-│   ├── csv.js          Parser for meso.watch exports
+│   ├── csv.js          Reads meso.watch and cozy.markets exports (detects which by the column titles)
 │   ├── prefs.js        Hide and unhide choices
 │   ├── history.js      Imported snapshots (server or browser)
-│   ├── cursor.js       Animated MapleStory cursor: click, drag, scroll, busy, link and locked states
+│   ├── cursor.js       The game's own animated cursor: hover, press, pick up and hold, scroll arrows, busy coin
 │   ├── chart.js        Dependency-free SVG price chart
 │   └── data.js         Loads data/items.json
 ├── data/
@@ -49,8 +49,8 @@ pots/
 │   └── raw/            Scraping intermediates, kept for reference
 ├── assets/
 │   ├── icons/          Item icons (from ms-classic)
-│   └── cursor/zaytri/  Cursors by zaytri (credited in CREDITS.md); frames/ holds them as PNG frames
-│                       (rebuild with: node scripts/build-cursors.mjs)
+│   └── cursor/game/    MapleStory's cursor frames with their origins and delays (node scripts/fetch-game-cursors.mjs);
+│                       cursor/frames/ is what the page loads (node scripts/build-cursors.mjs)
 ├── tests/              Unit tests (npm test)
 ├── docs/               Roadmap and suggestions
 ├── LICENSE             Attribution license

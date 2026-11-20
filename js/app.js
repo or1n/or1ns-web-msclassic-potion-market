@@ -1,6 +1,6 @@
 import { loadItems } from "./data.js";
 import { mergeAll, enrich, buildSnapshot, BASELINE, GOOD_BELOW } from "./model.js";
-import { addSnapshot, latestSnapshot, priceHistory, exportJson, clearHistory, listSnapshots, initHistory, storageMode } from "./history.js";
+import { addSnapshot, currentPrices, priceHistory, exportJson, clearHistory, listSnapshots, initHistory, storageMode } from "./history.js";
 import { initPrefs, isHidden, hideItem, unhideItem, prefsMode } from "./prefs.js";
 import { renderBest, renderRanking, renderItemsTable, renderHistoryOptions, ageText } from "./ui.js";
 import { renderLineChart } from "./chart.js";
@@ -66,11 +66,11 @@ function passes(r) {
 
 // ---- data --------------------------------------------------------------
 function allRows() {
-  return mergeAll(state.reference, latestSnapshot()).map((r) => ({ ...enrich(r), hiddenNow: isHidden(r) }));
+  return mergeAll(state.reference, currentPrices()).map((r) => ({ ...enrich(r), hiddenNow: isHidden(r) }));
 }
 
 function refresh() {
-  const snap = latestSnapshot();
+  const snap = currentPrices();
   const rows = allRows();
   const visible = rows.filter((r) => !r.hiddenNow);
   const hidden = rows.filter((r) => r.hiddenNow);
@@ -78,8 +78,8 @@ function refresh() {
   const oldest = state.reference.map((r) => r.last_verified).filter(Boolean).sort()[0];
   $("verified-text").textContent = oldest ? `Reference data verified ${ageText(oldest)} (oldest item)` : "";
   $("lastimport-text").textContent = snap
-    ? `Last import ${new Date(snap.taken_at).toLocaleString()} · ${snap.items.length} CSV items matched`
-    : "No CSV imported yet. Import a meso.watch CSV export.";
+    ? `Last import ${new Date(snap.taken_at).toLocaleString()} · ${snap.items.length} items priced (${snap.sources.join(" + ")})`
+    : "No CSV imported yet. Import a meso.watch or cozy.markets CSV export.";
   $("save-mode").textContent = storageMode() === "server" && prefsMode() === "server"
     ? "Saved to data/ in this project"
     : "Saved in this browser only (run node server.mjs to save to the project)";
@@ -136,22 +136,30 @@ function renderSourcesFrom(meta) {
 
 // ---- events ------------------------------------------------------------
 $("csv").addEventListener("change", async (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
+  // One or more files (for example cozy.markets' potions and food exports together); each becomes a snapshot.
+  const files = [...(e.target.files || [])];
+  if (!files.length) return;
   const label = document.querySelector('label[for="csv"]');
   label.setAttribute("aria-busy", "true");
-  try {
-    const text = await file.text();
-    const snap = buildSnapshot(text, state.reference, new Date());
-    if (!snap.items.length) throw new Error("No reference items were found in this CSV.");
-    await addSnapshot(snap, text);
-    $("status").textContent = `Imported ${snap.items.length} items.`;
-    toast(`Imported ${snap.items.length} items from ${file.name}.`, { tone: "good" });
-  } catch (err) {
-    $("status").textContent = err.message;
-    toast(`Import failed: ${err.message}`, { tone: "bad" });
-  } finally {
-    label.removeAttribute("aria-busy");
+  const done = [];
+  const base = Date.now();
+  for (const [i, file] of files.entries()) {
+    try {
+      const text = await file.text();
+      const snap = buildSnapshot(text, state.reference, new Date(base + i));
+      if (!snap.items.length) throw new Error("no items of this app were found in it");
+      await addSnapshot(snap, text);
+      done.push(`${snap.items.length} from ${file.name} (${snap.source})`);
+    } catch (err) {
+      toast(`Import of ${file.name} failed: ${err.message}`, { tone: "bad" });
+    }
+  }
+  label.removeAttribute("aria-busy");
+  if (done.length) {
+    $("status").textContent = `Imported ${done.join(", ")}.`;
+    toast(`Imported ${done.join(", ")}.`, { tone: "good" });
+  } else {
+    $("status").textContent = "Nothing was imported.";
   }
   e.target.value = "";
   refresh();

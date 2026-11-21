@@ -43,12 +43,10 @@ html[data-cursor] :is(.rank-row, .eye-btn, .gh-link, .seg__btn) { cursor: var(--
   background: var(--panel); border: 1px solid var(--border); border-left: 6px solid var(--gold);
   padding: 14px; box-shadow: var(--shadow);
 }
-.best.is-hp { border-left-color: var(--hp); }
-.best.is-mp { border-left-color: var(--mp); }
+.best.is-hp, .best.is-mp { border-left-color: var(--accent); }   /* best deal = gold accent; red would read as a loss */
 .best .pixel-icon { --icon-box: 48px; }   /* icons at 100 % (shared .pixel-icon) */
 .best .big { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.best.is-hp .big { color: var(--hp); }
-.best.is-mp .big { color: var(--mp); }
+.best.is-hp .big, .best.is-mp .big { color: var(--accent); }
 
 /* Ranking rows */
 .rank-list { display: grid; gap: 6px; }

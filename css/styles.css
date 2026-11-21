@@ -93,18 +93,19 @@ html[data-cursor] :is(.rank-row, .eye-btn, .gh-link, .seg__btn) { cursor: var(--
 .table-wrap .num { text-align: right; font-variant-numeric: tabular-nums; }
 .table-wrap td.num { white-space: nowrap; }
 .table-wrap :is(th, td).col-icon { width: 52px; min-width: 52px; position: sticky; left: 0; z-index: 1; }
-.table-wrap :is(th, td).col-name { min-width: 150px; position: sticky; left: 52px; z-index: 1; box-shadow: 1px 0 0 var(--border); }
+.table-wrap :is(th, td).col-name { min-width: 130px; position: sticky; left: 52px; z-index: 1; box-shadow: 1px 0 0 var(--border); }
 .table-wrap th:is(.col-icon, .col-name) { z-index: 3; }
-.table-wrap td.col-desc { min-width: 200px; }
+.table-wrap td.col-desc { min-width: 150px; max-width: 190px; }
 .table-wrap td.col-effect, .table-wrap td.col-drops, .table-wrap td.col-match { white-space: nowrap; }
-.table-wrap :is(th, td).num { min-width: 70px; }
+.table-wrap :is(th, td).num { min-width: 56px; }
 .table-wrap th.num { max-width: 90px; }
-.table-wrap td.col-where { min-width: 250px; }
-.table-wrap :is(th, td).col-action { width: 56px; text-align: center; }
+.table-wrap td.col-where { min-width: 180px; }
+.table-wrap :is(th, td).col-action { width: 56px; text-align: center; position: sticky; right: 0; z-index: 1; box-shadow: -1px 0 0 var(--border); }   /* Hide stays in view when the table scrolls */
+.table-wrap th.col-action { z-index: 3; }
 .table-wrap .tag { margin-left: 0; }
 td .pixel-icon { display: block; }
 .desc { color: var(--muted); font-size: 0.78rem; }
-tr.is-missing td { opacity: 0.75; }
+tr.is-missing td { color: color-mix(in srgb, var(--fg), var(--panel) 30%); }   /* dimmed by colour, not opacity: pinned cells must stay solid */
 .dash { color: var(--muted); }
 .drops-count { font-weight: 700; color: var(--money); }
 .verified { font-size: 0.7rem; color: var(--muted); font-style: italic; white-space: nowrap; }
@@ -159,3 +160,6 @@ td.is-good { font-weight: 900; color: var(--good) !important; background: var(--
 .cursor-size { display: inline-flex; align-items: center; gap: 6px; }
 .cursor-size input { width: 72px; }
 .cursor-size output { min-width: 3.2em; text-align: right; }
+
+/* compact event cell: one line of what and where, dates on the next; full details in the tooltip */
+.where-event { display: grid; gap: 2px; }

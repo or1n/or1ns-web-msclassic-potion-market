@@ -1521,6 +1521,7 @@
       "how_to_get": "Event drop from Orange Slimes (Oct 28 – Nov 18, 2026).",
       "event": {
         "name": "Halloween Candies (Malady, Orange Slimes)",
+        "short": "Orange Slimes in towns",
         "start": "2026-10-28",
         "end": "2026-11-18",
         "end_time": "23:59 UTC",
@@ -1558,6 +1559,7 @@
       "how_to_get": "Event drop from Orange Slimes (Oct 28 – Nov 18, 2026).",
       "event": {
         "name": "Halloween Candies (Malady, Orange Slimes)",
+        "short": "Orange Slimes in towns",
         "start": "2026-10-28",
         "end": "2026-11-18",
         "end_time": "23:59 UTC",

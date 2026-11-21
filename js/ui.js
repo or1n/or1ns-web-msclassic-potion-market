@@ -37,12 +37,12 @@ export function groupShops(soldBy = []) {
 export function renderWhere(r) {
   if (r.event) {
     const e = r.event;
-    return `<div class="where-event">
-      <span class="tag tag-event">Event</span>
-      <strong>${esc(e.name)}</strong>
-      <span class="small">${esc(e.start)} → ${esc(e.end)} (${esc(e.end_time ?? "")})</span>
-      <span class="small">${esc(e.where ?? "")}</span>
-      ${e.source ? `<a class="small" href="${esc(e.source)}" target="_blank" rel="noopener">Event details</a>` : ""}
+    const md = (d) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "");
+    const ended = e.end && new Date(`${e.end}T23:59:59Z`) < new Date();
+    const full = [e.name, `${e.start} → ${e.end} (${e.end_time ?? ""})`, e.where].filter(Boolean).join(" · ");
+    return `<div class="where-event" title="${esc(full)}">
+      <span><span class="tag tag-event">Event</span> <strong>${esc(e.short ?? e.name)}</strong></span>
+      <span class="small">${esc(md(e.start))} – ${esc(md(e.end))}${ended ? " · ended" : ""}${e.source ? ` · <a href="${esc(e.source)}" target="_blank" rel="noopener">details</a>` : ""}</span>
     </div>`;
   }
   const groups = groupShops(r.sold_by);
@@ -114,7 +114,7 @@ export function renderItemsTable(el, rows, { filter = "all", action = "hide" } =
       <tr class="${missing ? "is-missing" : ""}">
         <td class="col-icon">${iconOf(r)}</td>
         <td class="col-name"><strong>${esc(r.name)}</strong><div class="small muted">${esc(r.subtype ?? "")}</div><div class="verified" title="Last checked against ms-classic">Verified ${ageText(r.last_verified)}</div></td>
-        <td class="col-desc"><div class="desc">${esc(r.description ?? "")}</div></td>
+        <td class="col-desc"><div class="desc clamp-3" title="${esc(r.description ?? "")}">${esc(r.description ?? "")}</div></td>
         <td class="col-effect">${effectTag(r)}</td>
         <td class="col-drops">${renderDrops(r)}</td>
         ${ppCell(r.npcPerPt, r.npcGood)}

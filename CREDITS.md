@@ -15,7 +15,7 @@ Add yourself here when you contribute: name, link, and what you did.
 | [MapleClassic Wiki](https://msclassic.wiki/) | Shop records | CC BY-NC-SA (non-commercial, share alike) |
 
 ## Cursors
-- **MapleStory game cursor** (Nexon; UI/Basic.img/Cursor and the gold meso coin Item/Special/0900.img/09000001, GMS v270, served as game data by [maplestory.io](https://maplestory.io/)): the pointer, clickable, pressed, pick-up and hold hands, scroll arrows, house and the spinning meso coin, with the game's own frame origins and delays. Downloaded by `scripts/fetch-game-cursors.mjs` into `assets/cursor/game/`. MapleStory artwork belongs to Nexon; used here non-commercially in a fan tool.
+- **MapleStory game cursor** (Nexon; UI/Basic.img/Cursor and the gold meso coin Item/Special/0900.img/09000001, GMS v270, served as game data by [maplestory.io](https://maplestory.io/)): the pointer, clickable, pressed, pick-up and hold hands, scroll arrows, house and the spinning meso coin, with the game's own frame origins and delays. Kept in the shared UI: downloaded by `shared/scripts/cursors/fetch-game-cursors.mjs` into `shared/design/cursors/maplestory/game/`. MapleStory artwork belongs to Nexon; used here non-commercially in a fan tool.
 
 ## Not used
 - Bubblez "Original MapleStory White" set: its public-domain claim does not cover the MapleStory artwork, so it is not bundled.

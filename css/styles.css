@@ -4,10 +4,6 @@
 :root {
   /* Wide enough for the whole items table on a full-HD screen. */
   --frame-max: 1560px;
-  --cursor: url("../assets/cursor/game/0_0.png") 0 3, default;
-  --cursor-hand: url("../assets/cursor/game/1_0.png") 3 6, pointer;
-  --cursor-grab: url("../assets/cursor/game/11_0.png") 5 2, grab;
-  --cursor-busy: url("../assets/cursor/game/meso_0.png") 12 12, progress;
 }
 :root[data-theme="dark"] {
   --bg: #1b1d21; --bg-2: #22252b; --panel: #2a2e35; --panel-2: #323740; --border: #3d434d;
@@ -26,19 +22,9 @@
   --good-bg: rgba(31, 122, 54, 0.14);
 }
 
-/* MapleStory cursors */
-body { cursor: var(--cursor); }
-a, button, label, select, .tab, .rank-row, .eye-btn, .gh-link, .seg__btn { cursor: var(--cursor-hand); }
-input, select { cursor: var(--cursor); }
-input[type="range"] { cursor: var(--cursor-grab); }
-html[data-loading], [aria-busy="true"] { cursor: var(--cursor-busy); }
-
-/* The animated MapleStory cursor (js/cursor.js) replaces the system one; text fields keep the text cursor. */
-html.has-ms-cursor, html.has-ms-cursor * { cursor: none !important; }
-html.has-ms-cursor :is(input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="file"]), textarea) { cursor: text !important; }
-.ms-cursor { position: fixed; top: 0; left: 0; z-index: 2147483647; pointer-events: none; will-change: transform; }
-.ms-cursor img { display: block; max-width: none; image-rendering: pixelated; user-select: none; }
-.ms-cursor.is-unavailable { opacity: 0.5; }
+/* MapleStory cursor: shared (components.css, js/cursor.mjs), switched on by data-cursor="maplestory" in index.html.
+   This app's own hand targets: */
+html[data-cursor] :is(.rank-row, .eye-btn, .gh-link, .seg__btn) { cursor: var(--cursor-hand); }
 
 #theme-icon { line-height: 1; }
 .view { display: none; }

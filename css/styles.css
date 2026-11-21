@@ -1,23 +1,18 @@
 /* Pot Checker: only what is specific to this app. Buttons, tabs, filters, tooltips, messages, dialogs, footer and
    the theme toggle come from ../../shared (tokens.css, layout.css, components.css).
-   The MapleStory look: stone-gray panels and gold accents, set by overriding the shared colour tokens. */
+   Colours: the shared MapleStory theme (/shared/design/themes/maplestory.css), as in every MapleStory app. */
 :root {
   /* Wide enough for the whole items table on a full-HD screen. */
   --frame-max: 1560px;
 }
 :root[data-theme="dark"] {
-  --bg: #1b1d21; --bg-2: #22252b; --panel: #2a2e35; --panel-2: #323740; --border: #3d434d;
-  --fg: #e9ebef; --muted: #9aa2ae;
-  --accent: #f2c94c; --accent-ink: #1d1a10; --link: #5fb3ff;
-  --gold: #f2c94c; --hp: #ff6f6f; --mp: #5fb8ff; --good: #7ddf8a; --warn: #f0c24a;
+  /* base colours: /shared/design/themes/maplestory.css; only meaning colours here */
+  --hp: #ff6f6f; --mp: #5fb8ff; --good: #7ddf8a; --warn: #f0c24a;
   --event: #c79bff; --shop: #7fd6a0; --ratio: #f5a95b; --money: #d6dbe3;
   --good-bg: rgba(125, 223, 138, 0.16);
 }
 :root[data-theme="light"] {
-  --bg: #e7e9ec; --bg-2: #dfe2e6; --panel: #f6f7f9; --panel-2: #ebedf1; --border: #c7ccd4;
-  --fg: #22262c; --muted: #5b6370;
-  --accent: #b7860b; --accent-ink: #ffffff; --link: #1f6fb8;
-  --gold: #b7860b; --hp: #c42b2b; --mp: #1d64b5; --good: #1f7a36; --warn: #8a6410;
+  --hp: #c42b2b; --mp: #1d64b5; --good: #1f7a36; --warn: #8a6410;
   --event: #7a3fb3; --shop: #1f7a4a; --ratio: #a35a12; --money: #33383f;
   --good-bg: rgba(31, 122, 54, 0.14);
 }

@@ -1,7 +1,7 @@
 const fmt = (n, d = 2) => (n == null || Number.isNaN(n) ? "—" : n.toLocaleString("en-US", { maximumFractionDigits: d }));
 const fmtX = (n) => (n == null ? "—" : `${n.toFixed(2)}×`);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const iconOf = (r) => (r.icon ? `<img src="${esc(r.icon)}" alt="" loading="lazy">` : `<span class="dash">?</span>`);
+const iconOf = (r) => (r.icon ? `<img class="pixel-icon" src="${esc(r.icon)}" alt="" loading="lazy">` : `<span class="dash">?</span>`);
 /** Human age of an ISO timestamp, e.g. "just now", "14 min ago", "3 h ago", "2 d ago". */
 export function ageText(iso, now = Date.now()) {
   const t = Date.parse(iso);

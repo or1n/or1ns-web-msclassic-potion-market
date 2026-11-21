@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/shared/design/tokens.css">
 <link rel="stylesheet" href="/shared/design/layout.css">
 <link rel="stylesheet" href="/shared/design/components.css?v=4">
-<link rel="stylesheet" href="css/styles.css?v=20">
+<link rel="stylesheet" href="css/styles.css?v=21">
 </head>
 <body>
 <div class="frame">
@@ -23,24 +23,15 @@
     </div>
 
     <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
-      <button class="tab is-active" data-view="ranking-HP" type="button" role="tab" aria-selected="true" aria-label="Best HP" title="Best HP: the cheapest healing per HP point">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.5C11.8 6.2 13.3 5 15.4 5 19 5 21.1 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>
-      </button>
-      <button class="tab" data-view="ranking-MP" type="button" role="tab" aria-selected="false" aria-label="Best MP" title="Best MP: the cheapest mana per MP point">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-3.5 4.6-6 8.2-6 11.5A6 6 0 0 0 12 20a6 6 0 0 0 6-6.5C18 10.2 15.5 6.6 12 2z"/></svg>
-      </button>
-      <button class="tab" data-view="items" type="button" role="tab" aria-selected="false" aria-label="All items" title="All items: every potion and food with prices and shops">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v4H4zM10 5h10v4H10zM4 11h4v4H4zM10 11h10v4H10zM4 17h4v4H4zM10 17h10v4H10z"/></svg>
-      </button>
-      <button class="tab" data-view="hidden" type="button" role="tab" aria-selected="false" aria-label="Hidden items" title="Hidden items: the ones you hid, to bring back">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-      </button>
-      <button class="tab" data-view="history" type="button" role="tab" aria-selected="false" aria-label="Price history" title="Price history: an item's market price over your imports">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18v2H3zM5 16l4-5 3 3 6-8 1.5 1.1L13 16l-3-3-3.2 4.1z"/></svg>
-      </button>
+      <button class="tab is-active" data-view="ranking-HP" type="button" role="tab" aria-selected="true" aria-label="Best HP" title="Best HP: the cheapest healing per HP point">Best HP</button>
+      <button class="tab" data-view="ranking-MP" type="button" role="tab" aria-selected="false" aria-label="Best MP" title="Best MP: the cheapest mana per MP point">Best MP</button>
+      <button class="tab" data-view="items" type="button" role="tab" aria-selected="false" aria-label="All items" title="All items: every potion and food with prices and shops">All items</button>
+      <button class="tab" data-view="hidden" type="button" role="tab" aria-selected="false" aria-label="Hidden items" title="Hidden items: the ones you hid, to bring back">Hidden items</button>
+      <button class="tab" data-view="history" type="button" role="tab" aria-selected="false" aria-label="Price history" title="Price history: an item's market price over your imports">Price history</button>
     </nav>
 
     <div class="topbar__actions">
+      <label class="cursor-size" title="Cursor size"><span class="small muted">Cursor</span><input id="cursor-size" type="range" min="1" max="3" step="0.1" aria-label="Cursor size"><output id="cursor-size-out" class="small"></output></label>
       <button id="theme-btn" class="icon-btn" type="button" aria-label="Switch to light mode">
         <span id="theme-icon" aria-hidden="true">☾</span>
       </button>
@@ -121,6 +112,6 @@
   </footer>
 </div>
 
-<script type="module" src="js/app.js?v=21"></script>
+<script type="module" src="js/app.js?v=22"></script>
 </body>
 </html>

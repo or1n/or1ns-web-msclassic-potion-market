@@ -45,7 +45,7 @@ html[data-cursor] :is(.rank-row, .eye-btn, .gh-link, .seg__btn) { cursor: var(--
 }
 .best.is-hp { border-left-color: var(--hp); }
 .best.is-mp { border-left-color: var(--mp); }
-.best img { width: 48px; height: 48px; image-rendering: pixelated; object-fit: contain; }
+.best .pixel-icon { --icon-box: 48px; }   /* icons at 100 % (shared .pixel-icon) */
 .best .big { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .best.is-hp .big { color: var(--hp); }
 .best.is-mp .big { color: var(--mp); }
@@ -60,7 +60,7 @@ html[data-cursor] :is(.rank-row, .eye-btn, .gh-link, .seg__btn) { cursor: var(--
 }
 .rank-row:hover, .rank-row.is-selected { border-color: var(--gold); }
 .rank-row:active { background: var(--panel-2); }
-.rank-row img { width: 48px; height: 48px; image-rendering: pixelated; object-fit: contain; }
+.rank-row .pixel-icon { --icon-box: 48px; }
 .rank-main { display: grid; gap: 2px; min-width: 0; }
 .rank-name { font-weight: 700; }
 .rank-desc, .rank-meta { color: var(--muted); font-size: 0.84rem; }
@@ -104,7 +104,7 @@ html[data-cursor] :is(.rank-row, .eye-btn, .gh-link, .seg__btn) { cursor: var(--
 .table-wrap td.col-where { min-width: 250px; }
 .table-wrap :is(th, td).col-action { width: 56px; text-align: center; }
 .table-wrap .tag { margin-left: 0; }
-td img { width: 36px; height: 36px; image-rendering: pixelated; object-fit: contain; background: transparent; display: block; }
+td .pixel-icon { display: block; }
 .desc { color: var(--muted); font-size: 0.78rem; }
 tr.is-missing td { opacity: 0.75; }
 .dash { color: var(--muted); }
@@ -156,3 +156,8 @@ td.is-good { font-weight: 900; color: var(--good) !important; background: var(--
   .tabs { justify-self: center; }
   .brand__sub { display: none; }
 }
+
+/* cursor-size slider (shared bindCursorSize) */
+.cursor-size { display: inline-flex; align-items: center; gap: 6px; }
+.cursor-size input { width: 72px; }
+.cursor-size output { min-width: 3.2em; text-align: right; }

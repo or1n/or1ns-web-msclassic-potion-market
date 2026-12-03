@@ -141,6 +141,6 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`MSClassic Pot Checker: http://localhost:${PORT}`);
+  console.log(`MSClassic Potion Market: http://localhost:${PORT}`);
   console.log(`Data folder: ${DATA}`);
 });

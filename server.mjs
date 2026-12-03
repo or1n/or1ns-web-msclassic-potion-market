@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const SHARED = resolve(ROOT, "..", "..", "..", "shared");
-const DATA = join(ROOT, "data");
+const DATA = resolve(ROOT, "..", "..", "data", "potion-market");
 const IMPORTS = join(DATA, "imports");
 const DB_FILE = join(DATA, "history.json");
 const PREFS_FILE = join(DATA, "prefs.json");
@@ -131,6 +131,7 @@ const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://localhost:${PORT}`);
     if (url.pathname.startsWith("/api/")) return await handleApi(req, res, url);
+    if (url.pathname.startsWith("/data/")) { const f = normalize(join(DATA, decodeURIComponent(url.pathname.slice(6)))); if (!f.startsWith(DATA + sep)) return send(res, 403, "Forbidden", "text/plain"); return send(res, 200, await readFile(f), TYPES[extname(f).toLowerCase()] || "application/octet-stream"); }
     if (url.pathname.startsWith("/shared/")) { const rel = decodeURIComponent(url.pathname.slice(8)); const f = normalize(join(SHARED, rel)); if (!f.startsWith(SHARED + sep)) return send(res, 403, "Forbidden", "text/plain"); return send(res, 200, await readFile(f), TYPES[extname(f).toLowerCase()] || "application/octet-stream"); }
     return await handleStatic(req, res, url);
   } catch (err) {

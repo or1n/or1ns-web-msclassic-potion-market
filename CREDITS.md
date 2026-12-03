@@ -19,7 +19,20 @@ Add yourself here when you contribute: name, link, and what you did.
 | --- | --- | --- |
 | User planner brief | Scroll types per slot, 100%/60%/10%/chaos rates, starting items (brown/green china, sauna robe example, claw scroll price 60K from NPC), star-set guess (2000 total, 3×700) | Entered by the user; not verified against the game |
 | cozy.markets | Item pages (`/items/<id>`) opened by you; the Chrome extension exports only what you have open | Use only your own exports; no crawling |
-| Community damage convention | Damage builder formula in `js/planner/math.mjs` | UNVERIFIED; check on a wiki before use |
+| Community damage convention | Old damage builder formula in `js/planner/math.mjs` (superseded) | UNVERIFIED |
+
+## Assassin workbook (workbook.html, data/assassin-workbook.json)
+Source: your workbook `Assassin_damage_planner.xlsx` (Downloads, 3 Dec 2026), imported by `scripts/import-xlsx.mjs`. Its own sources, as written in the workbook:
+| Source | Used for | Terms |
+| --- | --- | --- |
+| [meowdb.com](https://meowdb.com/msclassic) | Damage formula constants (Claw Mastery 0.77, star multiplier 2.5, base multipliers 0.8 and 1.0, credit Slash); Claw NPC price 60K (El Moth, Victoria Road) | **Permission and credit required before use. Not fetched by this project; the formula is used under the workbook owner's own copy. Ask meowdb.com.** |
+| [meso.watch](https://meso.watch/) | Typical Windia sale prices for scrolls, stars, capes, body, hats (the workbook's Prices tab) | Use only your own exports; no crawling |
+| [cozy.markets](https://cozy.markets/) | Claw asks and pre-scrolled listings (the workbook's Prices tab, 26 Nov 2026) | Use only your own exports; no crawling |
+| [henesys.gg](https://henesys.gg/) | Low-DEX sin guide: a scrolled Steel Avarice resells for about 450K (basis of the 80% resale haircut) | Cited by the workbook; not re-checked |
+| [sixpath.wiki](https://sixpath.wiki/) | Green Goni shoes give +5 DEX (cited by the workbook, not used in the numbers) | Cited by the workbook; not re-checked |
+Assumptions the workbook states and this project keeps: resale of failed items 80% (Inputs and Self vs buy); Sauna Robe and Moon sets excluded; accuracy and monster defence not modelled.
+
+**Not verified:** Green Sonata (DEX 5), Green China and Brown China pants stat types (inferred from colour, per the workbook's Notes).
 
 Not yet sourced (no records invented): equip database for levels 0–60, all claws, all stars, buffs, monster defence and potion data. Add them to `data/planner-data.json` with a citation.
 

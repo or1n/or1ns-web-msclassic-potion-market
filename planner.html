@@ -93,14 +93,14 @@
       <section class="tile-surface">
         <header class="tile__head"><h2 class="tile__title">Damage builder</h2></header>
         <div class="tile__body">
-          <p class="text-warn small">Formula is an unverified convention; see Reference. Numbers are not checked against the game.</p>
+          <p class="tile__sub">Formula and constants from the Assassin workbook (Inputs tab). See the Assassin Workbook page for sources and the full plan.</p>
           <div class="form-grid">
-            <label class="field"><span class="field__label">LUK</span><input id="d-luk" type="number" value="0"></label>
-            <label class="field"><span class="field__label">DEX</span><input id="d-dex" type="number" value="0"></label>
-            <label class="field"><span class="field__label">Weapon attack (claw)</span><input id="d-wa" type="number" value="0"></label>
-            <label class="field"><span class="field__label">Attack %</span><input id="d-atk" type="number" value="0"></label>
-            <label class="field"><span class="field__label">Skill %</span><input id="d-skill" type="number" value="100"></label>
-            <label class="field"><span class="field__label">Mastery %</span><input id="d-mast" type="number" value="100"></label>
+            <label class="field"><span class="field__label">LUK</span><input id="d-luk" type="number" value="210"></label>
+            <label class="field"><span class="field__label">STR + DEX</span><input id="d-dex" type="number" value="54"></label>
+            <label class="field"><span class="field__label">W.ATK (claw)</span><input id="d-wa" type="number" value="55"></label>
+            <label class="field"><span class="field__label">Attack Power</span><input id="d-ap" type="number" value="30"></label>
+            <label class="field"><span class="field__label">Crit rate %</span><input id="d-crit" type="number" value="22"></label>
+            <label class="field"><span class="field__label">Crit damage %</span><input id="d-cdmg" type="number" value="58"></label>
           </div>
           <p id="d-out" class="text-big"></p>
         </div>
@@ -165,6 +165,23 @@
     </section>
   </main>
 </div>
+  <div id="site-footer"></div>
+<script type="module">
+import { renderFooter } from "/shared/js/footer.mjs";
+renderFooter(document.getElementById("site-footer"), {
+  sources: [
+    { name: "cozy.markets", url: "https://cozy.markets/", used: "item pages you open; export with the Chrome extension" },
+    { name: "meso.watch", url: "https://meso.watch/", used: "Cash Shop and sale prices (you import the CSV)" },
+    { name: "meowdb", url: "https://meowdb.com/msclassic", used: "damage formula via the workbook. Permission and credit required" },
+  ],
+  apps: [
+    { name: "Thief Planner", url: "planner.html", here: true },
+    { name: "Assassin workbook", url: "workbook.html" },
+    { name: "Pot Checker", url: "index.html" },
+    { name: "Cash Portfolio", url: "http://localhost:8766" },
+  ],
+});
+</script>
 <script type="module" src="js/planner/app.mjs"></script>
 </body>
 </html>

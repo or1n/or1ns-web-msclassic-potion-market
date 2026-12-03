@@ -1,5 +1,6 @@
 // Thief Planner page wiring. Maths lives in math.mjs; reference data in ../../data/planner-data.json.
 import { initTabs } from "../../../shared/js/ui.mjs";
+import { starDamage } from "./damage.mjs";
 import { expectedCostToFinish, comparePaths, buyPartialCost, starSets, maxDamage, chance, cozyItemUrl, parseMarketExport, lowestPrice } from "./math.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -94,8 +95,8 @@ function renderEquip() {
 
 // ---------- Damage ----------
 function renderDamage() {
-  const dmg = maxDamage({ primary: num("d-luk"), secondary: num("d-dex"), weaponAttack: num("d-wa"), attackPct: num("d-atk"), skillPct: num("d-skill") || 100, masteryPct: num("d-mast") || 100 });
-  $("d-out").textContent = `Max damage (unverified): ${fmt(dmg)}`;
+  const r = starDamage({ wAtk: num("d-wa"), luk: num("d-luk"), strDex: num("d-dex"), attackPower: num("d-ap") || 30, crit: num("d-crit") / 100, critDmg: num("d-cdmg") / 100 });
+  $("d-out").textContent = `Min ${fmt(r.min)} · Max ${fmt(r.max)} · Average ${fmt(r.avg)} per star throw (workbook formula)`;
 }
 
 // ---------- Budgets & goals ----------

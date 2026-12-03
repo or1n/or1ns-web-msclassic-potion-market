@@ -4,3 +4,8 @@
 body { margin: 0; padding: var(--space-3); }
 .view { display: none; }
 .view.is-active { display: grid; gap: var(--space-3); }
+/* wide workbook tables scroll inside their tile, never the whole page (phone width) */
+.tile__body { overflow-x: auto; }
+.fresh--fresh { color: var(--good, #7ddf8a); }
+.fresh--aging { color: var(--warn, #f0c24a); }
+.fresh--stale { color: var(--bad, #db9393); }

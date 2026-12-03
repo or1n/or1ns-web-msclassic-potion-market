@@ -1,0 +1,10431 @@
+{
+ "source": "Assassin_damage_planner.xlsx (your workbook, Downloads, 3 Dec 2026)",
+ "imported_at": "2026-12-03T16:36:25.484Z",
+ "note": "Values only. Formulas are not kept; the numbers are as the workbook showed them when saved.",
+ "sheets": {
+  "Dashboard": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "MapleStory Classic - Assassin damage planner (Windia)"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "Level 50 Sin  |  best expected damage per budget  |  market asks 26 Nov 2026  |  all numbers are live formulas"
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "B": "Budget (M):",
+     "C": 10,
+     "E": "<- pick 1-30 from the dropdown"
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "B": "Avg damage / throw",
+     "D": "Index vs 1M build",
+     "F": "Damage range (no crit)",
+     "H": "Spent"
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "B": 549.1860825,
+     "D": 1.3243999485106,
+     "F": "429 - 531",
+     "H": 9928640
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "B": "Gain vs previous 1M",
+     "D": "Total W.ATK",
+     "F": "Crit rate x crit dmg",
+     "H": "Cider uplift"
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "B": 0.0145177840753461,
+     "D": 66,
+     "F": "25% x 58%",
+     "H": 0.0137603632735905
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "B": "Gear for selected budget"
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "B": "Slot",
+     "C": "Cost (mesos)",
+     "D": "Share of spend",
+     "E": "W.ATK",
+     "F": "LUK-equiv",
+     "G": "STR",
+     "H": "Crit rate +",
+     "I": "Crit dmg +",
+     "J": "Item"
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "B": "Claw",
+     "C": 2136000,
+     "D": 0.215135204821607,
+     "E": 41,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt"
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "B": "Stars",
+     "C": 3000000,
+     "D": 0.302156186547201,
+     "E": 21,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": "Icicle x3 sets (2400)"
+    }
+   },
+   {
+    "row": 16,
+    "cells": {
+     "B": "Gloves",
+     "C": 2845000,
+     "D": 0.286544783575595,
+     "E": 4,
+     "F": 4,
+     "G": 0,
+     "H": 0.05,
+     "I": 0,
+     "J": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt"
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "B": "Cape",
+     "C": 974640,
+     "D": 0.0981645018854546,
+     "E": 0,
+     "F": 10,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt"
+    }
+   },
+   {
+    "row": 18,
+    "cells": {
+     "B": "Earring",
+     "C": 454000,
+     "D": 0.0457263028974764,
+     "E": 0,
+     "F": 7,
+     "G": 0,
+     "H": 0,
+     "I": 0.03,
+     "J": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt"
+    }
+   },
+   {
+    "row": 19,
+    "cells": {
+     "B": "Body",
+     "C": 330000,
+     "D": 0.0332371805201921,
+     "E": 0,
+     "F": 10,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": "Green China top + Green China pants"
+    }
+   },
+   {
+    "row": 20,
+    "cells": {
+     "B": "Hat",
+     "C": 189000,
+     "D": 0.0190358397524737,
+     "E": 0,
+     "F": 5,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 21,
+    "cells": {
+     "B": "Total",
+     "C": 9928640,
+     "D": 1,
+     "E": 66,
+     "F": 36,
+     "G": 0,
+     "H": 0.05,
+     "I": 0.03
+    }
+   }
+  ],
+  "Plan": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "Budget plan 1M - 30M"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "Every cell is a formula over Builds + Inputs. Index: 1M build = 100%. Damage = per star throw."
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "A": "Budget (M)",
+     "B": "Spent (mesos)",
+     "C": "Unspent",
+     "D": "Total W.ATK",
+     "E": "LUK total",
+     "F": "STR+DEX total",
+     "G": "Crit rate",
+     "H": "Crit dmg",
+     "I": "Min dmg",
+     "J": "Max dmg",
+     "K": "Avg dmg (crit-weighted)",
+     "L": "Index (1M=100%)",
+     "M": "Index pts vs prev 1M",
+     "N": "Avg dmg gain vs prev 1M",
+     "O": "Avg dmg % vs prev 1M",
+     "P": "Pts per extra 1M spent",
+     "Q": "W.ATK gain vs prev",
+     "R": "Avg dmg with Cider",
+     "S": "Cider uplift",
+     "T": "Mesos per +1 index pt (cumulative)",
+     "U": "Gear DEX, no-req items",
+     "V": "Gear DEX total",
+     "W": "Base DEX needed"
+    }
+   },
+   {
+    "row": 5,
+    "cells": {
+     "A": 1,
+     "B": 991295,
+     "C": 8705,
+     "D": 55,
+     "E": 210,
+     "F": 54,
+     "G": 0.22,
+     "H": 0.58,
+     "I": 329.0375,
+     "J": 406.45,
+     "K": 414.6678525,
+     "L": 1,
+     "M": 0,
+     "N": 0,
+     "O": 0,
+     "P": 0,
+     "Q": 0,
+     "R": 420.8696525,
+     "S": 0.0149560665544963,
+     "T": 0,
+     "U": 3,
+     "V": 3,
+     "W": 47
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "A": 2,
+     "B": 1984795,
+     "C": 15205,
+     "D": 56,
+     "E": 224.3,
+     "F": 54,
+     "G": 0.27,
+     "H": 0.58,
+     "I": 350.4354,
+     "J": 433.86,
+     "K": 453.55802982,
+     "L": 1.09378633305074,
+     "M": 9.37863330507398,
+     "N": 38.8901773200001,
+     "O": 0.0937863330507398,
+     "P": 9.43999326127225,
+     "Q": 1,
+     "R": 460.03498982,
+     "S": 0.0142803336599959,
+     "T": 105932.279009406,
+     "U": 7.3,
+     "V": 17.3,
+     "W": 32.7
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "A": 3,
+     "B": 2999300,
+     "C": 700,
+     "D": 58,
+     "E": 228.3,
+     "F": 54,
+     "G": 0.27,
+     "H": 0.58,
+     "I": 367.41695,
+     "J": 455.155,
+     "K": 475.693358685,
+     "L": 1.14716719855924,
+     "M": 5.33808655084977,
+     "N": 22.135328865,
+     "O": 0.0488037415494214,
+     "P": 5.26176465453573,
+     "Q": 2,
+     "R": 482.401638685,
+     "S": 0.0141021098519101,
+     "T": 136443.787722965,
+     "U": 11.3,
+     "V": 21.3,
+     "W": 28.7
+    }
+   },
+   {
+    "row": 8,
+    "cells": {
+     "A": 4,
+     "B": 3989300,
+     "C": 10700,
+     "D": 59,
+     "E": 232,
+     "F": 59,
+     "G": 0.27,
+     "H": 0.58,
+     "I": 380.904,
+     "J": 471.41,
+     "K": 492.8931862,
+     "L": 1.18864576365972,
+     "M": 4.14785651004859,
+     "N": 17.199827515,
+     "O": 0.036157384165604,
+     "P": 4.18975405055413,
+     "Q": 1,
+     "R": 499.7171262,
+     "S": 0.0138446628824589,
+     "T": 158922.466205377,
+     "U": 15,
+     "V": 30,
+     "W": 25
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "A": 5,
+     "B": 4888800,
+     "C": 111200,
+     "D": 60,
+     "E": 232,
+     "F": 59,
+     "G": 0.29,
+     "H": 0.58,
+     "I": 387.36,
+     "J": 479.4,
+     "K": 506.274516,
+     "L": 1.22091575931848,
+     "M": 3.22699956587547,
+     "N": 13.3813298000001,
+     "O": 0.0271485388206814,
+     "P": 3.58754815550358,
+     "Q": 1,
+     "R": 513.283716,
+     "S": 0.0138446628824587,
+     "T": 176424.941888426,
+     "U": 15,
+     "V": 30,
+     "W": 25
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "A": 6,
+     "B": 5981800,
+     "C": 18200,
+     "D": 62,
+     "E": 231.3,
+     "F": 59,
+     "G": 0.27,
+     "H": 0.58,
+     "I": 399.43655,
+     "J": 494.295,
+     "K": 516.844955365,
+     "L": 1.24640709967986,
+     "M": 2.54913403613799,
+     "N": 10.570439365,
+     "O": 0.0208788691331245,
+     "P": 2.3322360806386,
+     "Q": 2,
+     "R": 524.015875365,
+     "S": 0.013874412288567,
+     "T": 202530.89324471,
+     "U": 14.3,
+     "V": 29.3,
+     "W": 25.7
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "A": 7,
+     "B": 6979800,
+     "C": 20200,
+     "D": 64,
+     "E": 231,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.57,
+     "I": 411.952,
+     "J": 509.76,
+     "K": 526.52798,
+     "L": 1.26975837848438,
+     "M": 2.33512788045223,
+     "N": 9.68302463500004,
+     "O": 0.0187348730687751,
+     "P": 2.33980749544311,
+     "Q": 2,
+     "R": 533.83998,
+     "S": 0.0138872012081863,
+     "T": 221995.143715128,
+     "U": 14,
+     "V": 29,
+     "W": 26
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "A": 8,
+     "B": 7908906.66666667,
+     "C": 91093.333333333,
+     "D": 64,
+     "E": 235,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.58,
+     "I": 416.88,
+     "J": 516.16,
+     "K": 534.1654,
+     "L": 1.28817654124755,
+     "M": 1.84181627631719,
+     "N": 7.63741999999991,
+     "O": 0.0145052500343854,
+     "P": 1.98235180350715,
+     "Q": 0,
+     "R": 541.4934,
+     "S": 0.0137185972734288,
+     "T": 240047.702589512,
+     "U": 18,
+     "V": 33,
+     "W": 22
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "A": 9,
+     "B": 8979573.33333333,
+     "C": 20426.666666666,
+     "D": 65,
+     "E": 235,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.57,
+     "I": 423.39375,
+     "J": 524.225,
+     "K": 541.3272109375,
+     "L": 1.3054477400982,
+     "M": 1.72711988506513,
+     "N": 7.16181093750004,
+     "O": 0.013407478165939,
+     "P": 1.61312567098238,
+     "Q": 1,
+     "R": 548.7534609375,
+     "S": 0.0137185972734288,
+     "T": 261526.843536804,
+     "U": 18,
+     "V": 33,
+     "W": 22
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "A": 10,
+     "B": 9928640,
+     "C": 71360,
+     "D": 66,
+     "E": 234,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.58,
+     "I": 428.637,
+     "J": 530.64,
+     "K": 549.1860825,
+     "L": 1.3243999485106,
+     "M": 1.89522084123943,
+     "N": 7.85887156249999,
+     "O": 0.0145177840753461,
+     "P": 1.99693120389094,
+     "Q": 1,
+     "R": 556.7430825,
+     "S": 0.0137603632735905,
+     "T": 275503.896996088,
+     "U": 17,
+     "V": 32,
+     "W": 23
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "A": 11,
+     "B": 10807066.6666667,
+     "C": 192933.333333334,
+     "D": 67,
+     "E": 233,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.58,
+     "I": 433.84175,
+     "J": 537.005,
+     "K": 555.809764375,
+     "L": 1.34037341217571,
+     "M": 1.59734636651148,
+     "N": 6.62368187499999,
+     "O": 0.0120609062867139,
+     "P": 1.81841743554174,
+     "Q": 1,
+     "R": 563.481264375,
+     "S": 0.0138023843618986,
+     "T": 288382.444560606,
+     "U": 16,
+     "V": 31,
+     "W": 24
+    }
+   },
+   {
+    "row": 16,
+    "cells": {
+     "A": 12,
+     "B": 11871800,
+     "C": 128200,
+     "D": 68,
+     "E": 232,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.58,
+     "I": 439.008,
+     "J": 543.32,
+     "K": 562.38278,
+     "L": 1.35622469069989,
+     "M": 1.58512785241776,
+     "N": 6.57301562500004,
+     "O": 0.0118260168250035,
+     "P": 1.48875573140482,
+     "Q": 1,
+     "R": 570.16878,
+     "S": 0.0138446628824587,
+     "T": 305439.383739027,
+     "U": 15,
+     "V": 30,
+     "W": 25
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "A": 13,
+     "B": 12892195.5555556,
+     "C": 107804.444444444,
+     "D": 68,
+     "E": 236,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.57,
+     "I": 444.244,
+     "J": 550.12,
+     "K": 568.030435,
+     "L": 1.36984439853581,
+     "M": 1.36197078359239,
+     "N": 5.64765499999999,
+     "O": 0.0100423682958428,
+     "P": 1.33474785947187,
+     "Q": 0,
+     "R": 575.799435,
+     "S": 0.0136770840456815,
+     "T": 321781.284309572,
+     "U": 19,
+     "V": 34,
+     "W": 21
+    }
+   },
+   {
+    "row": 18,
+    "cells": {
+     "A": 14,
+     "B": 13979299.2592593,
+     "C": 20700.7407407407,
+     "D": 68.2,
+     "E": 237,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.57,
+     "I": 446.86345,
+     "J": 553.443,
+     "K": 571.4250595625,
+     "L": 1.3780307687645,
+     "M": 0.818637022868818,
+     "N": 3.3946245625001,
+     "O": 0.0059761314770046,
+     "P": 0.753044093290977,
+     "Q": 0.200000000000003,
+     "R": 579.2169095625,
+     "S": 0.0136358213025618,
+     "T": 343570.030072083,
+     "U": 20,
+     "V": 35,
+     "W": 20
+    }
+   },
+   {
+    "row": 19,
+    "cells": {
+     "A": 15,
+     "B": 14787906.6666667,
+     "C": 212093.333333334,
+     "D": 69,
+     "E": 235,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.58,
+     "I": 449.44875,
+     "J": 556.485,
+     "K": 575.897071875,
+     "L": 1.38881533353252,
+     "M": 1.07845647680147,
+     "N": 4.47201231249983,
+     "O": 0.0078260696440644,
+     "P": 1.33372074868726,
+     "Q": 0.799999999999997,
+     "R": 583.797571875,
+     "S": 0.0137185972734288,
+     "T": 354837.129012373,
+     "U": 18,
+     "V": 33,
+     "W": 22
+    }
+   },
+   {
+    "row": 20,
+    "cells": {
+     "A": 16,
+     "B": 15820780.7407407,
+     "C": 179219.259259259,
+     "D": 69,
+     "E": 237,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.58,
+     "I": 452.10525,
+     "J": 559.935,
+     "K": 579.393043125,
+     "L": 1.39724610825721,
+     "M": 0.843077472469389,
+     "N": 3.49597125000003,
+     "O": 0.00607047929349225,
+     "P": 0.816244200170452,
+     "Q": 0,
+     "R": 587.293543125,
+     "S": 0.0136358213025622,
+     "T": 373307.262991205,
+     "U": 20,
+     "V": 35,
+     "W": 20
+    }
+   },
+   {
+    "row": 21,
+    "cells": {
+     "A": 17,
+     "B": 16901573.3333333,
+     "C": 98426.6666666642,
+     "D": 70,
+     "E": 234,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.58,
+     "I": 454.615,
+     "J": 562.8,
+     "K": 582.4700875,
+     "L": 1.40466661205669,
+     "M": 0.742050379948367,
+     "N": 3.07704437500001,
+     "O": 0.00531080656130034,
+     "P": 0.686579816547728,
+     "Q": 1,
+     "R": 590.4850875,
+     "S": 0.0137603632735903,
+     "T": 393170.028346798,
+     "U": 17,
+     "V": 32,
+     "W": 23
+    }
+   },
+   {
+    "row": 22,
+    "cells": {
+     "A": 18,
+     "B": 17928232.5925926,
+     "C": 71767.4074074067,
+     "D": 70,
+     "E": 237,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.57,
+     "I": 458.6575,
+     "J": 568.05,
+     "K": 586.506659375,
+     "L": 1.41440108230961,
+     "M": 0.973447025291185,
+     "N": 4.03657187500005,
+     "O": 0.00693009299812331,
+     "P": 0.948169528021921,
+     "Q": 0,
+     "R": 594.504159375,
+     "S": 0.0136358213025618,
+     "T": 408708.816545482,
+     "U": 20,
+     "V": 35,
+     "W": 20
+    }
+   },
+   {
+    "row": 23,
+    "cells": {
+     "A": 19,
+     "B": 18824472.0987654,
+     "C": 175527.901234567,
+     "D": 70,
+     "E": 238,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.57,
+     "I": 460.005,
+     "J": 569.8,
+     "K": 588.27610625,
+     "L": 1.41866822494999,
+     "M": 0.426714264038597,
+     "N": 1.76944687500009,
+     "O": 0.00301692546319199,
+     "P": 0.476116329507467,
+     "Q": 0,
+     "R": 596.27360625,
+     "S": 0.0135948067838085,
+     "T": 425950.096902996,
+     "U": 21,
+     "V": 36,
+     "W": 19
+    }
+   },
+   {
+    "row": 24,
+    "cells": {
+     "A": 20,
+     "B": 19937906.6666667,
+     "C": 62093.3333333321,
+     "D": 71,
+     "E": 235,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.58,
+     "I": 462.47625,
+     "J": 572.615,
+     "K": 592.589740625,
+     "L": 1.4290708504465,
+     "M": 1.04026254965108,
+     "N": 4.31363437499988,
+     "O": 0.00733266969229351,
+     "P": 0.934282605947759,
+     "Q": 1,
+     "R": 600.719240625,
+     "S": 0.0137185972734286,
+     "T": 441573.032680973,
+     "U": 18,
+     "V": 33,
+     "W": 22
+    }
+   },
+   {
+    "row": 25,
+    "cells": {
+     "A": 21,
+     "B": 20970780.7407407,
+     "C": 29219.2592592612,
+     "D": 71,
+     "E": 237,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.58,
+     "I": 465.20975,
+     "J": 576.165,
+     "K": 596.187044375,
+     "L": 1.43774599545307,
+     "M": 0.867514500656896,
+     "N": 3.59730375000004,
+     "O": 0.00607047929349225,
+     "P": 0.839903452349298,
+     "Q": 0,
+     "R": 604.316544375,
+     "S": 0.0136358213025618,
+     "T": 456417.327588839,
+     "U": 20,
+     "V": 35,
+     "W": 20
+    }
+   },
+   {
+    "row": 26,
+    "cells": {
+     "A": 22,
+     "B": 21811047.4074074,
+     "C": 188952.592592593,
+     "D": 71,
+     "E": 238,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.58,
+     "I": 466.5765,
+     "J": 577.94,
+     "K": 597.98569625,
+     "L": 1.44208356795636,
+     "M": 0.433757250328481,
+     "N": 1.79865187500013,
+     "O": 0.00301692546319199,
+     "P": 0.516213801565155,
+     "Q": 0,
+     "R": 606.11519625,
+     "S": 0.0135948067838083,
+     "T": 470946.081611945,
+     "U": 21,
+     "V": 36,
+     "W": 19
+    }
+   },
+   {
+    "row": 27,
+    "cells": {
+     "A": 23,
+     "B": 22690017.7777778,
+     "C": 309982.222222224,
+     "D": 72,
+     "E": 236,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.58,
+     "I": 470.376,
+     "J": 582.48,
+     "K": 602.76006,
+     "L": 1.45359727397725,
+     "M": 1.15137060208923,
+     "N": 4.77436374999979,
+     "O": 0.0079840768432089,
+     "P": 1.30990832103257,
+     "Q": 1,
+     "R": 611.00406,
+     "S": 0.0136770840456815,
+     "T": 478369.779154936,
+     "U": 19,
+     "V": 34,
+     "W": 21
+    }
+   },
+   {
+    "row": 28,
+    "cells": {
+     "A": 24,
+     "B": 23918499.2592593,
+     "C": 81500.7407407388,
+     "D": 72,
+     "E": 238,
+     "F": 59,
+     "G": 0.25,
+     "H": 0.57,
+     "I": 473.148,
+     "J": 586.08,
+     "K": 605.083995,
+     "L": 1.45920160280571,
+     "M": 0.560432882845707,
+     "N": 2.32393500000012,
+     "O": 0.00385548936337976,
+     "P": 0.456199699624169,
+     "Q": 0,
+     "R": 613.309995,
+     "S": 0.0135948067838085,
+     "T": 499284.064323269,
+     "U": 21,
+     "V": 36,
+     "W": 19
+    }
+   },
+   {
+    "row": 29,
+    "cells": {
+     "A": 25,
+     "B": 24954906.6666667,
+     "C": 45093.3333333321,
+     "D": 74,
+     "E": 235,
+     "F": 59,
+     "G": 0.22,
+     "H": 0.58,
+     "I": 482.0175,
+     "J": 596.81,
+     "K": 608.2429445,
+     "L": 1.46681962643825,
+     "M": 0.761802363254049,
+     "N": 3.15894949999984,
+     "O": 0.00522067932072767,
+     "P": 0.735041411137453,
+     "Q": 2,
+     "R": 616.5871845,
+     "S": 0.0137185972734288,
+     "T": 513337.707103382,
+     "U": 18,
+     "V": 33,
+     "W": 22
+    }
+   },
+   {
+    "row": 30,
+    "cells": {
+     "A": 26,
+     "B": 25987780.7407407,
+     "C": 12219.2592592612,
+     "D": 74,
+     "E": 237,
+     "F": 59,
+     "G": 0.22,
+     "H": 0.58,
+     "I": 484.8665,
+     "J": 600.51,
+     "K": 611.9352707,
+     "L": 1.47572392460783,
+     "M": 0.890429816958149,
+     "N": 3.69232620000003,
+     "O": 0.00607047929349225,
+     "P": 0.862089425331334,
+     "Q": 0,
+     "R": 620.2795107,
+     "S": 0.0136358213025618,
+     "T": 525441.005754484,
+     "U": 20,
+     "V": 35,
+     "W": 20
+    }
+   },
+   {
+    "row": 31,
+    "cells": {
+     "A": 27,
+     "B": 26828047.4074074,
+     "C": 171952.592592593,
+     "D": 74,
+     "E": 238,
+     "F": 59,
+     "G": 0.22,
+     "H": 0.58,
+     "I": 486.291,
+     "J": 602.36,
+     "K": 613.7814338,
+     "L": 1.48017607369262,
+     "M": 0.445214908479108,
+     "N": 1.84616310000013,
+     "O": 0.00301692546319199,
+     "P": 0.529849541985608,
+     "Q": 0,
+     "R": 622.1256738,
+     "S": 0.0135948067838083,
+     "T": 538068.300836384,
+     "U": 21,
+     "V": 36,
+     "W": 19
+    }
+   },
+   {
+    "row": 32,
+    "cells": {
+     "A": 28,
+     "B": 27954906.6666667,
+     "C": 45093.3333333321,
+     "D": 75,
+     "E": 235,
+     "F": 59,
+     "G": 0.22,
+     "H": 0.58,
+     "I": 488.53125,
+     "J": 604.875,
+     "K": 616.46244375,
+     "L": 1.48664151328201,
+     "M": 0.646543958938772,
+     "N": 2.68100994999986,
+     "O": 0.00436802060531782,
+     "P": 0.573757506650632,
+     "Q": 1,
+     "R": 624.91944375,
+     "S": 0.0137185972734286,
+     "T": 554075.45247874,
+     "U": 18,
+     "V": 33,
+     "W": 22
+    }
+   },
+   {
+    "row": 33,
+    "cells": {
+     "A": 29,
+     "B": 28987780.7407407,
+     "C": 12219.2592592612,
+     "D": 75,
+     "E": 237,
+     "F": 59,
+     "G": 0.22,
+     "H": 0.58,
+     "I": 491.41875,
+     "J": 608.625,
+     "K": 620.20466625,
+     "L": 1.49566613980523,
+     "M": 0.902462652322433,
+     "N": 3.74222250000003,
+     "O": 0.00607047929349225,
+     "P": 0.873739282430391,
+     "Q": 0,
+     "R": 628.66166625,
+     "S": 0.0136358213025618,
+     "T": 564825.464005707,
+     "U": 20,
+     "V": 35,
+     "W": 20
+    }
+   },
+   {
+    "row": 34,
+    "cells": {
+     "A": 30,
+     "B": 29828047.4074074,
+     "C": 171952.592592593,
+     "D": 75,
+     "E": 238,
+     "F": 59,
+     "G": 0.22,
+     "H": 0.58,
+     "I": 492.8625,
+     "J": 610.5,
+     "K": 622.0757775,
+     "L": 1.50017845306684,
+     "M": 0.451231326161228,
+     "N": 1.87111125000001,
+     "O": 0.00301692546319177,
+     "P": 0.537009670931324,
+     "Q": 0,
+     "R": 630.5327775,
+     "S": 0.0135948067838088,
+     "T": 576529.281311398,
+     "U": 21,
+     "V": 36,
+     "W": 19
+    }
+   },
+   {
+    "row": 36,
+    "cells": {
+     "A": "Notes"
+    }
+   },
+   {
+    "row": 37,
+    "cells": {
+     "A": "Spent < budget is normal: items come in discrete prices. Best build under each budget, not the budget exactly."
+    }
+   },
+   {
+    "row": 38,
+    "cells": {
+     "A": "\"Pts per extra 1M spent\" = index points gained per 1M mesos actually added vs the previous row (diminishing returns after ~6M)."
+    }
+   },
+   {
+    "row": 39,
+    "cells": {
+     "A": "Cider column uses Inputs C9 for Attack Power; accuracy loss from Cider is not modeled."
+    }
+   },
+   {
+    "row": 40,
+    "cells": {
+     "A": "Columns U-W: DEX bookkeeping. Base DEX is the smallest value that still lets you wear the Slain (50 total) and the level-50 clothes (40 total, worn after the no-requirement DEX items)."
+    }
+   }
+  ],
+  "Gear": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "Gear by budget"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "Orange cell = item changed vs the previous 1M row (your upgrade path)."
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "A": "Budget (M)",
+     "B": "Claw",
+     "C": "Stars",
+     "D": "Gloves",
+     "E": "Cape",
+     "F": "Earring",
+     "G": "Body",
+     "H": "Hat"
+    }
+   },
+   {
+    "row": 5,
+    "cells": {
+     "A": 1,
+     "B": "Steel Slain clean W31 + 7xLsr(NPC)",
+     "C": "Wolbi x5 sets (2500)",
+     "D": "Dark Cleave clean (LUK4, crit2)",
+     "E": "Green Napoleon clean DEX3",
+     "F": "Pansy Lv45 (CDMG3)",
+     "G": "No body",
+     "H": "No hat"
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "A": 2,
+     "B": "Steel Slain clean W32 + 7xLsr(NPC)",
+     "C": "Wolbi x5 sets (2500)",
+     "D": "Dark Cleave clean (LUK4, crit2) + 5xCRIT-Lsr",
+     "E": "Green Napoleon clean DEX3",
+     "F": "Pansy Lv45 (CDMG3) + 4xDEX-Lsr, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "No hat"
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "A": 3,
+     "B": "Steel Slain clean W32 + 7xLsr(NPC)",
+     "C": "Wooden Top x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + 5xCRIT-Lsr",
+     "E": "Green Napoleon clean DEX3 + 3xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + 5xDEX-Lsr",
+     "G": "Green China top + Green China pants",
+     "H": "No hat"
+    }
+   },
+   {
+    "row": 8,
+    "cells": {
+     "A": 4,
+     "B": "Steel Slain pre-scrolled W40",
+     "C": "Wooden Top x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + 5xCRIT-Lsr",
+     "E": "Green Napoleon clean DEX3 + 5xDEX-Lsr",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "A": 5,
+     "B": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "C": "Wooden Top x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xCRIT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + 5xDEX-Lsr",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "A": 6,
+     "B": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "C": "Wooden Top x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 2xATT-Lsr, 2xCRIT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "A": 7,
+     "B": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "C": "Wooden Top x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + 4xDEX-Lsr",
+     "F": "Emerald (CDMG2) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "A": 8,
+     "B": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "C": "Wooden Top x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "A": 9,
+     "B": "Steel Slain clean W35 + 7xLsr(NPC)",
+     "C": "Wooden Top x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Emerald (CDMG2) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "A": 10,
+     "B": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "A": 11,
+     "B": "Steel Slain clean W35 + 7xLsr(NPC)",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + 5xDEX-Lsr",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 16,
+    "cells": {
+     "A": 12,
+     "B": "Steel Slain clean W36 + 7xLsr(NPC)",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + 5xDEX-Lsr",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "A": 13,
+     "B": "Steel Slain clean W36 + 7xLsr(NPC)",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Emerald (CDMG2) + RETRY 2xDEX-Lsr, 2xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 18,
+    "cells": {
+     "A": 14,
+     "B": "Steel Slain clean W36 + 6xLsr(NPC), 1xInt",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Emerald (CDMG2) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 19,
+    "cells": {
+     "A": 15,
+     "B": "Steel Slain pre-scrolled W44",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 20,
+    "cells": {
+     "A": 16,
+     "B": "Steel Slain pre-scrolled W44",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 21,
+    "cells": {
+     "A": 17,
+     "B": "Steel Slain pre-scrolled W44",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 22,
+    "cells": {
+     "A": 18,
+     "B": "Steel Slain pre-scrolled W44",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Emerald (CDMG2) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 23,
+    "cells": {
+     "A": 19,
+     "B": "Steel Slain pre-scrolled W44",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Emerald (CDMG2) + RETRY 4xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 24,
+    "cells": {
+     "A": 20,
+     "B": "Steel Slain pre-scrolled W46",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 25,
+    "cells": {
+     "A": 21,
+     "B": "Steel Slain pre-scrolled W46",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 26,
+    "cells": {
+     "A": 22,
+     "B": "Steel Slain pre-scrolled W46",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 27,
+    "cells": {
+     "A": 23,
+     "B": "Steel Slain pre-scrolled W46",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 2xDEX-Lsr, 2xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 28,
+    "cells": {
+     "A": 24,
+     "B": "Steel Slain pre-scrolled W46",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "F": "Emerald (CDMG2) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 29,
+    "cells": {
+     "A": 25,
+     "B": "Steel Slain pre-scrolled W46",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 30,
+    "cells": {
+     "A": 26,
+     "B": "Steel Slain pre-scrolled W46",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 31,
+    "cells": {
+     "A": 27,
+     "B": "Steel Slain pre-scrolled W46",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 32,
+    "cells": {
+     "A": 28,
+     "B": "Steel Slain pre-scrolled W47",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 33,
+    "cells": {
+     "A": 29,
+     "B": "Steel Slain pre-scrolled W47",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   },
+   {
+    "row": 34,
+    "cells": {
+     "A": 30,
+     "B": "Steel Slain pre-scrolled W47",
+     "C": "Icicle x3 sets (2400)",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": "Green Sonata* (DEX5)"
+    }
+   }
+  ],
+  "Splits": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "Where the money goes, and what each slot gives"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "Block 1: mesos by slot. Block 2: share of spend. Block 3: W.ATK by slot. Block 4: LUK-equivalent by slot."
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "A": "1) Spend by slot (mesos)"
+    }
+   },
+   {
+    "row": 5,
+    "cells": {
+     "A": "Budget (M)",
+     "B": "Claw",
+     "C": "Stars",
+     "D": "Gloves",
+     "E": "Cape",
+     "F": "Earring",
+     "G": "Body",
+     "H": "Hat",
+     "I": "Total"
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "A": 1,
+     "B": 840000,
+     "C": 7495,
+     "D": 40000,
+     "E": 68800,
+     "F": 35000,
+     "G": 0,
+     "H": 0,
+     "I": 991295
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "A": 2,
+     "B": 1120000,
+     "C": 7495,
+     "D": 247500,
+     "E": 68800,
+     "F": 211000,
+     "G": 330000,
+     "H": 0,
+     "I": 1984795
+    }
+   },
+   {
+    "row": 8,
+    "cells": {
+     "A": 3,
+     "B": 1120000,
+     "C": 735000,
+     "D": 247500,
+     "E": 336800,
+     "F": 230000,
+     "G": 330000,
+     "H": 0,
+     "I": 2999300
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "A": 4,
+     "B": 1600000,
+     "C": 735000,
+     "D": 247500,
+     "E": 433800,
+     "F": 454000,
+     "G": 330000,
+     "H": 189000,
+     "I": 3989300
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "A": 5,
+     "B": 2136000,
+     "C": 735000,
+     "D": 611000,
+     "E": 433800,
+     "F": 454000,
+     "G": 330000,
+     "H": 189000,
+     "I": 4888800
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "A": 6,
+     "B": 2136000,
+     "C": 735000,
+     "D": 1728000,
+     "E": 409800,
+     "F": 454000,
+     "G": 330000,
+     "H": 189000,
+     "I": 5981800
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "A": 7,
+     "B": 2136000,
+     "C": 735000,
+     "D": 2845000,
+     "E": 360800,
+     "F": 384000,
+     "G": 330000,
+     "H": 189000,
+     "I": 6979800
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "A": 8,
+     "B": 2136000,
+     "C": 735000,
+     "D": 2845000,
+     "E": 974640,
+     "F": 699266.666666667,
+     "G": 330000,
+     "H": 189000,
+     "I": 7908906.66666667
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "A": 9,
+     "B": 3310000,
+     "C": 735000,
+     "D": 2845000,
+     "E": 974640,
+     "F": 595933.333333333,
+     "G": 330000,
+     "H": 189000,
+     "I": 8979573.33333333
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "A": 10,
+     "B": 2136000,
+     "C": 3000000,
+     "D": 2845000,
+     "E": 974640,
+     "F": 454000,
+     "G": 330000,
+     "H": 189000,
+     "I": 9928640
+    }
+   },
+   {
+    "row": 16,
+    "cells": {
+     "A": 11,
+     "B": 3310000,
+     "C": 3000000,
+     "D": 2845000,
+     "E": 433800,
+     "F": 699266.666666667,
+     "G": 330000,
+     "H": 189000,
+     "I": 10807066.6666667
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "A": 12,
+     "B": 4620000,
+     "C": 3000000,
+     "D": 2845000,
+     "E": 433800,
+     "F": 454000,
+     "G": 330000,
+     "H": 189000,
+     "I": 11871800
+    }
+   },
+   {
+    "row": 18,
+    "cells": {
+     "A": 13,
+     "B": 4620000,
+     "C": 3000000,
+     "D": 2845000,
+     "E": 974640,
+     "F": 933555.555555556,
+     "G": 330000,
+     "H": 189000,
+     "I": 12892195.5555556
+    }
+   },
+   {
+    "row": 19,
+    "cells": {
+     "A": 14,
+     "B": 5160000,
+     "C": 3000000,
+     "D": 2845000,
+     "E": 974640,
+     "F": 1480659.25925926,
+     "G": 330000,
+     "H": 189000,
+     "I": 13979299.2592593
+    }
+   },
+   {
+    "row": 20,
+    "cells": {
+     "A": 15,
+     "B": 6750000,
+     "C": 3000000,
+     "D": 2845000,
+     "E": 974640,
+     "F": 699266.666666667,
+     "G": 330000,
+     "H": 189000,
+     "I": 14787906.6666667
+    }
+   },
+   {
+    "row": 21,
+    "cells": {
+     "A": 16,
+     "B": 6750000,
+     "C": 3000000,
+     "D": 2845000,
+     "E": 974640,
+     "F": 1732140.74074074,
+     "G": 330000,
+     "H": 189000,
+     "I": 15820780.7407407
+    }
+   },
+   {
+    "row": 22,
+    "cells": {
+     "A": 17,
+     "B": 6750000,
+     "C": 3000000,
+     "D": 5203933.33333333,
+     "E": 974640,
+     "F": 454000,
+     "G": 330000,
+     "H": 189000,
+     "I": 16901573.3333333
+    }
+   },
+   {
+    "row": 23,
+    "cells": {
+     "A": 18,
+     "B": 6750000,
+     "C": 3000000,
+     "D": 5203933.33333333,
+     "E": 974640,
+     "F": 1480659.25925926,
+     "G": 330000,
+     "H": 189000,
+     "I": 17928232.5925926
+    }
+   },
+   {
+    "row": 24,
+    "cells": {
+     "A": 19,
+     "B": 6750000,
+     "C": 3000000,
+     "D": 5203933.33333333,
+     "E": 974640,
+     "F": 2376898.7654321,
+     "G": 330000,
+     "H": 189000,
+     "I": 18824472.0987654
+    }
+   },
+   {
+    "row": 25,
+    "cells": {
+     "A": 20,
+     "B": 11900000,
+     "C": 3000000,
+     "D": 2845000,
+     "E": 974640,
+     "F": 699266.666666667,
+     "G": 330000,
+     "H": 189000,
+     "I": 19937906.6666667
+    }
+   },
+   {
+    "row": 26,
+    "cells": {
+     "A": 21,
+     "B": 11900000,
+     "C": 3000000,
+     "D": 2845000,
+     "E": 974640,
+     "F": 1732140.74074074,
+     "G": 330000,
+     "H": 189000,
+     "I": 20970780.7407407
+    }
+   },
+   {
+    "row": 27,
+    "cells": {
+     "A": 22,
+     "B": 11900000,
+     "C": 3000000,
+     "D": 2845000,
+     "E": 1814906.66666667,
+     "F": 1732140.74074074,
+     "G": 330000,
+     "H": 189000,
+     "I": 21811047.4074074
+    }
+   },
+   {
+    "row": 28,
+    "cells": {
+     "A": 23,
+     "B": 11900000,
+     "C": 3000000,
+     "D": 5203933.33333333,
+     "E": 974640,
+     "F": 1092444.44444444,
+     "G": 330000,
+     "H": 189000,
+     "I": 22690017.7777778
+    }
+   },
+   {
+    "row": 29,
+    "cells": {
+     "A": 24,
+     "B": 11900000,
+     "C": 3000000,
+     "D": 5203933.33333333,
+     "E": 1814906.66666667,
+     "F": 1480659.25925926,
+     "G": 330000,
+     "H": 189000,
+     "I": 23918499.2592593
+    }
+   },
+   {
+    "row": 30,
+    "cells": {
+     "A": 25,
+     "B": 11900000,
+     "C": 3000000,
+     "D": 7862000,
+     "E": 974640,
+     "F": 699266.666666667,
+     "G": 330000,
+     "H": 189000,
+     "I": 24954906.6666667
+    }
+   },
+   {
+    "row": 31,
+    "cells": {
+     "A": 26,
+     "B": 11900000,
+     "C": 3000000,
+     "D": 7862000,
+     "E": 974640,
+     "F": 1732140.74074074,
+     "G": 330000,
+     "H": 189000,
+     "I": 25987780.7407407
+    }
+   },
+   {
+    "row": 32,
+    "cells": {
+     "A": 27,
+     "B": 11900000,
+     "C": 3000000,
+     "D": 7862000,
+     "E": 1814906.66666667,
+     "F": 1732140.74074074,
+     "G": 330000,
+     "H": 189000,
+     "I": 26828047.4074074
+    }
+   },
+   {
+    "row": 33,
+    "cells": {
+     "A": 28,
+     "B": 14900000,
+     "C": 3000000,
+     "D": 7862000,
+     "E": 974640,
+     "F": 699266.666666667,
+     "G": 330000,
+     "H": 189000,
+     "I": 27954906.6666667
+    }
+   },
+   {
+    "row": 34,
+    "cells": {
+     "A": 29,
+     "B": 14900000,
+     "C": 3000000,
+     "D": 7862000,
+     "E": 974640,
+     "F": 1732140.74074074,
+     "G": 330000,
+     "H": 189000,
+     "I": 28987780.7407407
+    }
+   },
+   {
+    "row": 35,
+    "cells": {
+     "A": 30,
+     "B": 14900000,
+     "C": 3000000,
+     "D": 7862000,
+     "E": 1814906.66666667,
+     "F": 1732140.74074074,
+     "G": 330000,
+     "H": 189000,
+     "I": 29828047.4074074
+    }
+   },
+   {
+    "row": 40,
+    "cells": {
+     "A": "2) Share of spend"
+    }
+   },
+   {
+    "row": 41,
+    "cells": {
+     "A": "Budget (M)",
+     "B": "Claw",
+     "C": "Stars",
+     "D": "Gloves",
+     "E": "Cape",
+     "F": "Earring",
+     "G": "Body",
+     "H": "Hat",
+     "I": "Total"
+    }
+   },
+   {
+    "row": 42,
+    "cells": {
+     "A": 1,
+     "B": 0.847376411663531,
+     "C": 0.0075608169112121,
+     "D": 0.0403512576982634,
+     "E": 0.069404163241013,
+     "F": 0.0353073504859805,
+     "G": 0,
+     "H": 0,
+     "I": 1
+    }
+   },
+   {
+    "row": 43,
+    "cells": {
+     "A": 2,
+     "B": 0.564290014837804,
+     "C": 0.00377620862607977,
+     "D": 0.124698016671747,
+     "E": 0.0346635294828937,
+     "F": 0.106308208152479,
+     "G": 0.166264022228996,
+     "H": 0,
+     "I": 1
+    }
+   },
+   {
+    "row": 44,
+    "cells": {
+     "A": 3,
+     "B": 0.373420464775114,
+     "C": 0.245057180008669,
+     "D": 0.082519254492715,
+     "E": 0.112292868335945,
+     "F": 0.0766845597306038,
+     "G": 0.110025672656953,
+     "H": 0,
+     "I": 1
+    }
+   },
+   {
+    "row": 45,
+    "cells": {
+     "A": 4,
+     "B": 0.401072869927055,
+     "C": 0.184242849622741,
+     "D": 0.0620409595668413,
+     "E": 0.108740881858973,
+     "F": 0.113804426841802,
+     "G": 0.0827212794224551,
+     "H": 0.0473767327601334,
+     "I": 1
+    }
+   },
+   {
+    "row": 46,
+    "cells": {
+     "A": 5,
+     "B": 0.436917034855179,
+     "C": 0.150343642611684,
+     "D": 0.124979545082638,
+     "E": 0.0887334315169367,
+     "F": 0.0928653248240877,
+     "G": 0.0675012272950417,
+     "H": 0.038659793814433,
+     "I": 1
+    }
+   },
+   {
+    "row": 47,
+    "cells": {
+     "A": 6,
+     "B": 0.357083152228426,
+     "C": 0.122872713898826,
+     "D": 0.288876257982547,
+     "E": 0.068507807014611,
+     "F": 0.0758968872245812,
+     "G": 0.055167340934167,
+     "H": 0.0315958407168411,
+     "I": 1
+    }
+   },
+   {
+    "row": 48,
+    "cells": {
+     "A": 7,
+     "B": 0.306025960629244,
+     "C": 0.105303876901917,
+     "D": 0.407604802429869,
+     "E": 0.0516920255594716,
+     "F": 0.0550159030344709,
+     "G": 0.0472792916702484,
+     "H": 0.0270781397747787,
+     "I": 1
+    }
+   },
+   {
+    "row": 49,
+    "cells": {
+     "A": 8,
+     "B": 0.270075256925525,
+     "C": 0.0929331993634181,
+     "D": 0.359721023386292,
+     "E": 0.123233215547703,
+     "F": 0.088415086451056,
+     "G": 0.0417251099182694,
+     "H": 0.0238971084077361,
+     "I": 1
+    }
+   },
+   {
+    "row": 50,
+    "cells": {
+     "A": 9,
+     "B": 0.368614395932695,
+     "C": 0.0818524413929095,
+     "D": 0.316830198316772,
+     "E": 0.108539678202973,
+     "F": 0.0663654397833305,
+     "G": 0.0367500757274288,
+     "H": 0.021047770643891,
+     "I": 1
+    }
+   },
+   {
+    "row": 51,
+    "cells": {
+     "A": 10,
+     "B": 0.215135204821607,
+     "C": 0.302156186547201,
+     "D": 0.286544783575595,
+     "E": 0.0981645018854546,
+     "F": 0.0457263028974764,
+     "G": 0.0332371805201921,
+     "H": 0.0190358397524737,
+     "I": 1
+    }
+   },
+   {
+    "row": 52,
+    "cells": {
+     "A": 11,
+     "B": 0.306281075345761,
+     "C": 0.277596140796763,
+     "D": 0.263253673522263,
+     "E": 0.0401404019592119,
+     "F": 0.064704576018161,
+     "G": 0.0305355754876439,
+     "H": 0.017488556870196,
+     "I": 1
+    }
+   },
+   {
+    "row": 53,
+    "cells": {
+     "A": 12,
+     "B": 0.389157499284018,
+     "C": 0.252699674859752,
+     "D": 0.239643524991998,
+     "E": 0.0365403729847201,
+     "F": 0.0382418841287758,
+     "G": 0.0277969642345727,
+     "H": 0.0159200795161644,
+     "I": 1
+    }
+   },
+   {
+    "row": 54,
+    "cells": {
+     "A": 13,
+     "B": 0.358356338925462,
+     "C": 0.23269892138017,
+     "D": 0.220676143775528,
+     "E": 0.0755992255779897,
+     "F": 0.0724124569420811,
+     "G": 0.0255968813518187,
+     "H": 0.0146600320469507,
+     "I": 1
+    }
+   },
+   {
+    "row": 55,
+    "cells": {
+     "A": 14,
+     "B": 0.369117214268251,
+     "C": 0.214603031551309,
+     "D": 0.203515208254491,
+     "E": 0.0697202328903891,
+     "F": 0.105917988577184,
+     "G": 0.0236063334706439,
+     "H": 0.0135199909877324,
+     "I": 1
+    }
+   },
+   {
+    "row": 56,
+    "cells": {
+     "A": 15,
+     "B": 0.456454057504646,
+     "C": 0.202868470002065,
+     "D": 0.192386932385291,
+     "E": 0.0659079085342708,
+     "F": 0.0472863862633702,
+     "G": 0.0223155317002271,
+     "H": 0.0127807136101301,
+     "I": 1
+    }
+   },
+   {
+    "row": 57,
+    "cells": {
+     "A": 16,
+     "B": 0.426654038799602,
+     "C": 0.189624017244268,
+     "D": 0.179826776353314,
+     "E": 0.0616050507223177,
+     "F": 0.10948516189724,
+     "G": 0.0208586418968694,
+     "H": 0.0119463130863889,
+     "I": 1
+    }
+   },
+   {
+    "row": 58,
+    "cells": {
+     "A": 17,
+     "B": 0.399371103913008,
+     "C": 0.177498268405782,
+     "D": 0.307896385188598,
+     "E": 0.0576656374396703,
+     "F": 0.0268614046187416,
+     "G": 0.019524809524636,
+     "H": 0.0111823909095642,
+     "I": 1
+    }
+   },
+   {
+    "row": 59,
+    "cells": {
+     "A": 18,
+     "B": 0.376501139481473,
+     "C": 0.167333839769544,
+     "D": 0.290264715523796,
+     "E": 0.0543634178643294,
+     "F": 0.0825881330807268,
+     "G": 0.0184067223746498,
+     "H": 0.0105420319054813,
+     "I": 1
+    }
+   },
+   {
+    "row": 60,
+    "cells": {
+     "A": 19,
+     "B": 0.358575792435778,
+     "C": 0.159367018860346,
+     "D": 0.276445113893772,
+     "E": 0.0517751570873491,
+     "F": 0.126266423459916,
+     "G": 0.017530372074638,
+     "H": 0.0100401221882018,
+     "I": 1
+    }
+   },
+   {
+    "row": 61,
+    "cells": {
+     "A": 20,
+     "B": 0.596853029706228,
+     "C": 0.150467150346108,
+     "D": 0.142693014244892,
+     "E": 0.0488837678044435,
+     "F": 0.0350722208884517,
+     "G": 0.0165513865380719,
+     "H": 0.0094794304718048,
+     "I": 1
+    }
+   },
+   {
+    "row": 62,
+    "cells": {
+     "A": 21,
+     "B": 0.567456221450135,
+     "C": 0.143056190281547,
+     "D": 0.135664953783667,
+     "E": 0.0464760950986689,
+     "F": 0.0825978184672755,
+     "G": 0.0157361809309701,
+     "H": 0.00901253998773744,
+     "I": 1
+    }
+   },
+   {
+    "row": 63,
+    "cells": {
+     "A": 22,
+     "B": 0.54559507288763,
+     "C": 0.137544976358226,
+     "D": 0.130438485913051,
+     "E": 0.0832104315196845,
+     "F": 0.0794157524114351,
+     "G": 0.0151299473994049,
+     "H": 0.00866533351056824,
+     "I": 1
+    }
+   },
+   {
+    "row": 64,
+    "cells": {
+     "A": 23,
+     "B": 0.524459703669984,
+     "C": 0.132216732017643,
+     "D": 0.229349019657004,
+     "E": 0.0429545718978919,
+     "F": 0.0481464781184247,
+     "G": 0.0145438405219407,
+     "H": 0.00832965411711151,
+     "I": 1
+    }
+   },
+   {
+    "row": 65,
+    "cells": {
+     "A": 24,
+     "B": 0.497522853378575,
+     "C": 0.12542592942317,
+     "D": 0.217569391663183,
+     "E": 0.0758787851609915,
+     "F": 0.0619043545838718,
+     "G": 0.0137968522365487,
+     "H": 0.00790183355365972,
+     "I": 1
+    }
+   },
+   {
+    "row": 66,
+    "cells": {
+     "A": 25,
+     "B": 0.47686012850913,
+     "C": 0.120216839119949,
+     "D": 0.315048263053679,
+     "E": 0.0390560466932889,
+     "F": 0.0280212094562031,
+     "G": 0.0132238523031943,
+     "H": 0.00757366086455676,
+     "I": 1
+    }
+   },
+   {
+    "row": 67,
+    "cells": {
+     "A": 26,
+     "B": 0.457907511176763,
+     "C": 0.11543886836389,
+     "D": 0.302526794358967,
+     "E": 0.0375037795540605,
+     "F": 0.0666521223193669,
+     "G": 0.0126982755200279,
+     "H": 0.00727264870692506,
+     "I": 1
+    }
+   },
+   {
+    "row": 68,
+    "cells": {
+     "A": 27,
+     "B": 0.443565639320972,
+     "C": 0.111823270417052,
+     "D": 0.29305151733962,
+     "E": 0.0676495996561255,
+     "F": 0.0645645474840813,
+     "G": 0.0123005597458757,
+     "H": 0.00704486603627425,
+     "I": 1
+    }
+   },
+   {
+    "row": 69,
+    "cells": {
+     "A": 28,
+     "B": 0.533001242954129,
+     "C": 0.107315686500831,
+     "D": 0.281238642423179,
+     "E": 0.0348647202303901,
+     "F": 0.0250140941268271,
+     "G": 0.0118047255150914,
+     "H": 0.00676088824955237,
+     "I": 1
+    }
+   },
+   {
+    "row": 70,
+    "cells": {
+     "A": 29,
+     "B": 0.514009683364924,
+     "C": 0.103491882556696,
+     "D": 0.271217726886915,
+     "E": 0.0336224428050195,
+     "F": 0.0597541687041365,
+     "G": 0.0113841070812366,
+     "H": 0.00651998860107186,
+     "I": 1
+    }
+   },
+   {
+    "row": 71,
+    "cells": {
+     "A": 30,
+     "B": 0.49952984841709,
+     "C": 0.100576479547065,
+     "D": 0.263577427399675,
+     "E": 0.0608456410799441,
+     "F": 0.0580708725945831,
+     "G": 0.0110634127501772,
+     "H": 0.0063363182114651,
+     "I": 1
+    }
+   },
+   {
+    "row": 76,
+    "cells": {
+     "A": "3) W.ATK by slot"
+    }
+   },
+   {
+    "row": 77,
+    "cells": {
+     "A": "Budget (M)",
+     "B": "Claw",
+     "C": "Stars",
+     "D": "Gloves",
+     "E": "Cape",
+     "F": "Earring",
+     "G": "Body",
+     "H": "Hat",
+     "I": "Total"
+    }
+   },
+   {
+    "row": 78,
+    "cells": {
+     "A": 1,
+     "B": 38,
+     "C": 17,
+     "D": 0,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 55
+    }
+   },
+   {
+    "row": 79,
+    "cells": {
+     "A": 2,
+     "B": 39,
+     "C": 17,
+     "D": 0,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 56
+    }
+   },
+   {
+    "row": 80,
+    "cells": {
+     "A": 3,
+     "B": 39,
+     "C": 19,
+     "D": 0,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 58
+    }
+   },
+   {
+    "row": 81,
+    "cells": {
+     "A": 4,
+     "B": 40,
+     "C": 19,
+     "D": 0,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 59
+    }
+   },
+   {
+    "row": 82,
+    "cells": {
+     "A": 5,
+     "B": 41,
+     "C": 19,
+     "D": 0,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 60
+    }
+   },
+   {
+    "row": 83,
+    "cells": {
+     "A": 6,
+     "B": 41,
+     "C": 19,
+     "D": 2,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 62
+    }
+   },
+   {
+    "row": 84,
+    "cells": {
+     "A": 7,
+     "B": 41,
+     "C": 19,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 64
+    }
+   },
+   {
+    "row": 85,
+    "cells": {
+     "A": 8,
+     "B": 41,
+     "C": 19,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 64
+    }
+   },
+   {
+    "row": 86,
+    "cells": {
+     "A": 9,
+     "B": 42,
+     "C": 19,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 65
+    }
+   },
+   {
+    "row": 87,
+    "cells": {
+     "A": 10,
+     "B": 41,
+     "C": 21,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 66
+    }
+   },
+   {
+    "row": 88,
+    "cells": {
+     "A": 11,
+     "B": 42,
+     "C": 21,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 67
+    }
+   },
+   {
+    "row": 89,
+    "cells": {
+     "A": 12,
+     "B": 43,
+     "C": 21,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 68
+    }
+   },
+   {
+    "row": 90,
+    "cells": {
+     "A": 13,
+     "B": 43,
+     "C": 21,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 68
+    }
+   },
+   {
+    "row": 91,
+    "cells": {
+     "A": 14,
+     "B": 43.2,
+     "C": 21,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 68.2
+    }
+   },
+   {
+    "row": 92,
+    "cells": {
+     "A": 15,
+     "B": 44,
+     "C": 21,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 69
+    }
+   },
+   {
+    "row": 93,
+    "cells": {
+     "A": 16,
+     "B": 44,
+     "C": 21,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 69
+    }
+   },
+   {
+    "row": 94,
+    "cells": {
+     "A": 17,
+     "B": 44,
+     "C": 21,
+     "D": 5,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 70
+    }
+   },
+   {
+    "row": 95,
+    "cells": {
+     "A": 18,
+     "B": 44,
+     "C": 21,
+     "D": 5,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 70
+    }
+   },
+   {
+    "row": 96,
+    "cells": {
+     "A": 19,
+     "B": 44,
+     "C": 21,
+     "D": 5,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 70
+    }
+   },
+   {
+    "row": 97,
+    "cells": {
+     "A": 20,
+     "B": 46,
+     "C": 21,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 71
+    }
+   },
+   {
+    "row": 98,
+    "cells": {
+     "A": 21,
+     "B": 46,
+     "C": 21,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 71
+    }
+   },
+   {
+    "row": 99,
+    "cells": {
+     "A": 22,
+     "B": 46,
+     "C": 21,
+     "D": 4,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 71
+    }
+   },
+   {
+    "row": 100,
+    "cells": {
+     "A": 23,
+     "B": 46,
+     "C": 21,
+     "D": 5,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 72
+    }
+   },
+   {
+    "row": 101,
+    "cells": {
+     "A": 24,
+     "B": 46,
+     "C": 21,
+     "D": 5,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 72
+    }
+   },
+   {
+    "row": 102,
+    "cells": {
+     "A": 25,
+     "B": 46,
+     "C": 21,
+     "D": 7,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 74
+    }
+   },
+   {
+    "row": 103,
+    "cells": {
+     "A": 26,
+     "B": 46,
+     "C": 21,
+     "D": 7,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 74
+    }
+   },
+   {
+    "row": 104,
+    "cells": {
+     "A": 27,
+     "B": 46,
+     "C": 21,
+     "D": 7,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 74
+    }
+   },
+   {
+    "row": 105,
+    "cells": {
+     "A": 28,
+     "B": 47,
+     "C": 21,
+     "D": 7,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 75
+    }
+   },
+   {
+    "row": 106,
+    "cells": {
+     "A": 29,
+     "B": 47,
+     "C": 21,
+     "D": 7,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 75
+    }
+   },
+   {
+    "row": 107,
+    "cells": {
+     "A": 30,
+     "B": 47,
+     "C": 21,
+     "D": 7,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 75
+    }
+   },
+   {
+    "row": 112,
+    "cells": {
+     "A": "4) LUK-equivalent by slot (gear LUK + DEX)"
+    }
+   },
+   {
+    "row": 113,
+    "cells": {
+     "A": "Budget (M)",
+     "B": "Claw",
+     "C": "Stars",
+     "D": "Gloves",
+     "E": "Cape",
+     "F": "Earring",
+     "G": "Body",
+     "H": "Hat",
+     "I": "Total"
+    }
+   },
+   {
+    "row": 114,
+    "cells": {
+     "A": 1,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 3,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 7
+    }
+   },
+   {
+    "row": 115,
+    "cells": {
+     "A": 2,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 3,
+     "F": 4.3,
+     "G": 10,
+     "H": 0,
+     "I": 21.3
+    }
+   },
+   {
+    "row": 116,
+    "cells": {
+     "A": 3,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 6.3,
+     "F": 5,
+     "G": 10,
+     "H": 0,
+     "I": 25.3
+    }
+   },
+   {
+    "row": 117,
+    "cells": {
+     "A": 4,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 8,
+     "F": 7,
+     "G": 10,
+     "H": 5,
+     "I": 34
+    }
+   },
+   {
+    "row": 118,
+    "cells": {
+     "A": 5,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 8,
+     "F": 7,
+     "G": 10,
+     "H": 5,
+     "I": 34
+    }
+   },
+   {
+    "row": 119,
+    "cells": {
+     "A": 6,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 7.3,
+     "F": 7,
+     "G": 10,
+     "H": 5,
+     "I": 33.3
+    }
+   },
+   {
+    "row": 120,
+    "cells": {
+     "A": 7,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 7,
+     "F": 7,
+     "G": 10,
+     "H": 5,
+     "I": 33
+    }
+   },
+   {
+    "row": 121,
+    "cells": {
+     "A": 8,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 8,
+     "G": 10,
+     "H": 5,
+     "I": 37
+    }
+   },
+   {
+    "row": 122,
+    "cells": {
+     "A": 9,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 8,
+     "G": 10,
+     "H": 5,
+     "I": 37
+    }
+   },
+   {
+    "row": 123,
+    "cells": {
+     "A": 10,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 7,
+     "G": 10,
+     "H": 5,
+     "I": 36
+    }
+   },
+   {
+    "row": 124,
+    "cells": {
+     "A": 11,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 8,
+     "F": 8,
+     "G": 10,
+     "H": 5,
+     "I": 35
+    }
+   },
+   {
+    "row": 125,
+    "cells": {
+     "A": 12,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 8,
+     "F": 7,
+     "G": 10,
+     "H": 5,
+     "I": 34
+    }
+   },
+   {
+    "row": 126,
+    "cells": {
+     "A": 13,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 9,
+     "G": 10,
+     "H": 5,
+     "I": 38
+    }
+   },
+   {
+    "row": 127,
+    "cells": {
+     "A": 14,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 10,
+     "G": 10,
+     "H": 5,
+     "I": 39
+    }
+   },
+   {
+    "row": 128,
+    "cells": {
+     "A": 15,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 8,
+     "G": 10,
+     "H": 5,
+     "I": 37
+    }
+   },
+   {
+    "row": 129,
+    "cells": {
+     "A": 16,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 10,
+     "G": 10,
+     "H": 5,
+     "I": 39
+    }
+   },
+   {
+    "row": 130,
+    "cells": {
+     "A": 17,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 7,
+     "G": 10,
+     "H": 5,
+     "I": 36
+    }
+   },
+   {
+    "row": 131,
+    "cells": {
+     "A": 18,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 10,
+     "G": 10,
+     "H": 5,
+     "I": 39
+    }
+   },
+   {
+    "row": 132,
+    "cells": {
+     "A": 19,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 11,
+     "G": 10,
+     "H": 5,
+     "I": 40
+    }
+   },
+   {
+    "row": 133,
+    "cells": {
+     "A": 20,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 8,
+     "G": 10,
+     "H": 5,
+     "I": 37
+    }
+   },
+   {
+    "row": 134,
+    "cells": {
+     "A": 21,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 10,
+     "G": 10,
+     "H": 5,
+     "I": 39
+    }
+   },
+   {
+    "row": 135,
+    "cells": {
+     "A": 22,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 11,
+     "F": 10,
+     "G": 10,
+     "H": 5,
+     "I": 40
+    }
+   },
+   {
+    "row": 136,
+    "cells": {
+     "A": 23,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 9,
+     "G": 10,
+     "H": 5,
+     "I": 38
+    }
+   },
+   {
+    "row": 137,
+    "cells": {
+     "A": 24,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 11,
+     "F": 10,
+     "G": 10,
+     "H": 5,
+     "I": 40
+    }
+   },
+   {
+    "row": 138,
+    "cells": {
+     "A": 25,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 8,
+     "G": 10,
+     "H": 5,
+     "I": 37
+    }
+   },
+   {
+    "row": 139,
+    "cells": {
+     "A": 26,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 10,
+     "G": 10,
+     "H": 5,
+     "I": 39
+    }
+   },
+   {
+    "row": 140,
+    "cells": {
+     "A": 27,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 11,
+     "F": 10,
+     "G": 10,
+     "H": 5,
+     "I": 40
+    }
+   },
+   {
+    "row": 141,
+    "cells": {
+     "A": 28,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 8,
+     "G": 10,
+     "H": 5,
+     "I": 37
+    }
+   },
+   {
+    "row": 142,
+    "cells": {
+     "A": 29,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 10,
+     "F": 10,
+     "G": 10,
+     "H": 5,
+     "I": 39
+    }
+   },
+   {
+    "row": 143,
+    "cells": {
+     "A": 30,
+     "B": 0,
+     "C": 0,
+     "D": 4,
+     "E": 11,
+     "F": 10,
+     "G": 10,
+     "H": 5,
+     "I": 40
+    }
+   }
+  ],
+  "Upgrade path": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "What changes at each +1M"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "Shows only the items that change vs the previous budget. \".\" = unchanged."
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "A": "Budget (M)",
+     "B": "Claw",
+     "C": "Stars",
+     "D": "Gloves",
+     "E": "Cape",
+     "F": "Earring",
+     "G": "Body",
+     "H": "Hat",
+     "I": "Items changed"
+    }
+   },
+   {
+    "row": 5,
+    "cells": {
+     "A": 1,
+     "B": "Start: Steel Slain clean W31 + 7xLsr(NPC)",
+     "C": "Start: Wolbi x5 sets (2500)",
+     "D": "Start: Dark Cleave clean (LUK4, crit2)",
+     "E": "Start: Green Napoleon clean DEX3",
+     "F": "Start: Pansy Lv45 (CDMG3)",
+     "G": "Start: No body",
+     "H": "Start: No hat",
+     "I": 0
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "A": 2,
+     "B": "Steel Slain clean W32 + 7xLsr(NPC)",
+     "C": ".",
+     "D": "Dark Cleave clean (LUK4, crit2) + 5xCRIT-Lsr",
+     "E": ".",
+     "F": "Pansy Lv45 (CDMG3) + 4xDEX-Lsr, 1xDEX-Grt",
+     "G": "Green China top + Green China pants",
+     "H": ".",
+     "I": 4
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "A": 3,
+     "B": ".",
+     "C": "Wooden Top x3 sets (2400)",
+     "D": ".",
+     "E": "Green Napoleon clean DEX3 + 3xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + 5xDEX-Lsr",
+     "G": ".",
+     "H": ".",
+     "I": 3
+    }
+   },
+   {
+    "row": 8,
+    "cells": {
+     "A": 4,
+     "B": "Steel Slain pre-scrolled W40",
+     "C": ".",
+     "D": ".",
+     "E": "Green Napoleon clean DEX3 + 5xDEX-Lsr",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": ".",
+     "H": "Green Sonata* (DEX5)",
+     "I": 4
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "A": 5,
+     "B": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "C": ".",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xCRIT-Lsr, 1xCRIT-Grt",
+     "E": ".",
+     "F": ".",
+     "G": ".",
+     "H": ".",
+     "I": 2
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "A": 6,
+     "B": ".",
+     "C": ".",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 2xATT-Lsr, 2xCRIT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + 4xDEX-Lsr, 1xDEX-Grt",
+     "F": ".",
+     "G": ".",
+     "H": ".",
+     "I": 2
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "A": 7,
+     "B": ".",
+     "C": ".",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + 4xDEX-Lsr",
+     "F": "Emerald (CDMG2) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 3
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "A": 8,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 2
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "A": 9,
+     "B": "Steel Slain clean W35 + 7xLsr(NPC)",
+     "C": ".",
+     "D": ".",
+     "E": ".",
+     "F": "Emerald (CDMG2) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 2
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "A": 10,
+     "B": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "C": "Icicle x3 sets (2400)",
+     "D": ".",
+     "E": ".",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 3
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "A": 11,
+     "B": "Steel Slain clean W35 + 7xLsr(NPC)",
+     "C": ".",
+     "D": ".",
+     "E": "Green Napoleon clean DEX3 + 5xDEX-Lsr",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 3
+    }
+   },
+   {
+    "row": 16,
+    "cells": {
+     "A": 12,
+     "B": "Steel Slain clean W36 + 7xLsr(NPC)",
+     "C": ".",
+     "D": ".",
+     "E": ".",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 2
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "A": 13,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Emerald (CDMG2) + RETRY 2xDEX-Lsr, 2xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 2
+    }
+   },
+   {
+    "row": 18,
+    "cells": {
+     "A": 14,
+     "B": "Steel Slain clean W36 + 6xLsr(NPC), 1xInt",
+     "C": ".",
+     "D": ".",
+     "E": ".",
+     "F": "Emerald (CDMG2) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 2
+    }
+   },
+   {
+    "row": 19,
+    "cells": {
+     "A": 15,
+     "B": "Steel Slain pre-scrolled W44",
+     "C": ".",
+     "D": ".",
+     "E": ".",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 2
+    }
+   },
+   {
+    "row": 20,
+    "cells": {
+     "A": 16,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": ".",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 1
+    }
+   },
+   {
+    "row": 21,
+    "cells": {
+     "A": 17,
+     "B": ".",
+     "C": ".",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": ".",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 2
+    }
+   },
+   {
+    "row": 22,
+    "cells": {
+     "A": 18,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": ".",
+     "F": "Emerald (CDMG2) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 1
+    }
+   },
+   {
+    "row": 23,
+    "cells": {
+     "A": 19,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": ".",
+     "F": "Emerald (CDMG2) + RETRY 4xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 1
+    }
+   },
+   {
+    "row": 24,
+    "cells": {
+     "A": 20,
+     "B": "Steel Slain pre-scrolled W46",
+     "C": ".",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": ".",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 3
+    }
+   },
+   {
+    "row": 25,
+    "cells": {
+     "A": 21,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": ".",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 1
+    }
+   },
+   {
+    "row": 26,
+    "cells": {
+     "A": 22,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "F": ".",
+     "G": ".",
+     "H": ".",
+     "I": 1
+    }
+   },
+   {
+    "row": 27,
+    "cells": {
+     "A": 23,
+     "B": ".",
+     "C": ".",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 2xDEX-Lsr, 2xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 3
+    }
+   },
+   {
+    "row": 28,
+    "cells": {
+     "A": 24,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "F": "Emerald (CDMG2) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 2
+    }
+   },
+   {
+    "row": 29,
+    "cells": {
+     "A": 25,
+     "B": ".",
+     "C": ".",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 3
+    }
+   },
+   {
+    "row": 30,
+    "cells": {
+     "A": 26,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": ".",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 1
+    }
+   },
+   {
+    "row": 31,
+    "cells": {
+     "A": 27,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "F": ".",
+     "G": ".",
+     "H": ".",
+     "I": 1
+    }
+   },
+   {
+    "row": 32,
+    "cells": {
+     "A": 28,
+     "B": "Steel Slain pre-scrolled W47",
+     "C": ".",
+     "D": ".",
+     "E": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 3
+    }
+   },
+   {
+    "row": 33,
+    "cells": {
+     "A": 29,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": ".",
+     "F": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "G": ".",
+     "H": ".",
+     "I": 1
+    }
+   },
+   {
+    "row": 34,
+    "cells": {
+     "A": 30,
+     "B": ".",
+     "C": ".",
+     "D": ".",
+     "E": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "F": ".",
+     "G": ".",
+     "H": ".",
+     "I": 1
+    }
+   }
+  ],
+  "Prices": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "Price inputs used by the optimizer (reference)"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "Prices: cozy.markets asks (claw) and meso.watch typical Windia sales prices (26 Nov 2026). Items under ~200 total sales, Chaos scrolls and NPC/citizenship-only scrolls excluded. The optimizer ran in Python; editing here does NOT re-run it. Use as a checklist when prices move."
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "B": "Item",
+     "C": "Price (mesos)",
+     "D": "Effect",
+     "E": "Note"
+    }
+   },
+   {
+    "row": 5,
+    "cells": {
+     "B": "Steel Slain clean W31",
+     "C": 420000,
+     "D": "W.ATK 31",
+     "E": "meso.watch Price by W.ATT, 26 Nov"
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "B": "Steel Slain clean W32",
+     "C": 700000,
+     "D": "W.ATK 32",
+     "E": "meso.watch"
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "B": "Steel Slain clean W33",
+     "C": 1280000,
+     "D": "W.ATK 33",
+     "E": "meso.watch, 9 listed"
+    }
+   },
+   {
+    "row": 8,
+    "cells": {
+     "B": "Steel Slain clean W34",
+     "C": 2100000,
+     "D": "W.ATK 34 (base)",
+     "E": "meso.watch, 19 listed"
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "B": "Steel Slain clean W35",
+     "C": 2890000,
+     "D": "W.ATK 35",
+     "E": "meso.watch"
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "B": "Steel Slain clean W36",
+     "C": 4200000,
+     "D": "W.ATK 36",
+     "E": "meso.watch"
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "B": "Steel Slain clean W37",
+     "C": 9000000,
+     "D": "W.ATK 37",
+     "E": "meso.watch, 3 listed"
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "B": "Steel Slain pre-scrolled W40",
+     "C": 1600000,
+     "D": "0 slots left",
+     "E": "older screenshot, not refreshed"
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "B": "Steel Slain pre-scrolled W41",
+     "C": 2700000,
+     "D": "0 slots left",
+     "E": "meso.watch, 4 listed"
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "B": "Steel Slain pre-scrolled W42",
+     "C": 3400000,
+     "D": "0 slots left",
+     "E": "meso.watch, 9 listed"
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "B": "Steel Slain pre-scrolled W43",
+     "C": 5560000,
+     "D": "0 slots left",
+     "E": "meso.watch, 5 listed"
+    }
+   },
+   {
+    "row": 16,
+    "cells": {
+     "B": "Steel Slain pre-scrolled W44",
+     "C": 6750000,
+     "D": "0 slots left",
+     "E": "meso.watch, 4 listed"
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "B": "Steel Slain pre-scrolled W45",
+     "C": 9800000,
+     "D": "0 slots left",
+     "E": "older screenshot"
+    }
+   },
+   {
+    "row": 18,
+    "cells": {
+     "B": "Steel Slain pre-scrolled W46",
+     "C": 11900000,
+     "D": "0 slots left",
+     "E": "meso.watch, 2 listed"
+    }
+   },
+   {
+    "row": 19,
+    "cells": {
+     "B": "Steel Slain pre-scrolled W47",
+     "C": 14900000,
+     "D": "0 slots left",
+     "E": "older screenshot"
+    }
+   },
+   {
+    "row": 20,
+    "cells": {
+     "B": "Steel Slain pre-scrolled W48",
+     "C": 21500000,
+     "D": "0 slots left",
+     "E": "older, single listing"
+    }
+   },
+   {
+    "row": 21,
+    "cells": {
+     "B": "Claw ATT scroll Lesser (100%) - El Moth NPC",
+     "C": 60000,
+     "D": "+1",
+     "E": "NPC, Victoria Road: The Tree That Grew III (meowdb); always in stock"
+    }
+   },
+   {
+    "row": 22,
+    "cells": {
+     "B": "Claw ATT scroll Intermediate (60%)",
+     "C": 600000,
+     "D": "+2",
+     "E": "meso.watch 6,847 sales"
+    }
+   },
+   {
+    "row": 23,
+    "cells": {
+     "B": "Claw ATT scroll Greater (10%)",
+     "C": 60000,
+     "D": "+4",
+     "E": "meso.watch 4,691 sales"
+    }
+   },
+   {
+    "row": 24,
+    "cells": {
+     "B": "Gloves ATT Lesser (100%)",
+     "C": 600000,
+     "D": "+1",
+     "E": "meso.watch 255 sales"
+    }
+   },
+   {
+    "row": 25,
+    "cells": {
+     "B": "Gloves ATT Intermediate (60%)",
+     "C": 1650000,
+     "D": "+2",
+     "E": "meso.watch 6,935 sales"
+    }
+   },
+   {
+    "row": 26,
+    "cells": {
+     "B": "Gloves ATT Greater (10%)",
+     "C": 535000,
+     "D": "+3",
+     "E": "meso.watch 3,424 sales"
+    }
+   },
+   {
+    "row": 27,
+    "cells": {
+     "B": "Gloves Crit Lesser (CRAFTED, Arcforge 9)",
+     "C": 41500,
+     "D": "crit +1",
+     "E": "Assumption: 33.8K fees + 3 Black Crystal at 9,999; market 56K"
+    }
+   },
+   {
+    "row": 28,
+    "cells": {
+     "B": "Gloves Crit Intermediate",
+     "C": 189000,
+     "D": "crit",
+     "E": "meso.watch 939 sales"
+    }
+   },
+   {
+    "row": 29,
+    "cells": {
+     "B": "Gloves Crit Greater",
+     "C": 33300,
+     "D": "crit",
+     "E": "meso.watch 1,381 sales"
+    }
+   },
+   {
+    "row": 30,
+    "cells": {
+     "B": "Cape DEX Lesser",
+     "C": 73000,
+     "D": "+1 DEX",
+     "E": "meso.watch 1,374 sales"
+    }
+   },
+   {
+    "row": 31,
+    "cells": {
+     "B": "Cape DEX Intermediate",
+     "C": 367000,
+     "D": "+2 DEX",
+     "E": "meso.watch 1,167 sales"
+    }
+   },
+   {
+    "row": 32,
+    "cells": {
+     "B": "Cape DEX Greater",
+     "C": 49000,
+     "D": "+3 DEX",
+     "E": "meso.watch 825 sales"
+    }
+   },
+   {
+    "row": 33,
+    "cells": {
+     "B": "Green Napoleon pre-scrolled DEX+5 (DEX 8)",
+     "C": 580000,
+     "D": "0 slots",
+     "E": "meso.watch asks 580-650K"
+    }
+   },
+   {
+    "row": 34,
+    "cells": {
+     "B": "Green Napoleon pre-scrolled DEX+6",
+     "C": 1000000,
+     "D": "0 slots",
+     "E": "meso.watch 1.0-1.1M"
+    }
+   },
+   {
+    "row": 35,
+    "cells": {
+     "B": "Green Napoleon pre-scrolled DEX+7",
+     "C": 1800000,
+     "D": "0 slots",
+     "E": "ask only"
+    }
+   },
+   {
+    "row": 36,
+    "cells": {
+     "B": "Green Napoleon pre-scrolled DEX+8",
+     "C": 3300000,
+     "D": "0 slots",
+     "E": "ask only"
+    }
+   },
+   {
+    "row": 37,
+    "cells": {
+     "B": "Earring DEX Lesser",
+     "C": 39000,
+     "D": "+1 DEX",
+     "E": "meso.watch 354 sales"
+    }
+   },
+   {
+    "row": 38,
+    "cells": {
+     "B": "Earring DEX Intermediate",
+     "C": 100000,
+     "D": "+2 DEX",
+     "E": "meso.watch 11,654 sales"
+    }
+   },
+   {
+    "row": 39,
+    "cells": {
+     "B": "Earring DEX Greater",
+     "C": 20000,
+     "D": "+3 DEX",
+     "E": "meso.watch 1,096 sales"
+    }
+   },
+   {
+    "row": 40,
+    "cells": {
+     "B": "Earring Crit Dmg Intermediate (60%)",
+     "C": 342000,
+     "D": "+2 crit dmg",
+     "E": "meso.watch 948 sales"
+    }
+   },
+   {
+    "row": 41,
+    "cells": {
+     "B": "Earring Crit Dmg Greater (10%)",
+     "C": 30000,
+     "D": "+3 crit dmg",
+     "E": "meso.watch 747 sales"
+    }
+   },
+   {
+    "row": 42,
+    "cells": {
+     "B": "Pansy earring Lv45 (3% roll)",
+     "C": 35000,
+     "D": "Crit dmg 3%",
+     "E": "meso.watch: 17 listed, last sale 30K"
+    }
+   },
+   {
+    "row": 43,
+    "cells": {
+     "B": "Pansy earring 4% roll",
+     "C": 370000,
+     "D": "Crit dmg 4%",
+     "E": "meso.watch: 8 listed"
+    }
+   },
+   {
+    "row": 44,
+    "cells": {
+     "B": "Pansy pre-scrolled DEX+6",
+     "C": 667000,
+     "D": "0 slots",
+     "E": "ask"
+    }
+   },
+   {
+    "row": 45,
+    "cells": {
+     "B": "Pansy pre-scrolled DEX+7",
+     "C": 568000,
+     "D": "0 slots",
+     "E": "ask"
+    }
+   },
+   {
+    "row": 46,
+    "cells": {
+     "B": "Pansy pre-scrolled DEX+8",
+     "C": 1360000,
+     "D": "0 slots",
+     "E": "ask"
+    }
+   },
+   {
+    "row": 47,
+    "cells": {
+     "B": "Pansy pre-scrolled DEX+9",
+     "C": 1800000,
+     "D": "0 slots",
+     "E": "ask"
+    }
+   },
+   {
+    "row": 48,
+    "cells": {
+     "B": "Pansy pre-scrolled DEX+10",
+     "C": 3330000,
+     "D": "0 slots",
+     "E": "ask; crit dmg of these listings assumed 3%"
+    }
+   },
+   {
+    "row": 49,
+    "cells": {
+     "B": "Wolbi star set (2,500 stars = 5 sets)",
+     "C": 1499,
+     "D": "W.ATK 17 per set price",
+     "E": "21,677 sales"
+    }
+   },
+   {
+    "row": 50,
+    "cells": {
+     "B": "Mokbi set",
+     "C": 233000,
+     "D": "W.ATK 19",
+     "E": "3,724 sales"
+    }
+   },
+   {
+    "row": 51,
+    "cells": {
+     "B": "Wooden Top (3 sets)",
+     "C": 245000,
+     "D": "W.ATK 19",
+     "E": "2,825 sales"
+    }
+   },
+   {
+    "row": 52,
+    "cells": {
+     "B": "Kumbi set",
+     "C": 792000,
+     "D": "W.ATK 21",
+     "E": "2,770 sales"
+    }
+   },
+   {
+    "row": 53,
+    "cells": {
+     "B": "Icicle (3 sets)",
+     "C": 1000000,
+     "D": "W.ATK 21",
+     "E": "1,388 sales"
+    }
+   },
+   {
+    "row": 54,
+    "cells": {
+     "B": "Tobi set",
+     "C": 3950000,
+     "D": "W.ATK 23",
+     "E": "256 sales"
+    }
+   },
+   {
+    "row": 55,
+    "cells": {
+     "B": "Brown China top",
+     "C": 389000,
+     "D": "LUK +5, req DEX 40 / LUK 90",
+     "E": "cozy.markets FM usual ~389K"
+    }
+   },
+   {
+    "row": 56,
+    "cells": {
+     "B": "Green China top",
+     "C": 160000,
+     "D": "DEX +5",
+     "E": "cozy.markets FM usual ~160K"
+    }
+   },
+   {
+    "row": 57,
+    "cells": {
+     "B": "Brown China pants",
+     "C": 350000,
+     "D": "LUK +5, W.Def 41",
+     "E": "cozy.markets FM usual ~350K"
+    }
+   },
+   {
+    "row": 58,
+    "cells": {
+     "B": "Green China pants",
+     "C": 170000,
+     "D": "DEX +5, W.Def 41",
+     "E": "cozy.markets FM usual ~170K"
+    }
+   },
+   {
+    "row": 59,
+    "cells": {
+     "B": "Green Napoleon cape",
+     "C": 68800,
+     "D": "DEX 3, 5 slots",
+     "E": "3,709 sales"
+    }
+   },
+   {
+    "row": 60,
+    "cells": {
+     "B": "Dark Cleave gloves",
+     "C": 40000,
+     "D": "LUK 4, crit 2%, 5 slots",
+     "E": "meso.watch: last sale 40K, median 40K"
+    }
+   },
+   {
+    "row": 61,
+    "cells": {
+     "B": "Green Sonata hat",
+     "C": 189000,
+     "D": "DEX 5 (inferred)",
+     "E": "271 sales"
+    }
+   },
+   {
+    "row": 62,
+    "cells": {
+     "B": "Brown Sonata hat",
+     "C": 710000,
+     "D": "LUK 5",
+     "E": "269 sales"
+    }
+   }
+  ],
+  "Claw routes": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "Self-scroll vs pre-scrolled: claw and gloves"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "All formulas. Blue = inputs (edit prices). A failed scroll still uses its slot, so Intermediate/Greater give only an EXPECTED gain. Pre-scrolled prices from the Prices tab (cozy.markets asks)."
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "B": "Claw scroll",
+     "C": "Price",
+     "D": "Success",
+     "E": "Gain"
+    }
+   },
+   {
+    "row": 5,
+    "cells": {
+     "B": "Lesser price (El Moth NPC)",
+     "C": 60000,
+     "D": 1,
+     "E": 1
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "B": "Intermediate price",
+     "C": 600000,
+     "D": 0.6,
+     "E": 2
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "B": "Greater price",
+     "C": 60000,
+     "D": 0.1,
+     "E": 4
+    }
+   },
+   {
+    "row": 8,
+    "cells": {
+     "B": "Slots on claw",
+     "C": 7
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "B": "Pre-scrolled W",
+     "C": "Price"
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "B": 40,
+     "C": 1600000
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "B": 41,
+     "C": 2700000
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "B": 42,
+     "C": 3400000
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "B": 43,
+     "C": 5560000
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "B": 44,
+     "C": 6750000
+    }
+   },
+   {
+    "row": 16,
+    "cells": {
+     "B": 45,
+     "C": 9800000
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "B": 46,
+     "C": 11900000
+    }
+   },
+   {
+    "row": 18,
+    "cells": {
+     "B": 47,
+     "C": 14900000
+    }
+   },
+   {
+    "row": 19,
+    "cells": {
+     "B": 48,
+     "C": 21500000
+    }
+   },
+   {
+    "row": 22,
+    "cells": {
+     "B": "Clean base W",
+     "C": "Base price",
+     "D": "Strategy",
+     "E": "Lesser",
+     "F": "Int",
+     "G": "Greater",
+     "H": "Expected final W",
+     "I": "Total cost",
+     "J": "Cost per +1 W over base",
+     "K": "Pre-scrolled price, same W",
+     "L": "Self minus pre (neg = self cheaper)"
+    }
+   },
+   {
+    "row": 23,
+    "cells": {
+     "B": 31,
+     "C": 420000,
+     "D": "All Lesser",
+     "E": 7,
+     "F": 0,
+     "G": 0,
+     "H": 38,
+     "I": 840000,
+     "J": 60000,
+     "K": "n/a"
+    }
+   },
+   {
+    "row": 24,
+    "cells": {
+     "B": 31,
+     "C": 420000,
+     "D": "5 Lesser + 2 Int",
+     "E": 5,
+     "F": 2,
+     "G": 0,
+     "H": 38.4,
+     "I": 1920000,
+     "J": 202702.702702703,
+     "K": "n/a"
+    }
+   },
+   {
+    "row": 25,
+    "cells": {
+     "B": 31,
+     "C": 420000,
+     "D": "All Intermediate",
+     "E": 0,
+     "F": 7,
+     "G": 0,
+     "H": 39.4,
+     "I": 4620000,
+     "J": 500000,
+     "K": "n/a"
+    }
+   },
+   {
+    "row": 26,
+    "cells": {
+     "B": 31,
+     "C": 420000,
+     "D": "All Greater",
+     "E": 0,
+     "F": 0,
+     "G": 7,
+     "H": 33.8,
+     "I": 840000,
+     "J": 150000,
+     "K": "n/a"
+    }
+   },
+   {
+    "row": 27,
+    "cells": {
+     "B": 32,
+     "C": 700000,
+     "D": "All Lesser",
+     "E": 7,
+     "F": 0,
+     "G": 0,
+     "H": 39,
+     "I": 1120000,
+     "J": 60000,
+     "K": "n/a"
+    }
+   },
+   {
+    "row": 28,
+    "cells": {
+     "B": 32,
+     "C": 700000,
+     "D": "5 Lesser + 2 Int",
+     "E": 5,
+     "F": 2,
+     "G": 0,
+     "H": 39.4,
+     "I": 2200000,
+     "J": 202702.702702703,
+     "K": "n/a"
+    }
+   },
+   {
+    "row": 29,
+    "cells": {
+     "B": 32,
+     "C": 700000,
+     "D": "All Intermediate",
+     "E": 0,
+     "F": 7,
+     "G": 0,
+     "H": 40.4,
+     "I": 4900000,
+     "J": 500000,
+     "K": 1600000,
+     "L": 3300000
+    }
+   },
+   {
+    "row": 30,
+    "cells": {
+     "B": 32,
+     "C": 700000,
+     "D": "All Greater",
+     "E": 0,
+     "F": 0,
+     "G": 7,
+     "H": 34.8,
+     "I": 1120000,
+     "J": 150000,
+     "K": "n/a"
+    }
+   },
+   {
+    "row": 31,
+    "cells": {
+     "B": 33,
+     "C": 1280000,
+     "D": "All Lesser",
+     "E": 7,
+     "F": 0,
+     "G": 0,
+     "H": 40,
+     "I": 1700000,
+     "J": 60000,
+     "K": 1600000,
+     "L": 100000
+    }
+   },
+   {
+    "row": 32,
+    "cells": {
+     "B": 33,
+     "C": 1280000,
+     "D": "5 Lesser + 2 Int",
+     "E": 5,
+     "F": 2,
+     "G": 0,
+     "H": 40.4,
+     "I": 2780000,
+     "J": 202702.702702703,
+     "K": 1600000,
+     "L": 1180000
+    }
+   },
+   {
+    "row": 33,
+    "cells": {
+     "B": 33,
+     "C": 1280000,
+     "D": "All Intermediate",
+     "E": 0,
+     "F": 7,
+     "G": 0,
+     "H": 41.4,
+     "I": 5480000,
+     "J": 500000,
+     "K": 2700000,
+     "L": 2780000
+    }
+   },
+   {
+    "row": 34,
+    "cells": {
+     "B": 33,
+     "C": 1280000,
+     "D": "All Greater",
+     "E": 0,
+     "F": 0,
+     "G": 7,
+     "H": 35.8,
+     "I": 1700000,
+     "J": 150000,
+     "K": "n/a"
+    }
+   },
+   {
+    "row": 35,
+    "cells": {
+     "B": 34,
+     "C": 2100000,
+     "D": "All Lesser",
+     "E": 7,
+     "F": 0,
+     "G": 0,
+     "H": 41,
+     "I": 2520000,
+     "J": 60000,
+     "K": 2700000,
+     "L": -180000
+    }
+   },
+   {
+    "row": 36,
+    "cells": {
+     "B": 34,
+     "C": 2100000,
+     "D": "5 Lesser + 2 Int",
+     "E": 5,
+     "F": 2,
+     "G": 0,
+     "H": 41.4,
+     "I": 3600000,
+     "J": 202702.702702703,
+     "K": 2700000,
+     "L": 900000
+    }
+   },
+   {
+    "row": 37,
+    "cells": {
+     "B": 34,
+     "C": 2100000,
+     "D": "All Intermediate",
+     "E": 0,
+     "F": 7,
+     "G": 0,
+     "H": 42.4,
+     "I": 6300000,
+     "J": 500000,
+     "K": 3400000,
+     "L": 2900000
+    }
+   },
+   {
+    "row": 38,
+    "cells": {
+     "B": 34,
+     "C": 2100000,
+     "D": "All Greater",
+     "E": 0,
+     "F": 0,
+     "G": 7,
+     "H": 36.8,
+     "I": 2520000,
+     "J": 150000,
+     "K": "n/a"
+    }
+   },
+   {
+    "row": 39,
+    "cells": {
+     "B": 35,
+     "C": 2890000,
+     "D": "All Lesser",
+     "E": 7,
+     "F": 0,
+     "G": 0,
+     "H": 42,
+     "I": 3310000,
+     "J": 60000,
+     "K": 3400000,
+     "L": -90000
+    }
+   },
+   {
+    "row": 40,
+    "cells": {
+     "B": 35,
+     "C": 2890000,
+     "D": "5 Lesser + 2 Int",
+     "E": 5,
+     "F": 2,
+     "G": 0,
+     "H": 42.4,
+     "I": 4390000,
+     "J": 202702.702702703,
+     "K": 3400000,
+     "L": 990000
+    }
+   },
+   {
+    "row": 41,
+    "cells": {
+     "B": 35,
+     "C": 2890000,
+     "D": "All Intermediate",
+     "E": 0,
+     "F": 7,
+     "G": 0,
+     "H": 43.4,
+     "I": 7090000,
+     "J": 500000,
+     "K": 5560000,
+     "L": 1530000
+    }
+   },
+   {
+    "row": 42,
+    "cells": {
+     "B": 35,
+     "C": 2890000,
+     "D": "All Greater",
+     "E": 0,
+     "F": 0,
+     "G": 7,
+     "H": 37.8,
+     "I": 3310000,
+     "J": 150000,
+     "K": "n/a"
+    }
+   },
+   {
+    "row": 43,
+    "cells": {
+     "B": 36,
+     "C": 4200000,
+     "D": "All Lesser",
+     "E": 7,
+     "F": 0,
+     "G": 0,
+     "H": 43,
+     "I": 4620000,
+     "J": 60000,
+     "K": 5560000,
+     "L": -940000
+    }
+   },
+   {
+    "row": 44,
+    "cells": {
+     "B": 36,
+     "C": 4200000,
+     "D": "5 Lesser + 2 Int",
+     "E": 5,
+     "F": 2,
+     "G": 0,
+     "H": 43.4,
+     "I": 5700000,
+     "J": 202702.702702703,
+     "K": 5560000,
+     "L": 140000
+    }
+   },
+   {
+    "row": 45,
+    "cells": {
+     "B": 36,
+     "C": 4200000,
+     "D": "All Intermediate",
+     "E": 0,
+     "F": 7,
+     "G": 0,
+     "H": 44.4,
+     "I": 8400000,
+     "J": 500000,
+     "K": 6750000,
+     "L": 1650000
+    }
+   },
+   {
+    "row": 46,
+    "cells": {
+     "B": 36,
+     "C": 4200000,
+     "D": "All Greater",
+     "E": 0,
+     "F": 0,
+     "G": 7,
+     "H": 38.8,
+     "I": 4620000,
+     "J": 150000,
+     "K": "n/a"
+    }
+   },
+   {
+    "row": 47,
+    "cells": {
+     "B": 37,
+     "C": 9000000,
+     "D": "All Lesser",
+     "E": 7,
+     "F": 0,
+     "G": 0,
+     "H": 44,
+     "I": 9420000,
+     "J": 60000,
+     "K": 6750000,
+     "L": 2670000
+    }
+   },
+   {
+    "row": 48,
+    "cells": {
+     "B": 37,
+     "C": 9000000,
+     "D": "5 Lesser + 2 Int",
+     "E": 5,
+     "F": 2,
+     "G": 0,
+     "H": 44.4,
+     "I": 10500000,
+     "J": 202702.702702703,
+     "K": 6750000,
+     "L": 3750000
+    }
+   },
+   {
+    "row": 49,
+    "cells": {
+     "B": 37,
+     "C": 9000000,
+     "D": "All Intermediate",
+     "E": 0,
+     "F": 7,
+     "G": 0,
+     "H": 45.4,
+     "I": 13200000,
+     "J": 500000,
+     "K": 9800000,
+     "L": 3400000
+    }
+   },
+   {
+    "row": 50,
+    "cells": {
+     "B": 37,
+     "C": 9000000,
+     "D": "All Greater",
+     "E": 0,
+     "F": 0,
+     "G": 7,
+     "H": 39.8,
+     "I": 9420000,
+     "J": 150000,
+     "K": 1600000,
+     "L": 7820000
+    }
+   },
+   {
+    "row": 52,
+    "cells": {
+     "B": "Gloves: Dark Cleave clean (5 slots). Same logic."
+    }
+   },
+   {
+    "row": 53,
+    "cells": {
+     "B": "Gloves scroll",
+     "C": "Price",
+     "D": "Success",
+     "E": "Gain",
+     "F": "Slots",
+     "G": "Expected ATT",
+     "H": "Cost",
+     "I": "Cost per expected ATT"
+    }
+   },
+   {
+    "row": 54,
+    "cells": {
+     "B": "ATT Lesser",
+     "C": 600000,
+     "D": 1,
+     "E": 1,
+     "F": 5,
+     "G": 5,
+     "H": 3000000,
+     "I": 600000
+    }
+   },
+   {
+    "row": 55,
+    "cells": {
+     "B": "ATT Intermediate",
+     "C": 1650000,
+     "D": 0.6,
+     "E": 2,
+     "F": 5,
+     "G": 6,
+     "H": 8250000,
+     "I": 1375000
+    }
+   },
+   {
+    "row": 56,
+    "cells": {
+     "B": "ATT Greater",
+     "C": 535000,
+     "D": 0.1,
+     "E": 3,
+     "F": 5,
+     "G": 1.5,
+     "H": 2675000,
+     "I": 1783333.33333333
+    }
+   },
+   {
+    "row": 58,
+    "cells": {
+     "B": "Note: no pre-scrolled gloves or NPC 60K claw price is in the data yet; add them when supplied."
+    }
+   }
+  ],
+  "Restart math": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "Scroll until it works: retry with rebuy and resale"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "Apply the first m Intermediate (60%) scrolls to a fresh item. If one fails, sell the failed item for the resale fraction of what is invested in it, buy a new clean item and try again. When m scrolls have worked, finish with Lesser (100%). Net cost = (spend per try + P(success) x Lesser fill - resale per try) / P(success). Blue = inputs."
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "B": "Resale fraction of invested mesos",
+     "C": 0.8,
+     "D": "Assumption. A guide says a scrolled Steel Avarice (80K claw + 420K scrolls) resells for about 450K, i.e. about 90% (henesys.gg low-DEX sin guide). 0% = failed items are worthless."
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "B": "Claw Steel Slain W34 (clean 2.1M)"
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "B": "Base price",
+     "C": "Slots",
+     "D": "Int price",
+     "E": "Int success",
+     "F": "Int gain",
+     "G": "Lsr price",
+     "H": "Lsr gain"
+    }
+   },
+   {
+    "row": 8,
+    "cells": {
+     "B": 2100000,
+     "C": 7,
+     "D": 600000,
+     "E": 0.6,
+     "F": 2,
+     "G": 60000,
+     "H": 1
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "B": "Int successes first (m)",
+     "C": "Spend per try",
+     "D": "Resale per try",
+     "E": "P(all m work)",
+     "F": "Lesser fill",
+     "G": "Net expected cost",
+     "H": "Stat gain if it works",
+     "I": "Extra cost vs all-Lesser",
+     "J": "Extra cost per extra stat"
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "B": 0,
+     "C": 2100000,
+     "D": 0,
+     "E": 1,
+     "F": 420000,
+     "G": 2520000,
+     "H": 7,
+     "I": 0
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "B": 1,
+     "C": 2700000,
+     "D": 864000,
+     "E": 0.6,
+     "F": 360000,
+     "G": 3420000,
+     "H": 8,
+     "I": 900000,
+     "J": 900000
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "B": 2,
+     "C": 3060000,
+     "D": 1497600,
+     "E": 0.36,
+     "F": 300000,
+     "G": 4640000,
+     "H": 9,
+     "I": 2120000,
+     "J": 1060000
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "B": 3,
+     "C": 3276000,
+     "D": 1946880,
+     "E": 0.216,
+     "F": 240000,
+     "G": 6393333.33333333,
+     "H": 10,
+     "I": 3873333.33333333,
+     "J": 1291111.11111111
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "B": 4,
+     "C": 3405600,
+     "D": 2257920,
+     "E": 0.1296,
+     "F": 180000,
+     "G": 9035555.55555556,
+     "H": 11,
+     "I": 6515555.55555556,
+     "J": 1628888.88888889
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "B": 5,
+     "C": 3483360,
+     "D": 2469427.2,
+     "E": 0.07776,
+     "F": 120000,
+     "G": 13159259.2592593,
+     "H": 12,
+     "I": 10639259.2592593,
+     "J": 2127851.85185185
+    }
+   },
+   {
+    "row": 16,
+    "cells": {
+     "B": 6,
+     "C": 3530016,
+     "D": 2611261.44,
+     "E": 0.046656,
+     "F": 60000,
+     "G": 19752098.7654321,
+     "H": 13,
+     "I": 17232098.7654321,
+     "J": 2872016.46090535
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "B": 7,
+     "C": 3558009.6,
+     "D": 2705319.936,
+     "E": 0.0279936,
+     "F": 0,
+     "G": 30460164.6090535,
+     "H": 14,
+     "I": 27940164.6090535,
+     "J": 3991452.08700764
+    }
+   },
+   {
+    "row": 20,
+    "cells": {
+     "B": "Claw Steel Slain W32 (clean 700K)"
+    }
+   },
+   {
+    "row": 21,
+    "cells": {
+     "B": "Base price",
+     "C": "Slots",
+     "D": "Int price",
+     "E": "Int success",
+     "F": "Int gain",
+     "G": "Lsr price",
+     "H": "Lsr gain"
+    }
+   },
+   {
+    "row": 22,
+    "cells": {
+     "B": 700000,
+     "C": 7,
+     "D": 600000,
+     "E": 0.6,
+     "F": 2,
+     "G": 60000,
+     "H": 1
+    }
+   },
+   {
+    "row": 23,
+    "cells": {
+     "B": "Int successes first (m)",
+     "C": "Spend per try",
+     "D": "Resale per try",
+     "E": "P(all m work)",
+     "F": "Lesser fill",
+     "G": "Net expected cost",
+     "H": "Stat gain if it works",
+     "I": "Extra cost vs all-Lesser",
+     "J": "Extra cost per extra stat"
+    }
+   },
+   {
+    "row": 24,
+    "cells": {
+     "B": 0,
+     "C": 700000,
+     "D": 0,
+     "E": 1,
+     "F": 420000,
+     "G": 1120000,
+     "H": 7,
+     "I": 0
+    }
+   },
+   {
+    "row": 25,
+    "cells": {
+     "B": 1,
+     "C": 1300000,
+     "D": 416000,
+     "E": 0.6,
+     "F": 360000,
+     "G": 1833333.33333333,
+     "H": 8,
+     "I": 713333.333333334,
+     "J": 713333.333333334
+    }
+   },
+   {
+    "row": 26,
+    "cells": {
+     "B": 2,
+     "C": 1660000,
+     "D": 780800,
+     "E": 0.36,
+     "F": 300000,
+     "G": 2742222.22222222,
+     "H": 9,
+     "I": 1622222.22222222,
+     "J": 811111.111111111
+    }
+   },
+   {
+    "row": 27,
+    "cells": {
+     "B": 3,
+     "C": 1876000,
+     "D": 1068800,
+     "E": 0.216,
+     "F": 240000,
+     "G": 3977037.03703704,
+     "H": 10,
+     "I": 2857037.03703704,
+     "J": 952345.679012346
+    }
+   },
+   {
+    "row": 28,
+    "cells": {
+     "B": 4,
+     "C": 2005600,
+     "D": 1283072,
+     "E": 0.1296,
+     "F": 180000,
+     "G": 5755061.72839506,
+     "H": 11,
+     "I": 4635061.72839506,
+     "J": 1158765.43209877
+    }
+   },
+   {
+    "row": 29,
+    "cells": {
+     "B": 5,
+     "C": 2083360,
+     "D": 1436518.4,
+     "E": 0.07776,
+     "F": 120000,
+     "G": 8438436.21399177,
+     "H": 12,
+     "I": 7318436.21399177,
+     "J": 1463687.24279835
+    }
+   },
+   {
+    "row": 30,
+    "cells": {
+     "B": 6,
+     "C": 2130016,
+     "D": 1543516.16,
+     "E": 0.046656,
+     "F": 60000,
+     "G": 12630727.0233196,
+     "H": 13,
+     "I": 11510727.0233196,
+     "J": 1918454.5038866
+    }
+   },
+   {
+    "row": 31,
+    "cells": {
+     "B": 7,
+     "C": 2158009.6,
+     "D": 1616672.768,
+     "E": 0.0279936,
+     "F": 0,
+     "G": 19337878.3721994,
+     "H": 14,
+     "I": 18217878.3721994,
+     "J": 2602554.05317134
+    }
+   },
+   {
+    "row": 34,
+    "cells": {
+     "B": "Gloves Dark Cleave, Attack"
+    }
+   },
+   {
+    "row": 35,
+    "cells": {
+     "B": "Base price",
+     "C": "Slots",
+     "D": "Int price",
+     "E": "Int success",
+     "F": "Int gain",
+     "G": "Lsr price",
+     "H": "Lsr gain"
+    }
+   },
+   {
+    "row": 36,
+    "cells": {
+     "B": 40000,
+     "C": 5,
+     "D": 1650000,
+     "E": 0.6,
+     "F": 2,
+     "G": 600000,
+     "H": 1
+    }
+   },
+   {
+    "row": 37,
+    "cells": {
+     "B": "Int successes first (m)",
+     "C": "Spend per try",
+     "D": "Resale per try",
+     "E": "P(all m work)",
+     "F": "Lesser fill",
+     "G": "Net expected cost",
+     "H": "Stat gain if it works",
+     "I": "Extra cost vs all-Lesser",
+     "J": "Extra cost per extra stat"
+    }
+   },
+   {
+    "row": 38,
+    "cells": {
+     "B": 0,
+     "C": 40000,
+     "D": 0,
+     "E": 1,
+     "F": 3000000,
+     "G": 3040000,
+     "H": 5,
+     "I": 0
+    }
+   },
+   {
+    "row": 39,
+    "cells": {
+     "B": 1,
+     "C": 1690000,
+     "D": 540800,
+     "E": 0.6,
+     "F": 2400000,
+     "G": 4315333.33333333,
+     "H": 6,
+     "I": 1275333.33333333,
+     "J": 1275333.33333333
+    }
+   },
+   {
+    "row": 40,
+    "cells": {
+     "B": 2,
+     "C": 2680000,
+     "D": 1182080,
+     "E": 0.36,
+     "F": 1800000,
+     "G": 5960888.88888889,
+     "H": 7,
+     "I": 2920888.88888889,
+     "J": 1460444.44444444
+    }
+   },
+   {
+    "row": 41,
+    "cells": {
+     "B": 3,
+     "C": 3274000,
+     "D": 1756928,
+     "E": 0.216,
+     "F": 1200000,
+     "G": 8223481.48148148,
+     "H": 8,
+     "I": 5183481.48148148,
+     "J": 1727827.16049383
+    }
+   },
+   {
+    "row": 42,
+    "cells": {
+     "B": 4,
+     "C": 3630400,
+     "D": 2215884.8,
+     "E": 0.1296,
+     "F": 600000,
+     "G": 11514469.1358025,
+     "H": 9,
+     "I": 8474469.13580247,
+     "J": 2118617.28395062
+    }
+   },
+   {
+    "row": 43,
+    "cells": {
+     "B": 5,
+     "C": 3844240,
+     "D": 2559687.68,
+     "E": 0.07776,
+     "F": 0,
+     "G": 16519448.5596708,
+     "H": 10,
+     "I": 13479448.5596708,
+     "J": 2695889.71193416
+    }
+   },
+   {
+    "row": 46,
+    "cells": {
+     "B": "Earring Pansy, DEX"
+    }
+   },
+   {
+    "row": 47,
+    "cells": {
+     "B": "Base price",
+     "C": "Slots",
+     "D": "Int price",
+     "E": "Int success",
+     "F": "Int gain",
+     "G": "Lsr price",
+     "H": "Lsr gain"
+    }
+   },
+   {
+    "row": 48,
+    "cells": {
+     "B": 35000,
+     "C": 5,
+     "D": 100000,
+     "E": 0.6,
+     "F": 2,
+     "G": 39000,
+     "H": 1
+    }
+   },
+   {
+    "row": 49,
+    "cells": {
+     "B": "Int successes first (m)",
+     "C": "Spend per try",
+     "D": "Resale per try",
+     "E": "P(all m work)",
+     "F": "Lesser fill",
+     "G": "Net expected cost",
+     "H": "Stat gain if it works",
+     "I": "Extra cost vs all-Lesser",
+     "J": "Extra cost per extra stat"
+    }
+   },
+   {
+    "row": 50,
+    "cells": {
+     "B": 0,
+     "C": 35000,
+     "D": 0,
+     "E": 1,
+     "F": 195000,
+     "G": 230000,
+     "H": 5,
+     "I": 0
+    }
+   },
+   {
+    "row": 51,
+    "cells": {
+     "B": 1,
+     "C": 135000,
+     "D": 43200,
+     "E": 0.6,
+     "F": 156000,
+     "G": 309000,
+     "H": 6,
+     "I": 79000,
+     "J": 79000
+    }
+   },
+   {
+    "row": 52,
+    "cells": {
+     "B": 2,
+     "C": 195000,
+     "D": 88320,
+     "E": 0.36,
+     "F": 117000,
+     "G": 413333.333333333,
+     "H": 7,
+     "I": 183333.333333333,
+     "J": 91666.6666666667
+    }
+   },
+   {
+    "row": 53,
+    "cells": {
+     "B": 3,
+     "C": 231000,
+     "D": 126912,
+     "E": 0.216,
+     "F": 78000,
+     "G": 559888.888888889,
+     "H": 8,
+     "I": 329888.888888889,
+     "J": 109962.962962963
+    }
+   },
+   {
+    "row": 54,
+    "cells": {
+     "B": 4,
+     "C": 252600,
+     "D": 156979.2,
+     "E": 0.1296,
+     "F": 39000,
+     "G": 776814.814814815,
+     "H": 9,
+     "I": 546814.814814815,
+     "J": 136703.703703704
+    }
+   },
+   {
+    "row": 55,
+    "cells": {
+     "B": 5,
+     "C": 265560,
+     "D": 179166.72,
+     "E": 0.07776,
+     "F": 0,
+     "G": 1111024.69135802,
+     "H": 10,
+     "I": 881024.691358025,
+     "J": 176204.938271605
+    }
+   },
+   {
+    "row": 58,
+    "cells": {
+     "B": "Cape Green Napoleon, DEX"
+    }
+   },
+   {
+    "row": 59,
+    "cells": {
+     "B": "Base price",
+     "C": "Slots",
+     "D": "Int price",
+     "E": "Int success",
+     "F": "Int gain",
+     "G": "Lsr price",
+     "H": "Lsr gain"
+    }
+   },
+   {
+    "row": 60,
+    "cells": {
+     "B": 68800,
+     "C": 5,
+     "D": 367000,
+     "E": 0.6,
+     "F": 2,
+     "G": 73000,
+     "H": 1
+    }
+   },
+   {
+    "row": 61,
+    "cells": {
+     "B": "Int successes first (m)",
+     "C": "Spend per try",
+     "D": "Resale per try",
+     "E": "P(all m work)",
+     "F": "Lesser fill",
+     "G": "Net expected cost",
+     "H": "Stat gain if it works",
+     "I": "Extra cost vs all-Lesser",
+     "J": "Extra cost per extra stat"
+    }
+   },
+   {
+    "row": 62,
+    "cells": {
+     "B": 0,
+     "C": 68800,
+     "D": 0,
+     "E": 1,
+     "F": 365000,
+     "G": 433800,
+     "H": 5,
+     "I": 0
+    }
+   },
+   {
+    "row": 63,
+    "cells": {
+     "B": 1,
+     "C": 435800,
+     "D": 139456,
+     "E": 0.6,
+     "F": 292000,
+     "G": 785906.666666667,
+     "H": 6,
+     "I": 352106.666666667,
+     "J": 352106.666666667
+    }
+   },
+   {
+    "row": 64,
+    "cells": {
+     "B": 2,
+     "C": 656000,
+     "D": 293593.6,
+     "E": 0.36,
+     "F": 219000,
+     "G": 1225684.44444444,
+     "H": 7,
+     "I": 791884.444444445,
+     "J": 395942.222222222
+    }
+   },
+   {
+    "row": 65,
+    "cells": {
+     "B": 3,
+     "C": 788120,
+     "D": 428354.56,
+     "E": 0.216,
+     "F": 146000,
+     "G": 1811580.74074074,
+     "H": 8,
+     "I": 1377780.74074074,
+     "J": 459260.24691358
+    }
+   },
+   {
+    "row": 66,
+    "cells": {
+     "B": 4,
+     "C": 867392,
+     "D": 534578.176,
+     "E": 0.1296,
+     "F": 73000,
+     "G": 2641007.90123457,
+     "H": 9,
+     "I": 2207207.90123457,
+     "J": 551801.975308642
+    }
+   },
+   {
+    "row": 67,
+    "cells": {
+     "B": 5,
+     "C": 914955.2,
+     "D": 613532.5696,
+     "E": 0.07776,
+     "F": 0,
+     "G": 3876319.83539095,
+     "H": 10,
+     "I": 3442519.83539095,
+     "J": 688503.967078189
+    }
+   },
+   {
+    "row": 70,
+    "cells": {
+     "B": "Read: lower \"extra cost per extra stat\" = better deal. Compare it with other upgrades in the Plan tab."
+    }
+   }
+  ],
+  "Retry flow": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "Retry flow: how one finished item is built, step by step"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "Per attempt: buy a clean item, apply the risky scrolls in order (lowest success first). If a scroll fails, sell the item at once for (resale % x everything put into it) and start a new attempt. If all risky scrolls work, finish the remaining slots with 100% Lesser scrolls and keep the item. Blue = inputs."
+    }
+   },
+   {
+    "row": 3,
+    "cells": {
+     "B": "Haircut on route-based failed-item value",
+     "C": 1,
+     "D": "100% = a failed item sells for what the cheapest alternative route to the same final stat costs, minus the Lessers still needed to finish it. Lower it if buyers pay less."
+    }
+   },
+   {
+    "row": 5,
+    "cells": {
+     "B": "Claw Steel Slain W34 (clean 2.1M)"
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "B": "Clean item price",
+     "C": "Slots",
+     "D": "Greater price",
+     "E": "Greater success",
+     "F": "Greater gain",
+     "G": "Int price",
+     "H": "Int success",
+     "I": "Int gain",
+     "J": "Lesser price",
+     "K": "Lesser gain",
+     "L": "# Greater tried",
+     "M": "# Int tried"
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "B": 2100000,
+     "C": 7,
+     "D": 60000,
+     "E": 0.1,
+     "F": 4,
+     "G": 600000,
+     "H": 0.6,
+     "I": 2,
+     "J": 60000,
+     "K": 1,
+     "L": 1,
+     "M": 1
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "B": "Step",
+     "C": "Scroll",
+     "D": "Price",
+     "E": "Success rate",
+     "F": "Invested if it fails here",
+     "G": "P(reach step)",
+     "H": "P(fails here)",
+     "I": "Scroll mesos per attempt",
+     "J": "Resale per attempt",
+     "K": "Failed items sold here per finished item",
+     "L": "Value of a failed item here (mesos, route-based)"
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "B": 1,
+     "C": "Greater",
+     "D": 60000,
+     "E": 0.1,
+     "F": 2160000,
+     "G": 1,
+     "H": 0.9,
+     "I": 60000,
+     "J": 1116000,
+     "K": 15,
+     "L": 1240000
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "B": 2,
+     "C": "Intermediate",
+     "D": 600000,
+     "E": 0.6,
+     "F": 2760000,
+     "G": 0.1,
+     "H": 0.04,
+     "I": 60000,
+     "J": 110400,
+     "K": 0.666666666666667,
+     "L": 2760000
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "B": 3,
+     "C": "-",
+     "D": 0,
+     "E": 1,
+     "F": 2760000,
+     "G": 0.06,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "B": 4,
+     "C": "-",
+     "D": 0,
+     "E": 1,
+     "F": 2760000,
+     "G": 0.06,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "B": 5,
+     "C": "-",
+     "D": 0,
+     "E": 1,
+     "F": 2760000,
+     "G": 0.06,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "B": 6,
+     "C": "-",
+     "D": 0,
+     "E": 1,
+     "F": 2760000,
+     "G": 0.06,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "B": "Summary per finished item"
+    }
+   },
+   {
+    "row": 18,
+    "cells": {
+     "B": "P(one attempt ends with all risky scrolls working)",
+     "C": 0.06
+    }
+   },
+   {
+    "row": 19,
+    "cells": {
+     "B": "Expected attempts (clean items bought)",
+     "C": 16.6666666666667
+    }
+   },
+   {
+    "row": 20,
+    "cells": {
+     "B": "Expected failed items sold",
+     "C": 15.6666666666667
+    }
+   },
+   {
+    "row": 21,
+    "cells": {
+     "B": "Cost: clean items bought",
+     "C": 35000000
+    }
+   },
+   {
+    "row": 22,
+    "cells": {
+     "B": "Cost: risky scrolls",
+     "C": 2000000
+    }
+   },
+   {
+    "row": 23,
+    "cells": {
+     "B": "Cost: Lesser fill on the finished item",
+     "C": 300000
+    }
+   },
+   {
+    "row": 24,
+    "cells": {
+     "B": "Resale: failed items sold",
+     "C": -20440000
+    }
+   },
+   {
+    "row": 25,
+    "cells": {
+     "B": "Net expected cost",
+     "C": 16860000
+    }
+   },
+   {
+    "row": 26,
+    "cells": {
+     "B": "Stat gain on the finished item",
+     "C": 11
+    }
+   },
+   {
+    "row": 47,
+    "cells": {
+     "B": "Earring Pansy, DEX (clean 35K)"
+    }
+   },
+   {
+    "row": 48,
+    "cells": {
+     "B": "Clean item price",
+     "C": "Slots",
+     "D": "Greater price",
+     "E": "Greater success",
+     "F": "Greater gain",
+     "G": "Int price",
+     "H": "Int success",
+     "I": "Int gain",
+     "J": "Lesser price",
+     "K": "Lesser gain",
+     "L": "# Greater tried",
+     "M": "# Int tried"
+    }
+   },
+   {
+    "row": 49,
+    "cells": {
+     "B": 35000,
+     "C": 5,
+     "D": 20000,
+     "E": 0.1,
+     "F": 3,
+     "G": 100000,
+     "H": 0.6,
+     "I": 2,
+     "J": 39000,
+     "K": 1,
+     "L": 1,
+     "M": 2
+    }
+   },
+   {
+    "row": 51,
+    "cells": {
+     "B": "Step",
+     "C": "Scroll",
+     "D": "Price",
+     "E": "Success rate",
+     "F": "Invested if it fails here",
+     "G": "P(reach step)",
+     "H": "P(fails here)",
+     "I": "Scroll mesos per attempt",
+     "J": "Resale per attempt",
+     "K": "Failed items sold here per finished item",
+     "L": "Value of a failed item here (mesos, route-based)"
+    }
+   },
+   {
+    "row": 52,
+    "cells": {
+     "B": 1,
+     "C": "Greater",
+     "D": 20000,
+     "E": 0.1,
+     "F": 55000,
+     "G": 1,
+     "H": 0.9,
+     "I": 20000,
+     "J": 31500,
+     "K": 25,
+     "L": 35000
+    }
+   },
+   {
+    "row": 53,
+    "cells": {
+     "B": 2,
+     "C": "Intermediate",
+     "D": 100000,
+     "E": 0.6,
+     "F": 155000,
+     "G": 0.1,
+     "H": 0.04,
+     "I": 10000,
+     "J": 6080,
+     "K": 1.11111111111111,
+     "L": 152000
+    }
+   },
+   {
+    "row": 54,
+    "cells": {
+     "B": 3,
+     "C": "Intermediate",
+     "D": 100000,
+     "E": 0.6,
+     "F": 255000,
+     "G": 0.06,
+     "H": 0.024,
+     "I": 6000,
+     "J": 5520,
+     "K": 0.666666666666667,
+     "L": 230000
+    }
+   },
+   {
+    "row": 55,
+    "cells": {
+     "B": 4,
+     "C": "-",
+     "D": 0,
+     "E": 1,
+     "F": 255000,
+     "G": 0.036,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 56,
+    "cells": {
+     "B": 5,
+     "C": "-",
+     "D": 0,
+     "E": 1,
+     "F": 255000,
+     "G": 0.036,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 57,
+    "cells": {
+     "B": 6,
+     "C": "-",
+     "D": 0,
+     "E": 1,
+     "F": 255000,
+     "G": 0.036,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 59,
+    "cells": {
+     "B": "Summary per finished item"
+    }
+   },
+   {
+    "row": 60,
+    "cells": {
+     "B": "P(one attempt ends with all risky scrolls working)",
+     "C": 0.036
+    }
+   },
+   {
+    "row": 61,
+    "cells": {
+     "B": "Expected attempts (clean items bought)",
+     "C": 27.7777777777778
+    }
+   },
+   {
+    "row": 62,
+    "cells": {
+     "B": "Expected failed items sold",
+     "C": 26.7777777777778
+    }
+   },
+   {
+    "row": 63,
+    "cells": {
+     "B": "Cost: clean items bought",
+     "C": 972222.222222222
+    }
+   },
+   {
+    "row": 64,
+    "cells": {
+     "B": "Cost: risky scrolls",
+     "C": 1000000
+    }
+   },
+   {
+    "row": 65,
+    "cells": {
+     "B": "Cost: Lesser fill on the finished item",
+     "C": 78000
+    }
+   },
+   {
+    "row": 66,
+    "cells": {
+     "B": "Resale: failed items sold",
+     "C": -1197222.22222222
+    }
+   },
+   {
+    "row": 67,
+    "cells": {
+     "B": "Net expected cost",
+     "C": 853000
+    }
+   },
+   {
+    "row": 68,
+    "cells": {
+     "B": "Stat gain on the finished item",
+     "C": 9
+    }
+   },
+   {
+    "row": 89,
+    "cells": {
+     "B": "Failed-item value = cheapest alternative route to the same final stat (a clean item of another base plus Lessers, or a listed pre-scrolled item) minus the Lessers still needed to finish it. Under that rule finishing a failed item with Lessers is neutral: each Lesser costs about what it adds to the sale value. Finishing only pays if finished items sell above that route cost. Charts start at column N. The blue values in column L come from the optimizer; they do not recalculate in Excel."
+    }
+   }
+  ],
+  "Self vs buy": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "Scroll yourself or buy pre-scrolled? (claws)"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "Cheapest expected cost to end up with a claw of each final attack. Retry costs come from the optimizer (clean claw of any base, risky scrolls first, failed items sold for their route-based value x haircut, then Lessers). Pre-scrolled = cozy.markets listings; Lessers only = clean claw + NPC Lessers."
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "B": "Haircut on failed-item value",
+     "C": 0.8,
+     "D": "Pick one of 100%, 90%, 80%, 70%, 60%, 50%, 30%, 0% (type it as a decimal, e.g. 0.8). 100% = the route-based value with no discount. Unknown in practice; send a real failed-claw sale price."
+    }
+   },
+   {
+    "row": 5,
+    "cells": {
+     "E": 1,
+     "F": 0.9,
+     "G": 0.8,
+     "H": 0.7,
+     "I": 0.6,
+     "J": 0.5,
+     "K": 0.3,
+     "L": 0
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "B": "Final attack",
+     "C": "Buy pre-scrolled (listing)",
+     "D": "Lessers only (clean + NPC)",
+     "E": "Self-scroll retry @ 100%",
+     "F": "Self-scroll retry @ 90%",
+     "G": "Self-scroll retry @ 80%",
+     "H": "Self-scroll retry @ 70%",
+     "I": "Self-scroll retry @ 60%",
+     "J": "Self-scroll retry @ 50%",
+     "K": "Self-scroll retry @ 30%",
+     "L": "Self-scroll retry @ 0%",
+     "M": "Best self-scroll at chosen haircut",
+     "N": "Cheaper option",
+     "O": "Saving vs the other option"
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "B": 33,
+     "D": 540000,
+     "E": 1420000,
+     "F": 1448000,
+     "G": 1476000,
+     "H": 1504000,
+     "I": 1532000,
+     "J": 1560000,
+     "K": 1616000,
+     "L": 1700000,
+     "M": 540000,
+     "N": "Self-scroll (no listing)"
+    }
+   },
+   {
+    "row": 8,
+    "cells": {
+     "B": 34,
+     "D": 600000,
+     "E": 1480000,
+     "F": 1508000,
+     "G": 1536000,
+     "H": 1564000,
+     "I": 1592000,
+     "J": 1620000,
+     "K": 1676000,
+     "L": 1760000,
+     "M": 600000,
+     "N": "Self-scroll (no listing)"
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "B": 35,
+     "D": 660000,
+     "E": 1020000,
+     "F": 1398000,
+     "G": 1596000,
+     "H": 1624000,
+     "I": 1652000,
+     "J": 1680000,
+     "K": 1736000,
+     "L": 1820000,
+     "M": 660000,
+     "N": "Self-scroll (no listing)"
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "B": 36,
+     "D": 720000,
+     "E": 1080000,
+     "F": 1458000,
+     "G": 1656000,
+     "H": 1684000,
+     "I": 1712000,
+     "J": 1740000,
+     "K": 1796000,
+     "L": 1880000,
+     "M": 720000,
+     "N": "Self-scroll (no listing)"
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "B": 37,
+     "D": 780000,
+     "E": 1140000,
+     "F": 1518000,
+     "G": 1716000,
+     "H": 1744000,
+     "I": 1772000,
+     "J": 1800000,
+     "K": 1856000,
+     "L": 1940000,
+     "M": 780000,
+     "N": "Self-scroll (no listing)"
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "B": 38,
+     "D": 840000,
+     "E": 1200000,
+     "F": 1578000,
+     "G": 1776000,
+     "H": 1804000,
+     "I": 1832000,
+     "J": 1860000,
+     "K": 1916000,
+     "L": 2000000,
+     "M": 840000,
+     "N": "Self-scroll (no listing)"
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "B": 39,
+     "D": 1120000,
+     "E": 1260000,
+     "F": 1638000,
+     "G": 1836000,
+     "H": 1864000,
+     "I": 1892000,
+     "J": 1920000,
+     "K": 1976000,
+     "L": 2060000,
+     "M": 1120000,
+     "N": "Self-scroll (no listing)"
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "B": 40,
+     "C": 1600000,
+     "D": 1700000,
+     "E": 1320000,
+     "F": 1698000,
+     "G": 2076000,
+     "H": 2302667,
+     "I": 2334667,
+     "J": 2366667,
+     "K": 2430667,
+     "L": 2526667,
+     "M": 1700000,
+     "N": "Buy pre-scrolled",
+     "O": -100000
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "B": 41,
+     "C": 2700000,
+     "D": 2520000,
+     "E": 1380000,
+     "F": 1758000,
+     "G": 2136000,
+     "H": 2514000,
+     "I": 2892000,
+     "J": 3240000,
+     "K": 3341333,
+     "L": 3493333,
+     "M": 2136000,
+     "N": "Self-scroll",
+     "O": 564000
+    }
+   },
+   {
+    "row": 16,
+    "cells": {
+     "B": 42,
+     "C": 3400000,
+     "D": 3310000,
+     "E": 2280000,
+     "F": 2910000,
+     "G": 3566667,
+     "H": 4281333,
+     "I": 4364000,
+     "J": 4446667,
+     "K": 4612000,
+     "L": 4860000,
+     "M": 3310000,
+     "N": "Self-scroll",
+     "O": 90000
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "B": 43,
+     "C": 5560000,
+     "D": 4620000,
+     "E": 3420000,
+     "F": 4470000,
+     "G": 5024667,
+     "H": 5168667,
+     "I": 5312667,
+     "J": 5456667,
+     "K": 5744667,
+     "L": 6176667,
+     "M": 4620000,
+     "N": "Self-scroll",
+     "O": 940000
+    }
+   },
+   {
+    "row": 18,
+    "cells": {
+     "B": 44,
+     "C": 6750000,
+     "D": 9420000,
+     "E": 4960000,
+     "F": 6590000,
+     "G": 6786667,
+     "H": 6983333,
+     "I": 7180000,
+     "J": 7376667,
+     "K": 7770000,
+     "L": 8360000,
+     "M": 6786667,
+     "N": "Buy pre-scrolled",
+     "O": -36667
+    }
+   },
+   {
+    "row": 19,
+    "cells": {
+     "B": 45,
+     "C": 9800000,
+     "E": 7166667,
+     "F": 9091333,
+     "G": 9707111,
+     "H": 10322889,
+     "I": 10938667,
+     "J": 11554444,
+     "K": 12786000,
+     "L": 14633333,
+     "M": 9707111,
+     "N": "Self-scroll",
+     "O": 92889
+    }
+   },
+   {
+    "row": 20,
+    "cells": {
+     "B": 46,
+     "C": 11900000,
+     "E": 10484444,
+     "F": 11986222,
+     "G": 13446519,
+     "H": 14906815,
+     "I": 16367111,
+     "J": 17827407,
+     "K": 20748000,
+     "L": 25128889,
+     "M": 13446519,
+     "N": "Buy pre-scrolled",
+     "O": -1546519
+    }
+   },
+   {
+    "row": 21,
+    "cells": {
+     "B": 47,
+     "C": 14900000,
+     "E": 14489877,
+     "F": 16357037,
+     "G": 18790864,
+     "H": 21224691,
+     "I": 24210519,
+     "J": 27285679,
+     "K": 33436000,
+     "L": 42661481,
+     "M": 18790864,
+     "N": "Buy pre-scrolled",
+     "O": -3890864
+    }
+   },
+   {
+    "row": 22,
+    "cells": {
+     "B": 48,
+     "C": 21500000,
+     "E": 20169794,
+     "F": 23281728,
+     "G": 27338107,
+     "H": 31394486,
+     "I": 36458864,
+     "J": 42369465,
+     "K": 54190667,
+     "L": 71922469,
+     "M": 27338107,
+     "N": "Buy pre-scrolled",
+     "O": -5838107
+    }
+   },
+   {
+    "row": 24,
+    "cells": {
+     "B": "Failed item value uses clean claw prices W31 to W37 and the listed pre-scrolled prices as alternative routes, so it is lower for claws whose base costs more than the cheaper bases next to it. Where a row is blank there is no clean-claw route to that attack."
+    }
+   },
+   {
+    "row": 25,
+    "cells": {
+     "B": "Retry plans in the best row: see the Retry flow tab for the step-by-step math of one plan. Plan names per attack come from the optimizer: "
+    }
+   },
+   {
+    "row": 26,
+    "cells": {
+     "B": "W33: W31 + RETRY 1xInt"
+    }
+   },
+   {
+    "row": 27,
+    "cells": {
+     "B": "W34: W31 + RETRY 1xLsr(NPC), 1xInt"
+    }
+   },
+   {
+    "row": 28,
+    "cells": {
+     "B": "W35: W31 + RETRY 1xGrt"
+    }
+   },
+   {
+    "row": 29,
+    "cells": {
+     "B": "W36: W31 + RETRY 1xLsr(NPC), 1xGrt"
+    }
+   },
+   {
+    "row": 30,
+    "cells": {
+     "B": "W37: W31 + RETRY 2xLsr(NPC), 1xGrt"
+    }
+   },
+   {
+    "row": 31,
+    "cells": {
+     "B": "W38: W31 + RETRY 3xLsr(NPC), 1xGrt"
+    }
+   },
+   {
+    "row": 32,
+    "cells": {
+     "B": "W39: W31 + RETRY 4xLsr(NPC), 1xGrt"
+    }
+   },
+   {
+    "row": 33,
+    "cells": {
+     "B": "W40: W31 + RETRY 5xLsr(NPC), 1xGrt"
+    }
+   },
+   {
+    "row": 34,
+    "cells": {
+     "B": "W41: W31 + RETRY 6xLsr(NPC), 1xGrt"
+    }
+   },
+   {
+    "row": 35,
+    "cells": {
+     "B": "W42: W31 + RETRY 5xLsr(NPC), 1xInt, 1xGrt"
+    }
+   },
+   {
+    "row": 36,
+    "cells": {
+     "B": "W43: W31 + RETRY 4xLsr(NPC), 2xInt, 1xGrt"
+    }
+   },
+   {
+    "row": 37,
+    "cells": {
+     "B": "W44: W31 + RETRY 3xLsr(NPC), 3xInt, 1xGrt"
+    }
+   },
+   {
+    "row": 38,
+    "cells": {
+     "B": "W45: W31 + RETRY 2xLsr(NPC), 4xInt, 1xGrt"
+    }
+   },
+   {
+    "row": 39,
+    "cells": {
+     "B": "W46: W31 + RETRY 1xLsr(NPC), 5xInt, 1xGrt"
+    }
+   },
+   {
+    "row": 40,
+    "cells": {
+     "B": "W47: W36 + RETRY 3xLsr(NPC), 4xInt"
+    }
+   },
+   {
+    "row": 41,
+    "cells": {
+     "B": "W48: W36 + RETRY 2xLsr(NPC), 5xInt"
+    }
+   }
+  ],
+  "Inputs": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "Model inputs"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "Blue = hard-coded input you can change. Black = formula. Changing these recalculates every damage number in the workbook."
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "B": "Parameter",
+     "C": "Value",
+     "D": "Source / note"
+    }
+   },
+   {
+    "row": 5,
+    "cells": {
+     "B": "Base LUK",
+     "C": 193,
+     "D": "From your spec sheet; LUK + DEX below form one AP pool (253) that you can reallocate"
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "B": "Base DEX",
+     "C": 60,
+     "D": "From your spec sheet. Model sets base DEX = max(0, 50 - gear DEX, 40 - gear DEX from items with no DEX requirement); the rest of the pool goes to LUK"
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "B": "Base STR",
+     "C": 4,
+     "D": "Assumption"
+    }
+   },
+   {
+    "row": 8,
+    "cells": {
+     "B": "Attack Power (Warrior Potion build)",
+     "C": 30,
+     "D": "20 Claw Mastery + 10 Warrior Potion (+10 ATT). User stated \"normal attack potion\""
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "B": "Attack Power (with Cider)",
+     "C": 35,
+     "D": "Model value used for the Cider what-if column"
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "B": "Claw Mastery",
+     "C": 0.77,
+     "D": "meowdb damage guide, max Claw Mastery"
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "B": "Weapon multiplier (stars)",
+     "C": 2.5,
+     "D": "meowdb damage guide, projectile / basic star attack"
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "B": "Min LUK coefficient",
+     "C": 1.925,
+     "D": "Mastery x weapon multiplier"
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "B": "Max LUK coefficient",
+     "C": 2.5,
+     "D": "Equals weapon multiplier"
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "B": "Base crit rate",
+     "C": 0.2,
+     "D": "Assumption"
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "B": "Base crit damage",
+     "C": 0.55,
+     "D": "Critical Throw maxed (assumption)"
+    }
+   },
+   {
+    "row": 16,
+    "cells": {
+     "B": "Min base multiplier",
+     "C": 0.8,
+     "D": "meowdb damage guide"
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "B": "Max base multiplier",
+     "C": 1,
+     "D": "meowdb damage guide"
+    }
+   },
+   {
+    "row": 18,
+    "cells": {
+     "B": "Claw DEX requirement (Steel Slain)",
+     "C": 50,
+     "D": "meowdb: Steel Slain needs 50 DEX and 105 LUK total; gear DEX counts"
+    }
+   },
+   {
+    "row": 19,
+    "cells": {
+     "B": "Clothes DEX requirement",
+     "C": 40,
+     "D": "Lv50 top, bottom, hat, shoes need 40 DEX total (your data)"
+    }
+   },
+   {
+    "row": 20,
+    "cells": {
+     "B": "Damage formula (meowdb guide, credit Slash)"
+    }
+   },
+   {
+    "row": 21,
+    "cells": {
+     "B": "MIN = W.ATK x (0.8 + (LUK x 0.77 x 2.5 + STR+DEX) / 100 + AttackPower / 50)"
+    }
+   },
+   {
+    "row": 22,
+    "cells": {
+     "B": "MAX = W.ATK x (1.0 + (LUK x 2.5 + STR+DEX) / 100 + AttackPower / 50)"
+    }
+   },
+   {
+    "row": 23,
+    "cells": {
+     "B": "Average = (MIN+MAX)/2 x (1 + CritRate x CritDamage)"
+    }
+   },
+   {
+    "row": 24,
+    "cells": {
+     "B": "Base DEX = MAX(0, 50 - total gear DEX, 40 - gear DEX from items without a DEX requirement). LUK = pool 253 - base DEX + gear LUK. Total DEX = base DEX + gear DEX."
+    }
+   }
+  ],
+  "Builds": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "Optimizer output: one row per budget x slot"
+    }
+   },
+   {
+    "row": 2,
+    "cells": {
+     "B": "Hard-coded results of the beam-search optimizer (Python). Costs are market asks; stats are expected values (scroll success rate x gain). Everything else in the workbook is formula-driven from this table and Inputs."
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "A": "Key",
+     "B": "Budget (M)",
+     "C": "Slot",
+     "D": "Item",
+     "E": "Cost (mesos)",
+     "F": "W.ATK",
+     "G": "LUK-equiv",
+     "H": "STR",
+     "I": "Crit rate +",
+     "J": "Crit dmg +",
+     "K": "Gear DEX (no DEX req: earring, cape, robe)",
+     "L": "Gear DEX (items needing DEX: top, bottom, hat)"
+    }
+   },
+   {
+    "row": 5,
+    "cells": {
+     "A": "1|Claw",
+     "B": 1,
+     "C": "Claw",
+     "D": "Steel Slain clean W31 + 7xLsr(NPC)",
+     "E": 840000,
+     "F": 38,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "A": "1|Stars",
+     "B": 1,
+     "C": "Stars",
+     "D": "Wolbi x5 sets (2500)",
+     "E": 7495,
+     "F": 17,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "A": "1|Gloves",
+     "B": 1,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2)",
+     "E": 40000,
+     "F": 0,
+     "G": 4,
+     "H": 0,
+     "I": 0.02,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 8,
+    "cells": {
+     "A": "1|Cape",
+     "B": 1,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3",
+     "E": 68800,
+     "F": 0,
+     "G": 3,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 3,
+     "L": 0
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "A": "1|Earring",
+     "B": 1,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3)",
+     "E": 35000,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "A": "1|Body",
+     "B": 1,
+     "C": "Body",
+     "D": "No body",
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "A": "1|Hat",
+     "B": 1,
+     "C": "Hat",
+     "D": "No hat",
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "A": "2|Claw",
+     "B": 2,
+     "C": "Claw",
+     "D": "Steel Slain clean W32 + 7xLsr(NPC)",
+     "E": 1120000,
+     "F": 39,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "A": "2|Stars",
+     "B": 2,
+     "C": "Stars",
+     "D": "Wolbi x5 sets (2500)",
+     "E": 7495,
+     "F": 17,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "A": "2|Gloves",
+     "B": 2,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + 5xCRIT-Lsr",
+     "E": 247500,
+     "F": 0,
+     "G": 4,
+     "H": 0,
+     "I": 0.07,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 15,
+    "cells": {
+     "A": "2|Cape",
+     "B": 2,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3",
+     "E": 68800,
+     "F": 0,
+     "G": 3,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 3,
+     "L": 0
+    }
+   },
+   {
+    "row": 16,
+    "cells": {
+     "A": "2|Earring",
+     "B": 2,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 211000,
+     "F": 0,
+     "G": 4.3,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 4.3,
+     "L": 0
+    }
+   },
+   {
+    "row": 17,
+    "cells": {
+     "A": "2|Body",
+     "B": 2,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 18,
+    "cells": {
+     "A": "2|Hat",
+     "B": 2,
+     "C": "Hat",
+     "D": "No hat",
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 19,
+    "cells": {
+     "A": "3|Claw",
+     "B": 3,
+     "C": "Claw",
+     "D": "Steel Slain clean W32 + 7xLsr(NPC)",
+     "E": 1120000,
+     "F": 39,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 20,
+    "cells": {
+     "A": "3|Stars",
+     "B": 3,
+     "C": "Stars",
+     "D": "Wooden Top x3 sets (2400)",
+     "E": 735000,
+     "F": 19,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 21,
+    "cells": {
+     "A": "3|Gloves",
+     "B": 3,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + 5xCRIT-Lsr",
+     "E": 247500,
+     "F": 0,
+     "G": 4,
+     "H": 0,
+     "I": 0.07,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 22,
+    "cells": {
+     "A": "3|Cape",
+     "B": 3,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + 3xDEX-Lsr, 1xDEX-Grt",
+     "E": 336800,
+     "F": 0,
+     "G": 6.3,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 6.3,
+     "L": 0
+    }
+   },
+   {
+    "row": 23,
+    "cells": {
+     "A": "3|Earring",
+     "B": 3,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + 5xDEX-Lsr",
+     "E": 230000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 5,
+     "L": 0
+    }
+   },
+   {
+    "row": 24,
+    "cells": {
+     "A": "3|Body",
+     "B": 3,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 25,
+    "cells": {
+     "A": "3|Hat",
+     "B": 3,
+     "C": "Hat",
+     "D": "No hat",
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 26,
+    "cells": {
+     "A": "4|Claw",
+     "B": 4,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W40",
+     "E": 1600000,
+     "F": 40,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 27,
+    "cells": {
+     "A": "4|Stars",
+     "B": 4,
+     "C": "Stars",
+     "D": "Wooden Top x3 sets (2400)",
+     "E": 735000,
+     "F": 19,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 28,
+    "cells": {
+     "A": "4|Gloves",
+     "B": 4,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + 5xCRIT-Lsr",
+     "E": 247500,
+     "F": 0,
+     "G": 4,
+     "H": 0,
+     "I": 0.07,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 29,
+    "cells": {
+     "A": "4|Cape",
+     "B": 4,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + 5xDEX-Lsr",
+     "E": 433800,
+     "F": 0,
+     "G": 8,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 8,
+     "L": 0
+    }
+   },
+   {
+    "row": 30,
+    "cells": {
+     "A": "4|Earring",
+     "B": 4,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 454000,
+     "F": 0,
+     "G": 7,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 7,
+     "L": 0
+    }
+   },
+   {
+    "row": 31,
+    "cells": {
+     "A": "4|Body",
+     "B": 4,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 32,
+    "cells": {
+     "A": "4|Hat",
+     "B": 4,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 33,
+    "cells": {
+     "A": "5|Claw",
+     "B": 5,
+     "C": "Claw",
+     "D": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "E": 2136000,
+     "F": 41,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 34,
+    "cells": {
+     "A": "5|Stars",
+     "B": 5,
+     "C": "Stars",
+     "D": "Wooden Top x3 sets (2400)",
+     "E": 735000,
+     "F": 19,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 35,
+    "cells": {
+     "A": "5|Gloves",
+     "B": 5,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xCRIT-Lsr, 1xCRIT-Grt",
+     "E": 611000,
+     "F": 0,
+     "G": 4,
+     "H": 0,
+     "I": 0.09,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 36,
+    "cells": {
+     "A": "5|Cape",
+     "B": 5,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + 5xDEX-Lsr",
+     "E": 433800,
+     "F": 0,
+     "G": 8,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 8,
+     "L": 0
+    }
+   },
+   {
+    "row": 37,
+    "cells": {
+     "A": "5|Earring",
+     "B": 5,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 454000,
+     "F": 0,
+     "G": 7,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 7,
+     "L": 0
+    }
+   },
+   {
+    "row": 38,
+    "cells": {
+     "A": "5|Body",
+     "B": 5,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 39,
+    "cells": {
+     "A": "5|Hat",
+     "B": 5,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 40,
+    "cells": {
+     "A": "6|Claw",
+     "B": 6,
+     "C": "Claw",
+     "D": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "E": 2136000,
+     "F": 41,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 41,
+    "cells": {
+     "A": "6|Stars",
+     "B": 6,
+     "C": "Stars",
+     "D": "Wooden Top x3 sets (2400)",
+     "E": 735000,
+     "F": 19,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 42,
+    "cells": {
+     "A": "6|Gloves",
+     "B": 6,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 2xATT-Lsr, 2xCRIT-Lsr, 1xCRIT-Grt",
+     "E": 1728000,
+     "F": 2,
+     "G": 4,
+     "H": 0,
+     "I": 0.07,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 43,
+    "cells": {
+     "A": "6|Cape",
+     "B": 6,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 409800,
+     "F": 0,
+     "G": 7.3,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 7.3,
+     "L": 0
+    }
+   },
+   {
+    "row": 44,
+    "cells": {
+     "A": "6|Earring",
+     "B": 6,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 454000,
+     "F": 0,
+     "G": 7,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 7,
+     "L": 0
+    }
+   },
+   {
+    "row": 45,
+    "cells": {
+     "A": "6|Body",
+     "B": 6,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 46,
+    "cells": {
+     "A": "6|Hat",
+     "B": 6,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 47,
+    "cells": {
+     "A": "7|Claw",
+     "B": 7,
+     "C": "Claw",
+     "D": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "E": 2136000,
+     "F": 41,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 48,
+    "cells": {
+     "A": "7|Stars",
+     "B": 7,
+     "C": "Stars",
+     "D": "Wooden Top x3 sets (2400)",
+     "E": 735000,
+     "F": 19,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 49,
+    "cells": {
+     "A": "7|Gloves",
+     "B": 7,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 50,
+    "cells": {
+     "A": "7|Cape",
+     "B": 7,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + 4xDEX-Lsr",
+     "E": 360800,
+     "F": 0,
+     "G": 7,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 7,
+     "L": 0
+    }
+   },
+   {
+    "row": 51,
+    "cells": {
+     "A": "7|Earring",
+     "B": 7,
+     "C": "Earring",
+     "D": "Emerald (CDMG2) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 384000,
+     "F": 0,
+     "G": 7,
+     "H": 0,
+     "I": 0,
+     "J": 0.02,
+     "K": 7,
+     "L": 0
+    }
+   },
+   {
+    "row": 52,
+    "cells": {
+     "A": "7|Body",
+     "B": 7,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 53,
+    "cells": {
+     "A": "7|Hat",
+     "B": 7,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 54,
+    "cells": {
+     "A": "8|Claw",
+     "B": 8,
+     "C": "Claw",
+     "D": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "E": 2136000,
+     "F": 41,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 55,
+    "cells": {
+     "A": "8|Stars",
+     "B": 8,
+     "C": "Stars",
+     "D": "Wooden Top x3 sets (2400)",
+     "E": 735000,
+     "F": 19,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 56,
+    "cells": {
+     "A": "8|Gloves",
+     "B": 8,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 57,
+    "cells": {
+     "A": "8|Cape",
+     "B": 8,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 58,
+    "cells": {
+     "A": "8|Earring",
+     "B": 8,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "E": 699266.6666666667,
+     "F": 0,
+     "G": 8,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 8,
+     "L": 0
+    }
+   },
+   {
+    "row": 59,
+    "cells": {
+     "A": "8|Body",
+     "B": 8,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 60,
+    "cells": {
+     "A": "8|Hat",
+     "B": 8,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 61,
+    "cells": {
+     "A": "9|Claw",
+     "B": 9,
+     "C": "Claw",
+     "D": "Steel Slain clean W35 + 7xLsr(NPC)",
+     "E": 3310000,
+     "F": 42,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 62,
+    "cells": {
+     "A": "9|Stars",
+     "B": 9,
+     "C": "Stars",
+     "D": "Wooden Top x3 sets (2400)",
+     "E": 735000,
+     "F": 19,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 63,
+    "cells": {
+     "A": "9|Gloves",
+     "B": 9,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 64,
+    "cells": {
+     "A": "9|Cape",
+     "B": 9,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 65,
+    "cells": {
+     "A": "9|Earring",
+     "B": 9,
+     "C": "Earring",
+     "D": "Emerald (CDMG2) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "E": 595933.3333333334,
+     "F": 0,
+     "G": 8,
+     "H": 0,
+     "I": 0,
+     "J": 0.02,
+     "K": 8,
+     "L": 0
+    }
+   },
+   {
+    "row": 66,
+    "cells": {
+     "A": "9|Body",
+     "B": 9,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 67,
+    "cells": {
+     "A": "9|Hat",
+     "B": 9,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 68,
+    "cells": {
+     "A": "10|Claw",
+     "B": 10,
+     "C": "Claw",
+     "D": "Steel Slain clean W31 + RETRY 6xLsr(NPC), 1xGrt",
+     "E": 2136000,
+     "F": 41,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 69,
+    "cells": {
+     "A": "10|Stars",
+     "B": 10,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 70,
+    "cells": {
+     "A": "10|Gloves",
+     "B": 10,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 71,
+    "cells": {
+     "A": "10|Cape",
+     "B": 10,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 72,
+    "cells": {
+     "A": "10|Earring",
+     "B": 10,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 454000,
+     "F": 0,
+     "G": 7,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 7,
+     "L": 0
+    }
+   },
+   {
+    "row": 73,
+    "cells": {
+     "A": "10|Body",
+     "B": 10,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 74,
+    "cells": {
+     "A": "10|Hat",
+     "B": 10,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 75,
+    "cells": {
+     "A": "11|Claw",
+     "B": 11,
+     "C": "Claw",
+     "D": "Steel Slain clean W35 + 7xLsr(NPC)",
+     "E": 3310000,
+     "F": 42,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 76,
+    "cells": {
+     "A": "11|Stars",
+     "B": 11,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 77,
+    "cells": {
+     "A": "11|Gloves",
+     "B": 11,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 78,
+    "cells": {
+     "A": "11|Cape",
+     "B": 11,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + 5xDEX-Lsr",
+     "E": 433800,
+     "F": 0,
+     "G": 8,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 8,
+     "L": 0
+    }
+   },
+   {
+    "row": 79,
+    "cells": {
+     "A": "11|Earring",
+     "B": 11,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "E": 699266.6666666667,
+     "F": 0,
+     "G": 8,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 8,
+     "L": 0
+    }
+   },
+   {
+    "row": 80,
+    "cells": {
+     "A": "11|Body",
+     "B": 11,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 81,
+    "cells": {
+     "A": "11|Hat",
+     "B": 11,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 82,
+    "cells": {
+     "A": "12|Claw",
+     "B": 12,
+     "C": "Claw",
+     "D": "Steel Slain clean W36 + 7xLsr(NPC)",
+     "E": 4620000,
+     "F": 43,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 83,
+    "cells": {
+     "A": "12|Stars",
+     "B": 12,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 84,
+    "cells": {
+     "A": "12|Gloves",
+     "B": 12,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 85,
+    "cells": {
+     "A": "12|Cape",
+     "B": 12,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + 5xDEX-Lsr",
+     "E": 433800,
+     "F": 0,
+     "G": 8,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 8,
+     "L": 0
+    }
+   },
+   {
+    "row": 86,
+    "cells": {
+     "A": "12|Earring",
+     "B": 12,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 454000,
+     "F": 0,
+     "G": 7,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 7,
+     "L": 0
+    }
+   },
+   {
+    "row": 87,
+    "cells": {
+     "A": "12|Body",
+     "B": 12,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 88,
+    "cells": {
+     "A": "12|Hat",
+     "B": 12,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 89,
+    "cells": {
+     "A": "13|Claw",
+     "B": 13,
+     "C": "Claw",
+     "D": "Steel Slain clean W36 + 7xLsr(NPC)",
+     "E": 4620000,
+     "F": 43,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 90,
+    "cells": {
+     "A": "13|Stars",
+     "B": 13,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 91,
+    "cells": {
+     "A": "13|Gloves",
+     "B": 13,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 92,
+    "cells": {
+     "A": "13|Cape",
+     "B": 13,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 93,
+    "cells": {
+     "A": "13|Earring",
+     "B": 13,
+     "C": "Earring",
+     "D": "Emerald (CDMG2) + RETRY 2xDEX-Lsr, 2xDEX-Int, 1xDEX-Grt",
+     "E": 933555.5555555556,
+     "F": 0,
+     "G": 9,
+     "H": 0,
+     "I": 0,
+     "J": 0.02,
+     "K": 9,
+     "L": 0
+    }
+   },
+   {
+    "row": 94,
+    "cells": {
+     "A": "13|Body",
+     "B": 13,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 95,
+    "cells": {
+     "A": "13|Hat",
+     "B": 13,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 96,
+    "cells": {
+     "A": "14|Claw",
+     "B": 14,
+     "C": "Claw",
+     "D": "Steel Slain clean W36 + 6xLsr(NPC), 1xInt",
+     "E": 5160000,
+     "F": 43.2,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 97,
+    "cells": {
+     "A": "14|Stars",
+     "B": 14,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 98,
+    "cells": {
+     "A": "14|Gloves",
+     "B": 14,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 99,
+    "cells": {
+     "A": "14|Cape",
+     "B": 14,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 100,
+    "cells": {
+     "A": "14|Earring",
+     "B": 14,
+     "C": "Earring",
+     "D": "Emerald (CDMG2) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "E": 1480659.25925926,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0.02,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 101,
+    "cells": {
+     "A": "14|Body",
+     "B": 14,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 102,
+    "cells": {
+     "A": "14|Hat",
+     "B": 14,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 103,
+    "cells": {
+     "A": "15|Claw",
+     "B": 15,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W44",
+     "E": 6750000,
+     "F": 44,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 104,
+    "cells": {
+     "A": "15|Stars",
+     "B": 15,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 105,
+    "cells": {
+     "A": "15|Gloves",
+     "B": 15,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 106,
+    "cells": {
+     "A": "15|Cape",
+     "B": 15,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 107,
+    "cells": {
+     "A": "15|Earring",
+     "B": 15,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "E": 699266.6666666667,
+     "F": 0,
+     "G": 8,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 8,
+     "L": 0
+    }
+   },
+   {
+    "row": 108,
+    "cells": {
+     "A": "15|Body",
+     "B": 15,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 109,
+    "cells": {
+     "A": "15|Hat",
+     "B": 15,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 110,
+    "cells": {
+     "A": "16|Claw",
+     "B": 16,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W44",
+     "E": 6750000,
+     "F": 44,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 111,
+    "cells": {
+     "A": "16|Stars",
+     "B": 16,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 112,
+    "cells": {
+     "A": "16|Gloves",
+     "B": 16,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 113,
+    "cells": {
+     "A": "16|Cape",
+     "B": 16,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 114,
+    "cells": {
+     "A": "16|Earring",
+     "B": 16,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "E": 1732140.74074074,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 115,
+    "cells": {
+     "A": "16|Body",
+     "B": 16,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 116,
+    "cells": {
+     "A": "16|Hat",
+     "B": 16,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 117,
+    "cells": {
+     "A": "17|Claw",
+     "B": 17,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W44",
+     "E": 6750000,
+     "F": 44,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 118,
+    "cells": {
+     "A": "17|Stars",
+     "B": 17,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 119,
+    "cells": {
+     "A": "17|Gloves",
+     "B": 17,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": 5203933.333333334,
+     "F": 5,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 120,
+    "cells": {
+     "A": "17|Cape",
+     "B": 17,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 121,
+    "cells": {
+     "A": "17|Earring",
+     "B": 17,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 454000,
+     "F": 0,
+     "G": 7,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 7,
+     "L": 0
+    }
+   },
+   {
+    "row": 122,
+    "cells": {
+     "A": "17|Body",
+     "B": 17,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 123,
+    "cells": {
+     "A": "17|Hat",
+     "B": 17,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 124,
+    "cells": {
+     "A": "18|Claw",
+     "B": 18,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W44",
+     "E": 6750000,
+     "F": 44,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 125,
+    "cells": {
+     "A": "18|Stars",
+     "B": 18,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 126,
+    "cells": {
+     "A": "18|Gloves",
+     "B": 18,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": 5203933.333333334,
+     "F": 5,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 127,
+    "cells": {
+     "A": "18|Cape",
+     "B": 18,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 128,
+    "cells": {
+     "A": "18|Earring",
+     "B": 18,
+     "C": "Earring",
+     "D": "Emerald (CDMG2) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "E": 1480659.25925926,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0.02,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 129,
+    "cells": {
+     "A": "18|Body",
+     "B": 18,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 130,
+    "cells": {
+     "A": "18|Hat",
+     "B": 18,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 131,
+    "cells": {
+     "A": "19|Claw",
+     "B": 19,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W44",
+     "E": 6750000,
+     "F": 44,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 132,
+    "cells": {
+     "A": "19|Stars",
+     "B": 19,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 133,
+    "cells": {
+     "A": "19|Gloves",
+     "B": 19,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": 5203933.333333334,
+     "F": 5,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 134,
+    "cells": {
+     "A": "19|Cape",
+     "B": 19,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 135,
+    "cells": {
+     "A": "19|Earring",
+     "B": 19,
+     "C": "Earring",
+     "D": "Emerald (CDMG2) + RETRY 4xDEX-Int, 1xDEX-Grt",
+     "E": 2376898.765432099,
+     "F": 0,
+     "G": 11,
+     "H": 0,
+     "I": 0,
+     "J": 0.02,
+     "K": 11,
+     "L": 0
+    }
+   },
+   {
+    "row": 136,
+    "cells": {
+     "A": "19|Body",
+     "B": 19,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 137,
+    "cells": {
+     "A": "19|Hat",
+     "B": 19,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 138,
+    "cells": {
+     "A": "20|Claw",
+     "B": 20,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W46",
+     "E": 11900000,
+     "F": 46,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 139,
+    "cells": {
+     "A": "20|Stars",
+     "B": 20,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 140,
+    "cells": {
+     "A": "20|Gloves",
+     "B": 20,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 141,
+    "cells": {
+     "A": "20|Cape",
+     "B": 20,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 142,
+    "cells": {
+     "A": "20|Earring",
+     "B": 20,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "E": 699266.6666666667,
+     "F": 0,
+     "G": 8,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 8,
+     "L": 0
+    }
+   },
+   {
+    "row": 143,
+    "cells": {
+     "A": "20|Body",
+     "B": 20,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 144,
+    "cells": {
+     "A": "20|Hat",
+     "B": 20,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 145,
+    "cells": {
+     "A": "21|Claw",
+     "B": 21,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W46",
+     "E": 11900000,
+     "F": 46,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 146,
+    "cells": {
+     "A": "21|Stars",
+     "B": 21,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 147,
+    "cells": {
+     "A": "21|Gloves",
+     "B": 21,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 148,
+    "cells": {
+     "A": "21|Cape",
+     "B": 21,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 149,
+    "cells": {
+     "A": "21|Earring",
+     "B": 21,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "E": 1732140.74074074,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 150,
+    "cells": {
+     "A": "21|Body",
+     "B": 21,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 151,
+    "cells": {
+     "A": "21|Hat",
+     "B": 21,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 152,
+    "cells": {
+     "A": "22|Claw",
+     "B": 22,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W46",
+     "E": 11900000,
+     "F": 46,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 153,
+    "cells": {
+     "A": "22|Stars",
+     "B": 22,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 154,
+    "cells": {
+     "A": "22|Gloves",
+     "B": 22,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xCRIT-Grt",
+     "E": 2845000,
+     "F": 4,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 155,
+    "cells": {
+     "A": "22|Cape",
+     "B": 22,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "E": 1814906.666666667,
+     "F": 0,
+     "G": 11,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 11,
+     "L": 0
+    }
+   },
+   {
+    "row": 156,
+    "cells": {
+     "A": "22|Earring",
+     "B": 22,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "E": 1732140.74074074,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 157,
+    "cells": {
+     "A": "22|Body",
+     "B": 22,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 158,
+    "cells": {
+     "A": "22|Hat",
+     "B": 22,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 159,
+    "cells": {
+     "A": "23|Claw",
+     "B": 23,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W46",
+     "E": 11900000,
+     "F": 46,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 160,
+    "cells": {
+     "A": "23|Stars",
+     "B": 23,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 161,
+    "cells": {
+     "A": "23|Gloves",
+     "B": 23,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": 5203933.333333334,
+     "F": 5,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 162,
+    "cells": {
+     "A": "23|Cape",
+     "B": 23,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 163,
+    "cells": {
+     "A": "23|Earring",
+     "B": 23,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 2xDEX-Lsr, 2xDEX-Int, 1xDEX-Grt",
+     "E": 1092444.444444444,
+     "F": 0,
+     "G": 9,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 9,
+     "L": 0
+    }
+   },
+   {
+    "row": 164,
+    "cells": {
+     "A": "23|Body",
+     "B": 23,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 165,
+    "cells": {
+     "A": "23|Hat",
+     "B": 23,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 166,
+    "cells": {
+     "A": "24|Claw",
+     "B": 24,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W46",
+     "E": 11900000,
+     "F": 46,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 167,
+    "cells": {
+     "A": "24|Stars",
+     "B": 24,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 168,
+    "cells": {
+     "A": "24|Gloves",
+     "B": 24,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 3xATT-Lsr, 1xATT-Int, 1xCRIT-Grt",
+     "E": 5203933.333333334,
+     "F": 5,
+     "G": 4,
+     "H": 0,
+     "I": 0.05,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 169,
+    "cells": {
+     "A": "24|Cape",
+     "B": 24,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "E": 1814906.666666667,
+     "F": 0,
+     "G": 11,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 11,
+     "L": 0
+    }
+   },
+   {
+    "row": 170,
+    "cells": {
+     "A": "24|Earring",
+     "B": 24,
+     "C": "Earring",
+     "D": "Emerald (CDMG2) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "E": 1480659.25925926,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0.02,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 171,
+    "cells": {
+     "A": "24|Body",
+     "B": 24,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 172,
+    "cells": {
+     "A": "24|Hat",
+     "B": 24,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 173,
+    "cells": {
+     "A": "25|Claw",
+     "B": 25,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W46",
+     "E": 11900000,
+     "F": 46,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 174,
+    "cells": {
+     "A": "25|Stars",
+     "B": 25,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 175,
+    "cells": {
+     "A": "25|Gloves",
+     "B": 25,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": 7862000,
+     "F": 7,
+     "G": 4,
+     "H": 0,
+     "I": 0.02,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 176,
+    "cells": {
+     "A": "25|Cape",
+     "B": 25,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 177,
+    "cells": {
+     "A": "25|Earring",
+     "B": 25,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "E": 699266.6666666667,
+     "F": 0,
+     "G": 8,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 8,
+     "L": 0
+    }
+   },
+   {
+    "row": 178,
+    "cells": {
+     "A": "25|Body",
+     "B": 25,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 179,
+    "cells": {
+     "A": "25|Hat",
+     "B": 25,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 180,
+    "cells": {
+     "A": "26|Claw",
+     "B": 26,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W46",
+     "E": 11900000,
+     "F": 46,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 181,
+    "cells": {
+     "A": "26|Stars",
+     "B": 26,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 182,
+    "cells": {
+     "A": "26|Gloves",
+     "B": 26,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": 7862000,
+     "F": 7,
+     "G": 4,
+     "H": 0,
+     "I": 0.02,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 183,
+    "cells": {
+     "A": "26|Cape",
+     "B": 26,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 184,
+    "cells": {
+     "A": "26|Earring",
+     "B": 26,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "E": 1732140.74074074,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 185,
+    "cells": {
+     "A": "26|Body",
+     "B": 26,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 186,
+    "cells": {
+     "A": "26|Hat",
+     "B": 26,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 187,
+    "cells": {
+     "A": "27|Claw",
+     "B": 27,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W46",
+     "E": 11900000,
+     "F": 46,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 188,
+    "cells": {
+     "A": "27|Stars",
+     "B": 27,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 189,
+    "cells": {
+     "A": "27|Gloves",
+     "B": 27,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": 7862000,
+     "F": 7,
+     "G": 4,
+     "H": 0,
+     "I": 0.02,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 190,
+    "cells": {
+     "A": "27|Cape",
+     "B": 27,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "E": 1814906.666666667,
+     "F": 0,
+     "G": 11,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 11,
+     "L": 0
+    }
+   },
+   {
+    "row": 191,
+    "cells": {
+     "A": "27|Earring",
+     "B": 27,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "E": 1732140.74074074,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 192,
+    "cells": {
+     "A": "27|Body",
+     "B": 27,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 193,
+    "cells": {
+     "A": "27|Hat",
+     "B": 27,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 194,
+    "cells": {
+     "A": "28|Claw",
+     "B": 28,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W47",
+     "E": 14900000,
+     "F": 47,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 195,
+    "cells": {
+     "A": "28|Stars",
+     "B": 28,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 196,
+    "cells": {
+     "A": "28|Gloves",
+     "B": 28,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": 7862000,
+     "F": 7,
+     "G": 4,
+     "H": 0,
+     "I": 0.02,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 197,
+    "cells": {
+     "A": "28|Cape",
+     "B": 28,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 198,
+    "cells": {
+     "A": "28|Earring",
+     "B": 28,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "E": 699266.6666666667,
+     "F": 0,
+     "G": 8,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 8,
+     "L": 0
+    }
+   },
+   {
+    "row": 199,
+    "cells": {
+     "A": "28|Body",
+     "B": 28,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 200,
+    "cells": {
+     "A": "28|Hat",
+     "B": 28,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 201,
+    "cells": {
+     "A": "29|Claw",
+     "B": 29,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W47",
+     "E": 14900000,
+     "F": 47,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 202,
+    "cells": {
+     "A": "29|Stars",
+     "B": 29,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 203,
+    "cells": {
+     "A": "29|Gloves",
+     "B": 29,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": 7862000,
+     "F": 7,
+     "G": 4,
+     "H": 0,
+     "I": 0.02,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 204,
+    "cells": {
+     "A": "29|Cape",
+     "B": 29,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 4xDEX-Lsr, 1xDEX-Grt",
+     "E": 974640,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 205,
+    "cells": {
+     "A": "29|Earring",
+     "B": 29,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "E": 1732140.74074074,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 206,
+    "cells": {
+     "A": "29|Body",
+     "B": 29,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 207,
+    "cells": {
+     "A": "29|Hat",
+     "B": 29,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   },
+   {
+    "row": 208,
+    "cells": {
+     "A": "30|Claw",
+     "B": 30,
+     "C": "Claw",
+     "D": "Steel Slain pre-scrolled W47",
+     "E": 14900000,
+     "F": 47,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 209,
+    "cells": {
+     "A": "30|Stars",
+     "B": 30,
+     "C": "Stars",
+     "D": "Icicle x3 sets (2400)",
+     "E": 3000000,
+     "F": 21,
+     "G": 0,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 210,
+    "cells": {
+     "A": "30|Gloves",
+     "B": 30,
+     "C": "Gloves",
+     "D": "Dark Cleave clean (LUK4, crit2) + RETRY 4xATT-Lsr, 1xATT-Grt",
+     "E": 7862000,
+     "F": 7,
+     "G": 4,
+     "H": 0,
+     "I": 0.02,
+     "J": 0,
+     "K": 0,
+     "L": 0
+    }
+   },
+   {
+    "row": 211,
+    "cells": {
+     "A": "30|Cape",
+     "B": 30,
+     "C": "Cape",
+     "D": "Green Napoleon clean DEX3 + RETRY 3xDEX-Lsr, 1xDEX-Int, 1xDEX-Grt",
+     "E": 1814906.666666667,
+     "F": 0,
+     "G": 11,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 11,
+     "L": 0
+    }
+   },
+   {
+    "row": 212,
+    "cells": {
+     "A": "30|Earring",
+     "B": 30,
+     "C": "Earring",
+     "D": "Pansy Lv45 (CDMG3) + RETRY 1xDEX-Lsr, 3xDEX-Int, 1xDEX-Grt",
+     "E": 1732140.74074074,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0.03,
+     "K": 10,
+     "L": 0
+    }
+   },
+   {
+    "row": 213,
+    "cells": {
+     "A": "30|Body",
+     "B": 30,
+     "C": "Body",
+     "D": "Green China top + Green China pants",
+     "E": 330000,
+     "F": 0,
+     "G": 10,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 10
+    }
+   },
+   {
+    "row": 214,
+    "cells": {
+     "A": "30|Hat",
+     "B": 30,
+     "C": "Hat",
+     "D": "Green Sonata* (DEX5)",
+     "E": 189000,
+     "F": 0,
+     "G": 5,
+     "H": 0,
+     "I": 0,
+     "J": 0,
+     "K": 0,
+     "L": 5
+    }
+   }
+  ],
+  "Notes": [
+   {
+    "row": 1,
+    "cells": {
+     "B": "Method, assumptions, caveats"
+    }
+   },
+   {
+    "row": 4,
+    "cells": {
+     "B": "Method",
+     "C": "Beam-search optimizer (Python) picks the highest expected-damage build for each budget; results live in Builds. Damage math is recomputed in Excel from Inputs."
+    }
+   },
+   {
+    "row": 5,
+    "cells": {
+     "B": "Scroll odds",
+     "C": "Expected gain per slot = success rate x gain (Lesser 100%, Intermediate 60%, Greater 10%). A failed scroll still uses the slot. Chaos scrolls excluded (destroy risk)."
+    }
+   },
+   {
+    "row": 6,
+    "cells": {
+     "B": "Availability",
+     "C": "Excluded: items/scrolls under ~200 total sales on meso.watch (Red Moon top/pants, Red-Hearted and Skull earrings, Steely stars, earring Crit Dmg Lesser), Chaos scrolls, and citizenship-shop scrolls. Included: Claw Attack Lesser from the El Moth NPC at 60K, and Gloves Crit Rate Lesser crafted at Arcforge 9."
+    }
+   },
+   {
+    "row": 7,
+    "cells": {
+     "B": "DEX rule",
+     "C": "Base DEX is set to the smallest value that still lets you wear the Slain (50 total DEX) and the level-50 clothes (40 total). Every AP not needed for DEX goes to LUK, so gear DEX up to 50 total is worth as much as gear LUK. Gear DEX above 50 total is only worth 1 per point (wasted AP). Assumes you wear earring, cape and robe first, then clothes, then the claw."
+    }
+   },
+   {
+    "row": 8,
+    "cells": {
+     "B": "Body",
+     "C": "Only level-50 China tops and pants are used (male). Sauna Robe is excluded until you send its prices; Moon sets are excluded by your choice."
+    }
+   },
+   {
+    "row": 9,
+    "cells": {
+     "B": "Retry strategy",
+     "C": "Scroll the risky scrolls first, lowest success first. If one fails, sell the failed item and buy a new clean one. Failed-item value = cheapest alternative route to the same final stat (clean claw of another base + Lessers, or a listed pre-scrolled claw) minus the Lessers still needed, times a haircut (0.8 in the Plan tab, changeable on Self vs buy and Retry flow). Finishing a failed item with Lessers is neutral under this rule; it pays only if finished items sell above route cost. The haircut is an assumption: no source gives real resale prices for failed items."
+    }
+   },
+   {
+    "row": 10,
+    "cells": {
+     "B": "Prices",
+     "C": "Scrolls, stars, capes, body, hats: meso.watch typical sale prices. Claws: cozy.markets listed asks (single listings). Not re-checked: pre-scrolled claws W40, W45, W47, W48, Black Napoleon listings."
+    }
+   },
+   {
+    "row": 11,
+    "cells": {
+     "B": "Inferred stats",
+     "C": "Green Sonata (DEX 5), Green China and Brown China pants stat types were inferred from colour, not verified."
+    }
+   },
+   {
+    "row": 12,
+    "cells": {
+     "B": "Not modeled",
+     "C": "Accuracy / hit chance (Cider -5 ACC), shoes (no prices yet; Green Goni Shoes Lv50 give +5 DEX per sixpath.wiki), rings and pendants if they exist, DEX requirements of the earring, cape and gloves themselves, monster defense, star price changes."
+    }
+   },
+   {
+    "row": 13,
+    "cells": {
+     "B": "Noise",
+     "C": "Index differences below about 0.5 points are within model error."
+    }
+   },
+   {
+    "row": 14,
+    "cells": {
+     "B": "Data that would improve it",
+     "C": "Sales counts per scroll, earring crit-dmg scroll prices, shoes stats, current speed/jump, Sauna Robe listings, monsters you hunt."
+    }
+   }
+  ]
+ }
+}

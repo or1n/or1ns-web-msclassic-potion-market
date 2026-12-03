@@ -10,6 +10,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const SHARED = resolve(ROOT, "..", "..", "..", "shared");
+import { createBuildToken } from "../../../shared/node/build-token.mjs";
+const buildToken = createBuildToken([ROOT, SHARED]);
 const DATA = resolve(ROOT, "..", "..", "data", "potion-market");
 const IMPORTS = join(DATA, "imports");
 const DB_FILE = join(DATA, "history.json");
@@ -130,6 +132,7 @@ async function handleStatic(req, res, url) {
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://localhost:${PORT}`);
+    if (url.pathname === "/__build") return send(res, 200, { token: await buildToken() });
     if (url.pathname === "/__pid") return send(res, 200, { pid: process.pid, name: "potions" });
     if (url.pathname.startsWith("/api/")) return await handleApi(req, res, url);
     if (url.pathname.startsWith("/data/")) { const f = normalize(join(DATA, decodeURIComponent(url.pathname.slice(6)))); if (!f.startsWith(DATA + sep)) return send(res, 403, "Forbidden", "text/plain"); return send(res, 200, await readFile(f), TYPES[extname(f).toLowerCase()] || "application/octet-stream"); }

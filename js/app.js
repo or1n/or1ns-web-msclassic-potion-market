@@ -10,6 +10,9 @@ import { initTooltips } from "/shared/js/tooltip.mjs";
 import { initFeedback, toast, withBusy, flash } from "/shared/js/feedback.mjs";
 import { ask } from "/shared/js/dialog.mjs";
 import { initMapleCursor, bindCursorSize } from "./cursor.js";
+import { initShell } from "/shared/js/shell.mjs";
+import { mountSourceBar } from "/shared/js/source-bar.mjs";
+import { hubPriceList, hubUrl } from "/shared/js/hub.mjs";
 
 initMapleCursor();
 bindCursorSize(document.getElementById("cursor-size"), document.getElementById("cursor-size-out"));
@@ -146,19 +149,62 @@ async function init() {
   try {
     const data = await loadItems();
     state.reference = data.items.map((i) => ({ ...i, source: i.source_url }));
-    renderSourcesFrom(data.meta);
+    startShell(data.meta);
   } catch (err) {
     $("lastimport-text").textContent = err.message;
+    startShell(null);
   }
+  await pullFromHub(false);
   refresh();
+  mountSource();
 }
 
-function renderSourcesFrom(meta) {
-  const el = $("sources");
-  if (!el || !meta?.sources) return;
-  el.innerHTML = meta.sources
-    .map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> · ${esc(s.used_for)}</li>`)
-    .join("");
+// ---- shell: header (apps, View menu, status), footer with sources and their age, live reload ----
+let shellStarted = false;
+function startShell(meta) {
+  if (shellStarted) return;
+  shellStarted = true;
+  const own = [{ name: "cozy.markets", url: "https://cozy.markets/items?cat=Use", used: "usual prices, read by the Chrome extension into the hub", ageFrom: "cozy" }];
+  const fromData = (meta?.sources || []).filter((s) => !/cozy/i.test(s.name)).map((s) => ({ name: s.name, url: s.url, used: s.used_for }));
+  initShell({ appId: "potions", theme: false, cursor: false, footer: { sources: [...own, ...fromData], about: "Meso per HP and MP for potions and food, from market prices. Prices are read from cozy.markets by the Chrome extension, or imported from CSV." } });
+}
+
+// ---- prices from the hub: the newest cozy.markets list for the Use category becomes a snapshot ----
+const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/** Turns the hub's newest price list into a snapshot of the items this app knows. force: also when a recent one exists. */
+async function pullFromHub(force) {
+  let pl;
+  try { pl = await hubPriceList({ category: "Use" }); } catch { return false; }
+  if (!pl.count || !state.reference.length) return false;
+  const last = listSnapshots().filter((s) => s.source === "cozy.markets").pop();
+  if (!force && last && Date.parse(pl.newest) - Date.parse(last.taken_at) < 30 * 60000) return false;
+  if (last && last.taken_at === new Date(pl.newest).toISOString()) return false;
+  const byName = new Map(state.reference.map((r) => [norm(r.name), r]));
+  const items = [];
+  for (const it of pl.items) {
+    const ref = byName.get(norm(it.name));
+    if (!ref || it.usual == null) continue;
+    items.push({ name: ref.name, source: "cozy.markets", typical: it.usual, trend_24h: null, trend_7d: it.trend_pct, sales: it.sold, listed: it.listed, last_seen: it.last_seen, source_url: "https://cozy.markets/items?cat=Use", icon_url: hubUrl(it.icon_url) });
+  }
+  if (!items.length) return false;
+  const t = new Date(pl.newest);
+  await addSnapshot({ taken_at: t.toISOString(), source: "cozy.markets", stamp: { year: t.getFullYear(), month: t.getMonth() + 1, day: t.getDate(), hour: t.getHours(), minute: t.getMinutes() }, items }, "");
+  return true;
+}
+
+function mountSource() {
+  mountSourceBar($("source-bar"), {
+    label: "Prices",
+    source: { name: "cozy.markets · Use items", url: "https://cozy.markets/items?cat=Use" },
+    job: { kind: "list-prices", params: { url: "https://cozy.markets/items?cat=Use" } },
+    getLabel: "Get new prices",
+    load: async () => {
+      const pl = await hubPriceList({ category: "Use" });
+      const mine = pl.items.filter((it) => state.reference.some((r) => norm(r.name) === norm(it.name)) && it.usual != null).length;
+      return { capturedAt: pl.newest, count: pl.count, note: mine ? `${mine} of your potions and foods priced` : "" };
+    },
+    onUpdated: async () => { await pullFromHub(true); refresh(); },
+  });
 }
 
 // ---- events ------------------------------------------------------------

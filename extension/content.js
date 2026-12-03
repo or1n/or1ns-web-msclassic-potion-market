@@ -1,111 +1,91 @@
-// MSClassic Planner Export: runs only on pages the user opens. It reads the tables already on screen
-// (listings and price history) and saves them as a JSON file the Thief Planner imports.
-// It never fetches other pages and never crawls. Selectors are generic table readers: check the
-// preview row count in the panel before exporting.
+// MSClassic Planner Export (cozy.markets item pages). Runs only when YOU press a button on a page you opened.
+// It reads the same listings API the page uses, one page at a time, 100 ms apart, capped at MAX_PAGES.
+// It keeps only what the planner needs: price, W.Att, slots, time window, and when it was captured.
+// Shop names and usernames are NOT exported.
 (() => {
-  const FORMAT = "msclassic-market-v1";
+  const MAX_PAGES = 200;
+  const DELAY_MS = 100;
+  const WINDOWS = { "1 day": 86400, "7 days": 604800, "30 days": 2592000 };
+  const itemId = Number((location.pathname.match(/\/items\/(\d+)/) || [])[1]) || null;
+  if (!itemId) return;
 
-  // Item id from the URL: https://cozy.markets/items/699 -> 699
-  function itemIdFromUrl(href) {
-    const m = /\/items\/(\d+)/.exec(href);
-    return m ? Number(m[1]) : null;
-  }
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  function cellText(el) {
-    return (el.textContent || "").replace(/\s+/g, " ").trim();
-  }
-
-  // Read every table into { headers, rows: [{...}] }. Headers come from the first row of <th>/<td>.
-  function readTables() {
-    return [...document.querySelectorAll("table")].map((t) => {
-      const trs = [...t.querySelectorAll("tr")];
-      if (!trs.length) return null;
-      const headers = [...trs[0].children].map(cellText);
-      const rows = trs.slice(1).map((tr) => {
-        const obj = {};
-        [...tr.children].forEach((td, i) => { obj[headers[i] || `col${i}`] = cellText(td); });
-        obj._text = cellText(tr);
-        return obj;
-      });
-      return { headers, rows };
-    }).filter(Boolean);
-  }
-
-  // Filters set in the panel. "stat" is a text match on the row (e.g. "DEX" or "Attack").
-  // "clean" excludes rows whose text matches the pattern; the default pattern is a placeholder
-  // and must be set to what the page actually shows for scrolled items.
-  function applyFilters(rows, f) {
-    return rows.filter((r) => {
-      if (f.stat && !r._text.toLowerCase().includes(f.stat.toLowerCase())) return false;
-      if (f.cleanOnly && f.excludePattern) {
-        try { if (new RegExp(f.excludePattern, "i").test(r._text)) return false; } catch { /* bad pattern: keep row */ }
-      }
-      return true;
-    });
-  }
-
-  function buildExport(filter) {
-    const tables = readTables();
-    const listingTable = tables.find((t) => t.headers.some((h) => /price|listed/i.test(h))) || tables[0];
-    const historyTable = tables.find((t) => t.headers.some((h) => /date|time|24h/i.test(h)) && t !== listingTable);
-    const listings = listingTable ? applyFilters(listingTable.rows, filter).map((r) => ({
-      price: r[listingTable.headers.find((h) => /price/i.test(h))] || "",
-      listed: r[listingTable.headers.find((h) => /listed/i.test(h))] || "",
-      text: r._text,
-    })) : [];
-    const history = historyTable ? historyTable.rows.map((r) => ({ text: r._text })) : [];
-    const name = (document.querySelector("h1") || {}).textContent || document.title;
+  // Stats come as an object (watk, slots, ...). Missing values stay empty; rows with no W.Att are kept but flagged.
+  function toRow(row) {
+    const s = row.stats || {};
+    const slots = Number.isFinite(s.slots) ? s.slots : null;
     return {
-      format: FORMAT,
-      items: [{
-        source: "cozy.markets",
-        item_id: itemIdFromUrl(location.href),
-        item_name: name.trim(),
-        url: location.href,
-        captured_at: new Date().toISOString(),
-        filter,
-        listings,
-        history,
-      }],
+      price: row.price,
+      qty: row.qty ?? 1,
+      watk: Number.isFinite(s.watk) ? s.watk : null,
+      slots,
+      max_slots: Number.isFinite(s.max_slots) ? s.max_slots : 7,
+      sold: row.sold === true,
+      confirmed: row.confirmed === true,
     };
   }
 
-  function download(obj) {
-    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+  async function capture(within, status) {
+    const rows = [];
+    let page = 1, pages = 1;
+    do {
+      status(`Reading page ${page}${pages > 1 ? " of " + pages : ""}…`);
+      const url = `/api/items/${itemId}/sightings?page=${page}&size=50&sort=price&dir=asc&within=${within}&show=listed&group=1`;
+      const resp = await fetch(url, { credentials: "same-origin" });
+      if (!resp.ok) throw new Error(`Page ${page}: HTTP ${resp.status}`);
+      const json = await resp.json();
+      for (const r of json.rows || []) rows.push(toRow(r));
+      pages = Math.min(json.pages || 1, MAX_PAGES);
+      page++;
+      if (page <= pages) await sleep(DELAY_MS);
+    } while (page <= pages);
+    return rows;
+  }
+
+  function download(name, text) {
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `planner-market-${obj.items[0].item_id || "item"}-${Date.now()}.json`;
-    document.body.appendChild(a); a.click(); a.remove();
+    a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
 
-  // Panel: stat filter, clean-only toggle, sort note, export button, row count.
+  // Panel: one button per window, so each export is labelled with its time window.
   const panel = document.createElement("div");
-  panel.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:2147483647;background:#1b1f2a;color:#eee;padding:10px;border-radius:8px;font:13px system-ui;width:260px;box-shadow:0 2px 10px #0008";
-  panel.innerHTML = `<b>Planner export</b>
-    <label style="display:block;margin-top:6px">Stat / attack contains <input id="pe-stat" style="width:100%"></label>
-    <label style="display:block"><input id="pe-clean" type="checkbox"> Clean only (exclude rows matching)</label>
-    <label style="display:block">Exclude pattern <input id="pe-pat" value="upgrade|scroll" style="width:100%"></label>
-    <div style="margin-top:6px"><button id="pe-go" type="button">Export JSON</button> <span id="pe-count"></span></div>
-    <div style="font-size:11px;opacity:.7;margin-top:4px">Sort by Listed, 24h range: set on the page first.</div>`;
+  panel.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:2147483647;background:#1b1f2a;color:#eee;padding:10px;border-radius:8px;font:13px system-ui;width:250px;box-shadow:0 2px 10px #0008";
+  panel.innerHTML = `<b>Planner export · item ${itemId}</b>
+    <div style="font-size:11px;opacity:.75;margin:4px 0">Reads listings you can see. 100 ms per page. Shop names are not saved.</div>
+    ${Object.keys(WINDOWS).map((w) => `<button data-w="${w}" type="button" style="margin:2px 4px 2px 0">${w}</button>`).join("")}
+    <div id="pe-status" style="margin-top:6px;font-size:12px"></div>`;
   document.body.appendChild(panel);
-  const count = () => {
-    const n = readTables().reduce((a, t) => a + t.rows.length, 0);
-    panel.querySelector("#pe-count").textContent = `${n} rows on page`;
-  };
-  panel.querySelector("#pe-go").addEventListener("click", () => {
-    const filter = {
-      stat: panel.querySelector("#pe-stat").value.trim(),
-      cleanOnly: panel.querySelector("#pe-clean").checked,
-      excludePattern: panel.querySelector("#pe-pat").value.trim(),
-    };
-    download(buildExport(filter));
-  });
-  count();
+  const status = (t) => { panel.querySelector("#pe-status").textContent = t; };
 
-  // Scroll to the listings section when the planner opens the page with #listings.
-  if (location.hash === "#listings") {
-    const t = document.querySelector("table");
-    if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  panel.querySelectorAll("button[data-w]").forEach((btn) => btn.addEventListener("click", async () => {
+    const label = btn.dataset.w;
+    btn.disabled = true;
+    try {
+      const rows = await capture(WINDOWS[label], status);
+      const out = {
+        format: "msclassic-market-v2",
+        source: "cozy.markets",
+        item_id: itemId,
+        item_name: (document.querySelector("h1") || {}).textContent?.trim() || "",
+        window: label,
+        window_seconds: WINDOWS[label],
+        captured_at: new Date().toISOString(),
+        page_url: location.href,
+        rows,
+      };
+      const stamp = out.captured_at.replace(/[:.]/g, "-");
+      download(`cozy-${itemId}-${label.replace(" ", "")}-${stamp}.json`, JSON.stringify(out, null, 2));
+      status(`Exported ${rows.length} listings (${label}).`);
+    } catch (err) {
+      status(`Stopped: ${err.message}. Nothing exported.`);
+    } finally {
+      btn.disabled = false;
+    }
+  }));
 })();

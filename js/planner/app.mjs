@@ -1,4 +1,5 @@
 // Thief Planner page wiring. Maths lives in math.mjs; reference data in ../../data/planner-data.json.
+import { initTabs } from "../../../shared/js/ui.mjs";
 import { expectedCostToFinish, comparePaths, buyPartialCost, starSets, maxDamage, chance, cozyItemUrl, parseMarketExport, lowestPrice } from "./math.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -22,11 +23,10 @@ state.goals ??= [];
 state.equip ??= {};
 state.mesos ??= 0;
 
-// Tabs
-document.querySelectorAll(".tabs .tab").forEach((btn) => btn.addEventListener("click", () => {
-  document.querySelectorAll(".tabs .tab").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-selected", String(b === btn)); });
-  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("is-active", v.id === `view-${btn.dataset.view}`));
-}));
+// Tabs: shared controller (arrow keys, aria-selected) from shared/js/ui.mjs
+initTabs($("tabs"), (view) => {
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("is-active", v.id === `view-${view}`));
+});
 
 // ---------- Scrolls ----------
 function renderScrolls() {
@@ -75,8 +75,8 @@ function renderEquip() {
     return `<div class="slot" data-slot="${key}">
       <div class="slot__label">${label}<span class="small muted">${scroll}</span></div>
       <input aria-label="${label} name" placeholder="Item name" value="${escapeAttr(e.name || "")}" data-f="name">
-      <div class="grid2"><label>Stars <input type="number" min="0" max="25" value="${e.stars ?? 0}" data-f="stars"></label>
-      <label>Stat <input type="number" value="${e.stat ?? 0}" data-f="stat"></label></div>
+      <div class="slot-pair"><label class="field"><span class="field__label">Stars</span><input type="number" min="0" max="25" value="${e.stars ?? 0}" data-f="stars"></label>
+      <label class="field"><span class="field__label">Stat</span><input type="number" value="${e.stat ?? 0}" data-f="stat"></label></div>
     </div>`;
   }).join("");
   win.querySelectorAll(".slot").forEach((el) => el.addEventListener("input", () => {
@@ -105,24 +105,24 @@ function renderBudgets() {
   $("goals").innerHTML = state.goals.map((g, i) => rowHtml("goal", i, g)).join("") || `<p class="small muted">No goals yet.</p>`;
 }
 function rowHtml(kind, i, r) {
-  return `<div class="row" data-kind="${kind}" data-i="${i}">
+  return `<div class="row-edit" data-kind="${kind}" data-i="${i}">
     <input data-f="name" placeholder="Name" value="${escapeAttr(r.name || "")}">
     <input data-f="amount" type="number" min="0" value="${r.amount ?? 0}" aria-label="Amount">
-    <button class="btn" data-del type="button">Remove</button></div>`;
+    <button class="btn btn--sm" data-del type="button">Remove</button></div>`;
 }
 $("budgets").addEventListener("input", (e) => editRow("budgets", e));
 $("goals").addEventListener("input", (e) => editRow("goals", e));
 $("budgets").addEventListener("click", (e) => delRow("budgets", e));
 $("goals").addEventListener("click", (e) => delRow("goals", e));
 function editRow(listName, e) {
-  const row = e.target.closest(".row"); if (!row) return;
+  const row = e.target.closest(".row-edit"); if (!row) return;
   const item = state[listName === "budgets" ? "budgets" : "goals"][Number(row.dataset.i)];
   item[e.target.dataset.f] = e.target.dataset.f === "amount" ? Number(e.target.value) : e.target.value;
   save(state);
 }
 function delRow(listName, e) {
   const btn = e.target.closest("[data-del]"); if (!btn) return;
-  const row = btn.closest(".row");
+  const row = btn.closest(".row-edit");
   state[listName].splice(Number(row.dataset.i), 1);
   save(state); renderBudgets();
 }
@@ -150,7 +150,7 @@ $("market-file").addEventListener("change", async (e) => {
 });
 function renderMarket() {
   $("market-list").innerHTML = cozy.items.length
-    ? `<table class="plain"><thead><tr><th>Item</th><th>Lowest listed</th><th>Listings</th><th>Captured</th><th></th></tr></thead><tbody>${
+    ? `<table class="sort-table"><thead><tr><th>Item</th><th>Lowest listed</th><th>Listings</th><th>Captured</th><th></th></tr></thead><tbody>${
         cozy.items.map((it) => `<tr><td>${escapeHtml(it.name || String(it.id))}</td><td>${fmt(lowestPrice(it.listings))}</td><td>${it.listings.length}</td><td>${escapeHtml(it.capturedAt)}</td><td><a class="btn" target="_blank" rel="noopener" href="${escapeAttr(cozyItemUrl(it.id, "#listings"))}">Open on cozy.markets</a></td></tr>`).join("")
       }</tbody></table>`
     : `<p class="small muted">No market file imported.</p>`;
@@ -159,7 +159,7 @@ function renderMarket() {
 // ---------- Reference ----------
 function renderReference(data) {
   const s = data.scroll_types_by_slot;
-  $("ref-scrolls").innerHTML = `<table class="plain"><thead><tr><th>Slot</th><th>Scroll types</th></tr></thead><tbody>${
+  $("ref-scrolls").innerHTML = `<table class="sort-table"><thead><tr><th>Slot</th><th>Scroll types</th></tr></thead><tbody>${
     Object.keys(s).filter((k) => !k.startsWith("_")).map((k) => `<tr><td>${escapeHtml(k)}</td><td>${s[k].map(escapeHtml).join(", ")}</td></tr>`).join("")
   }</tbody></table><p class="small muted">Source: ${escapeHtml(s._source)}</p>`;
 }

@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
   "name": "MSClassic Planner Export",
-  "version": "0.1.0",
-  "description": "Exports the listings and price history of a cozy.markets item page you have open, for the Thief Planner. No crawling.",
+  "version": "0.2.0",
+  "description": "Keep a list of cozy.markets item IDs, favourites included, and export the last 24 hours of listings for each selected item. Runs only when you press Scan.",
   "permissions": ["storage"],
-  "host_permissions": ["https://cozy.markets/*", "https://meso.watch/*"],
+  "host_permissions": ["https://cozy.markets/*"],
   "content_scripts": [
     {
-      "matches": ["https://cozy.markets/items/*", "https://meso.watch/*"],
+      "matches": ["https://cozy.markets/*"],
       "js": ["content.js"],
       "run_at": "document_idle"
     }

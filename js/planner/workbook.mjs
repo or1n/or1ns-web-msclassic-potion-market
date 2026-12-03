@@ -74,6 +74,14 @@ async function main() {
     inputs.filter((r) => r.B && r.C !== undefined).map((r) => `<tr><td>${esc(r.B)}</td><td>${esc(r.C)}</td><td>${esc(r.D)}</td></tr>`).join("")
   }</tbody></table>`;
 
+  // Findings from the research conversation (data/assassin-findings.json), with status and source on every row
+  const findings = await (await fetch("data/assassin-findings.json")).json();
+  $("findings").innerHTML = `<table class="sort-table"><thead><tr><th>Topic</th><th>Value</th><th>Status</th><th>Source</th></tr></thead><tbody>${
+    findings.items.map((i) => `<tr><td>${esc(i.topic)}</td><td>${esc(i.value)}</td><td><b>${esc(i.status)}</b></td><td>${esc(i.source)}</td></tr>`).join("")
+  }</tbody></table><p class="tile__sub"><b>Still needed from you:</b></p><ul class="tile__sub">${
+    findings.open_needed_from_user.map((x) => `<li>${esc(x)}</li>`).join("")
+  }</ul>`;
+
   // Notes (method, assumptions, caveats) exactly as the workbook wrote them
   const notes = (wb.sheets.Notes || []).filter((r) => r.cells.B && r.cells.C).map((r) => `<li><b>${esc(r.cells.B)}:</b> ${esc(r.cells.C)}</li>`);
   $("notes").innerHTML = `<ul class="tile__sub">${notes.join("")}</ul>`;

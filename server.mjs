@@ -9,7 +9,7 @@ import { join, extname, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)));
-const SHARED = resolve(ROOT, "..", "..", "shared");
+const SHARED = resolve(ROOT, "..", "..", "..", "shared");
 const DATA = join(ROOT, "data");
 const IMPORTS = join(DATA, "imports");
 const DB_FILE = join(DATA, "history.json");

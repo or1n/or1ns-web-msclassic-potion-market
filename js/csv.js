@@ -4,7 +4,7 @@
 //   (the ◆ ▲ ▼ marks are its sort arrows; prices look like "~139", "~57.5k" or "—"). Export food and potions
 //   separately there; import both files at once or one after the other.
 
-import { splitCsvLine, parseNumber, parseCsv } from "../../../shared/js/csv.mjs";
+import { splitCsvLine, parseNumber, parseCsv } from "../../../../shared/js/csv.mjs";
 export { splitCsvLine, parseNumber, parseCsv };
 
 /** Which site exported this CSV: "cozy.markets", "meso.watch" or null when neither. */

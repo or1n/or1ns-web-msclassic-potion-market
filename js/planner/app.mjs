@@ -1,6 +1,7 @@
 // Thief Planner page wiring. Maths lives in math.mjs; reference data in ../../data/planner-data.json.
 import { initTabs } from "../../../shared/js/ui.mjs";
 import { starDamage } from "./damage.mjs";
+import { renderEquipWindow } from "../../../shared/js/equip-window.mjs";
 import { expectedCostToFinish, comparePaths, buyPartialCost, starSets, maxDamage, chance, cozyItemUrl, parseMarketExport, lowestPrice } from "./math.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -69,23 +70,24 @@ const SLOTS = [
   ["overall", "Overall", "dex / luk"], ["gloves", "Gloves", "attack / crit"], ["claw", "Claw", "attack"],
   ["top", "Top", "dex / luk"], ["bottom", "Bottom", "—"], ["shoes", "Shoes", "jump"],
 ];
+// Equip window: shared vector layout (shared/js/equip-window.mjs). Keys map planner slots to window cells.
+const WINDOW_KEY = { hat: "hat", earring: "ear", cape: "cape", top: "top", bottom: "bottom", claw: "weapon", gloves: "gloves", shoes: "shoes" };
 function renderEquip() {
-  const win = $("equip-window");
-  win.innerHTML = SLOTS.map(([key, label, scroll]) => {
+  const slots = {};
+  for (const [key, cell] of Object.entries(WINDOW_KEY)) {
     const e = state.equip[key] || {};
-    return `<div class="slot" data-slot="${key}">
-      <div class="slot__label">${label}<span class="small muted">${scroll}</span></div>
-      <input aria-label="${label} name" placeholder="Item name" value="${escapeAttr(e.name || "")}" data-f="name">
-      <div class="slot-pair"><label class="field"><span class="field__label">Stars</span><input type="number" min="0" max="25" value="${e.stars ?? 0}" data-f="stars"></label>
-      <label class="field"><span class="field__label">Stat</span><input type="number" value="${e.stat ?? 0}" data-f="stat"></label></div>
-    </div>`;
-  }).join("");
-  win.querySelectorAll(".slot").forEach((el) => el.addEventListener("input", () => {
-    const key = el.dataset.slot;
-    state.equip[key] = state.equip[key] || {};
-    el.querySelectorAll("[data-f]").forEach((inp) => { state.equip[key][inp.dataset.f] = inp.dataset.f === "name" ? inp.value : Number(inp.value); });
-    save(state);
-  }));
+    slots[cell] = { name: e.name || "" };
+  }
+  const sets = starSets(num("st-target"), num("st-size"));
+  renderEquipWindow($("equip-window"), {
+    slots,
+    stars: { sets: sets.sets, perSet: num("st-size"), total: sets.total },
+    onChange: (cell, v) => {
+      const key = Object.keys(WINDOW_KEY).find((k) => WINDOW_KEY[k] === cell);
+      state.equip[key] = { ...(state.equip[key] || {}), name: v.name };
+      save(state);
+    },
+  });
   const data = window.__plannerData;
   $("equip-db-note").textContent = data
     ? `Database entries: ${data.equips.length}. None are verified yet; add entries with a source in data/planner-data.json.`

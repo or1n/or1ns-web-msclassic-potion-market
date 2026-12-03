@@ -130,6 +130,7 @@ async function handleStatic(req, res, url) {
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://localhost:${PORT}`);
+    if (url.pathname === "/__pid") return send(res, 200, { pid: process.pid, name: "potions" });
     if (url.pathname.startsWith("/api/")) return await handleApi(req, res, url);
     if (url.pathname.startsWith("/data/")) { const f = normalize(join(DATA, decodeURIComponent(url.pathname.slice(6)))); if (!f.startsWith(DATA + sep)) return send(res, 403, "Forbidden", "text/plain"); return send(res, 200, await readFile(f), TYPES[extname(f).toLowerCase()] || "application/octet-stream"); }
     if (url.pathname.startsWith("/shared/")) { const rel = decodeURIComponent(url.pathname.slice(8)); const f = normalize(join(SHARED, rel)); if (!f.startsWith(SHARED + sep)) return send(res, 403, "Forbidden", "text/plain"); return send(res, 200, await readFile(f), TYPES[extname(f).toLowerCase()] || "application/octet-stream"); }

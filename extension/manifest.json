@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "MSClassic Planner Export",
+  "version": "0.1.0",
+  "description": "Exports the listings and price history of a cozy.markets item page you have open, for the Thief Planner. No crawling.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://cozy.markets/*", "https://meso.watch/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://cozy.markets/items/*", "https://meso.watch/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

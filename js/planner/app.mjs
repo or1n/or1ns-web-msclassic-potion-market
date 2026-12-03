@@ -1,0 +1,183 @@
+// Thief Planner page wiring. Maths lives in math.mjs; reference data in ../../data/planner-data.json.
+import { expectedCostToFinish, comparePaths, buyPartialCost, starSets, maxDamage, chance, cozyItemUrl, parseMarketExport, lowestPrice } from "./math.mjs";
+
+const $ = (id) => document.getElementById(id);
+const num = (id) => {
+  const v = Number($(id)?.value);
+  return Number.isFinite(v) ? v : 0;
+};
+const fmt = (n) => (Number.isFinite(n) ? Math.round(n).toLocaleString("en-US") : "n/a");
+const KEY = "planner.v1";
+
+// localStorage is a per-viewer convenience only; every read and write is guarded.
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; }
+}
+function save(state) {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* blocked storage: keep working */ }
+}
+let state = load();
+state.budgets ??= [];
+state.goals ??= [];
+state.equip ??= {};
+state.mesos ??= 0;
+
+// Tabs
+document.querySelectorAll(".tabs .tab").forEach((btn) => btn.addEventListener("click", () => {
+  document.querySelectorAll(".tabs .tab").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-selected", String(b === btn)); });
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("is-active", v.id === `view-${btn.dataset.view}`));
+}));
+
+// ---------- Scrolls ----------
+function renderScrolls() {
+  const clean = num("s-clean"), s10 = num("s-10"), s60 = num("s-60"), s100 = num("s-100");
+  const resale = num("s-resale"), slots = Math.max(1, Math.floor(num("s-slots")));
+  const budget = num("s-budget");
+  const rows = [];
+  const paths = comparePaths({
+    clean,
+    scroll10: { price: s10 }, scroll60: { price: s60 }, scroll100: { price: s100 },
+    resale, slotsLeft: slots,
+  });
+  for (const key of Object.keys(paths)) rows.push([paths[key].label, paths[key].cost]);
+  rows.push(["Buy a clean item (no scrolling)", clean]);
+  const tbl = $("scroll-table");
+  tbl.innerHTML = `<thead><tr><th>Path (expected meso per finished equip)</th><th>Cost</th><th>Items affordable with budget</th></tr></thead><tbody>${
+    rows.map(([label, cost]) => {
+      const n = cost > 0 && budget > 0 ? Math.floor(budget / cost) : 0;
+      return `<tr><td>${escapeHtml(label)}</td><td>${fmt(cost)}</td><td>${n}</td></tr>`;
+    }).join("")
+  }</tbody>`;
+  // Chaos is in the price list but its success stat is not in this model; say so.
+  if (num("s-chaos") > 0) $("status").textContent = "Chaos scroll price saved, but chaos stat results are not modelled (no verified data).";
+  renderBuy();
+}
+
+function renderBuy() {
+  const listing = num("b-listing"), open = Math.max(0, Math.floor(num("b-open")));
+  const p = (() => { try { return chance(num("b-odds")); } catch { return null; } })();
+  const out = $("buy-result");
+  if (!p || listing <= 0) { out.textContent = "Enter a listing price and odds."; return; }
+  const total = buyPartialCost({ listing, slotsLeft: open, scrollPrice: num("s-100"), p, resale: num("s-resale") });
+  out.textContent = `Expected cost to finish this listing: ${fmt(total)} meso (listing ${fmt(listing)}, ${open} slot(s) at ${num("b-odds")}% scrolls, scroll price from the 100% field).`;
+}
+
+// ---------- Equip window ----------
+const SLOTS = [
+  ["hat", "Hat", "accuracy"], ["earring", "Earring", "dex / luk / crit dmg"], ["cape", "Cape", "dex / luk"],
+  ["overall", "Overall", "dex / luk"], ["gloves", "Gloves", "attack / crit"], ["claw", "Claw", "attack"],
+  ["top", "Top", "dex / luk"], ["bottom", "Bottom", "—"], ["shoes", "Shoes", "jump"],
+];
+function renderEquip() {
+  const win = $("equip-window");
+  win.innerHTML = SLOTS.map(([key, label, scroll]) => {
+    const e = state.equip[key] || {};
+    return `<div class="slot" data-slot="${key}">
+      <div class="slot__label">${label}<span class="small muted">${scroll}</span></div>
+      <input aria-label="${label} name" placeholder="Item name" value="${escapeAttr(e.name || "")}" data-f="name">
+      <div class="grid2"><label>Stars <input type="number" min="0" max="25" value="${e.stars ?? 0}" data-f="stars"></label>
+      <label>Stat <input type="number" value="${e.stat ?? 0}" data-f="stat"></label></div>
+    </div>`;
+  }).join("");
+  win.querySelectorAll(".slot").forEach((el) => el.addEventListener("input", () => {
+    const key = el.dataset.slot;
+    state.equip[key] = state.equip[key] || {};
+    el.querySelectorAll("[data-f]").forEach((inp) => { state.equip[key][inp.dataset.f] = inp.dataset.f === "name" ? inp.value : Number(inp.value); });
+    save(state);
+  }));
+  const data = window.__plannerData;
+  $("equip-db-note").textContent = data
+    ? `Database entries: ${data.equips.length}. None are verified yet; add entries with a source in data/planner-data.json.`
+    : "";
+  $("equip-db").innerHTML = data && data.equips.length ? "" : `<p class="small muted">No equip records yet. Nothing is invented: entries need a source.</p>`;
+}
+
+// ---------- Damage ----------
+function renderDamage() {
+  const dmg = maxDamage({ primary: num("d-luk"), secondary: num("d-dex"), weaponAttack: num("d-wa"), attackPct: num("d-atk"), skillPct: num("d-skill") || 100, masteryPct: num("d-mast") || 100 });
+  $("d-out").textContent = `Max damage (unverified): ${fmt(dmg)}`;
+}
+
+// ---------- Budgets & goals ----------
+function renderBudgets() {
+  $("g-mesos").value = state.mesos;
+  $("budgets").innerHTML = state.budgets.map((b, i) => rowHtml("budget", i, b)).join("") || `<p class="small muted">No budgets yet.</p>`;
+  $("goals").innerHTML = state.goals.map((g, i) => rowHtml("goal", i, g)).join("") || `<p class="small muted">No goals yet.</p>`;
+}
+function rowHtml(kind, i, r) {
+  return `<div class="row" data-kind="${kind}" data-i="${i}">
+    <input data-f="name" placeholder="Name" value="${escapeAttr(r.name || "")}">
+    <input data-f="amount" type="number" min="0" value="${r.amount ?? 0}" aria-label="Amount">
+    <button class="btn" data-del type="button">Remove</button></div>`;
+}
+$("budgets").addEventListener("input", (e) => editRow("budgets", e));
+$("goals").addEventListener("input", (e) => editRow("goals", e));
+$("budgets").addEventListener("click", (e) => delRow("budgets", e));
+$("goals").addEventListener("click", (e) => delRow("goals", e));
+function editRow(listName, e) {
+  const row = e.target.closest(".row"); if (!row) return;
+  const item = state[listName === "budgets" ? "budgets" : "goals"][Number(row.dataset.i)];
+  item[e.target.dataset.f] = e.target.dataset.f === "amount" ? Number(e.target.value) : e.target.value;
+  save(state);
+}
+function delRow(listName, e) {
+  const btn = e.target.closest("[data-del]"); if (!btn) return;
+  const row = btn.closest(".row");
+  state[listName].splice(Number(row.dataset.i), 1);
+  save(state); renderBudgets();
+}
+$("add-budget").addEventListener("click", () => { state.budgets.push({ name: "Budget", amount: 0 }); save(state); renderBudgets(); });
+$("add-goal").addEventListener("click", () => { state.goals.push({ name: "Goal", amount: 0 }); save(state); renderBudgets(); });
+$("g-mesos").addEventListener("input", () => { state.mesos = num("g-mesos"); save(state); });
+
+// ---------- Stars ----------
+function renderStars() {
+  const r = starSets(num("st-target"), num("st-size"));
+  $("st-out").textContent = r.sets ? `${r.sets} set(s) of ${num("st-size")} = ${r.total} stars (${r.over} over target). Your guess, not verified against the game.` : "Enter stars and set size.";
+}
+
+// ---------- Market ----------
+const cozy = { items: [] };
+$("market-file").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    cozy.items = parseMarketExport(await f.text());
+    renderMarket();
+    $("status").textContent = `Imported ${cozy.items.length} item(s).`;
+  } catch (err) {
+    $("status").textContent = err.message;
+  }
+});
+function renderMarket() {
+  $("market-list").innerHTML = cozy.items.length
+    ? `<table class="plain"><thead><tr><th>Item</th><th>Lowest listed</th><th>Listings</th><th>Captured</th><th></th></tr></thead><tbody>${
+        cozy.items.map((it) => `<tr><td>${escapeHtml(it.name || String(it.id))}</td><td>${fmt(lowestPrice(it.listings))}</td><td>${it.listings.length}</td><td>${escapeHtml(it.capturedAt)}</td><td><a class="btn" target="_blank" rel="noopener" href="${escapeAttr(cozyItemUrl(it.id, "#listings"))}">Open on cozy.markets</a></td></tr>`).join("")
+      }</tbody></table>`
+    : `<p class="small muted">No market file imported.</p>`;
+}
+
+// ---------- Reference ----------
+function renderReference(data) {
+  const s = data.scroll_types_by_slot;
+  $("ref-scrolls").innerHTML = `<table class="plain"><thead><tr><th>Slot</th><th>Scroll types</th></tr></thead><tbody>${
+    Object.keys(s).filter((k) => !k.startsWith("_")).map((k) => `<tr><td>${escapeHtml(k)}</td><td>${s[k].map(escapeHtml).join(", ")}</td></tr>`).join("")
+  }</tbody></table><p class="small muted">Source: ${escapeHtml(s._source)}</p>`;
+}
+
+function escapeHtml(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function escapeAttr(s) { return escapeHtml(s); }
+
+// Recalculate on every input.
+document.querySelectorAll("input[type=number], #level").forEach((el) => el.addEventListener("input", () => {
+  renderScrolls(); renderDamage(); renderStars();
+  if (el.id === "g-mesos") { state.mesos = num("g-mesos"); save(state); }
+}));
+["s-clean", "s-10", "s-60", "s-100", "s-chaos", "s-slots", "s-resale", "s-budget", "b-listing", "b-open", "b-odds"]
+  .forEach((id) => $(id).addEventListener("input", renderScrolls));
+
+fetch("data/planner-data.json").then((r) => r.json()).then((data) => {
+  window.__plannerData = data;
+  renderReference(data);
+  renderEquip();
+}).catch(() => renderEquip());
+renderScrolls(); renderDamage(); renderBudgets(); renderStars(); renderMarket();

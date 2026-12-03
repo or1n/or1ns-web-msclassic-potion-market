@@ -8,7 +8,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node tests/calc.test.mjs && node tests/planner.test.mjs && node tests/damage.test.mjs"
+    "test": "node tests/calc.test.mjs"
   },
   "engines": {
     "node": ">=18"

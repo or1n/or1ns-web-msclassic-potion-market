@@ -22,8 +22,6 @@
 html[data-cursor] :is(.rank-row, .eye-btn, .gh-link, .seg__btn) { cursor: var(--cursor-hand); }
 
 #theme-icon { line-height: 1; }
-.view { display: none; }
-.view.is-active { display: block; }
 .filters-bar { margin-top: var(--space-3); }
 
 /* HP and MP segments keep their own colour */
@@ -152,9 +150,6 @@ td.is-good { font-weight: 900; color: var(--good) !important; background: var(--
 }
 
 /* cursor-size slider (shared bindCursorSize) */
-.cursor-size { display: inline-flex; align-items: center; gap: 6px; }
-.cursor-size input { width: 72px; }
-.cursor-size output { min-width: 3.2em; text-align: right; }
 
 /* compact event cell: one line of what and where, dates on the next; full details in the tooltip */
 .where-event { display: grid; gap: 2px; }

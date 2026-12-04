@@ -5,7 +5,8 @@ import { parseNumber, parseCsv, splitCsvLine } from "../js/csv.js";
 import { matchReferenceName, buildSnapshot, mergeForRanking, mergeAll, enrich, suspectReason } from "../js/model.js";
 import { moments, itemTrend, groupTrend } from "../js/trends.js";
 
-const ref = JSON.parse(await readFile(new URL("../data/items.json", import.meta.url), "utf8")).items;
+// The item list is game data: it lives in the shared data repo (msclassic/data), next to the apps.
+const ref = await readFile(new URL("../../../data/potion-market/items.json", import.meta.url), "utf8").then((t) => JSON.parse(t).items).catch(() => { console.log("skipped: msclassic/data is not checked out (git clone --recurse-submodules)"); process.exit(0); });
 const csv = await readFile(new URL("./fixture.csv", import.meta.url), "utf8");
 
 // CSV number parsing

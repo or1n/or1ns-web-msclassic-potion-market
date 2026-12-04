@@ -6,7 +6,7 @@ import { matchReferenceName, buildSnapshot, mergeForRanking, mergeAll, enrich, s
 import { moments, itemTrend, groupTrend } from "../js/trends.js";
 
 // The item list is game data: it lives in the shared data repo (msclassic/data), next to the apps.
-const ref = await readFile(new URL("../../../data/potion-market/items.json", import.meta.url), "utf8").then((t) => JSON.parse(t).items).catch(() => { console.log("skipped: msclassic/data is not checked out (git clone --recurse-submodules)"); process.exit(0); });
+const ref = await readFile(new URL("../../hub/data/potion-market/items.json", import.meta.url), "utf8").then((t) => JSON.parse(t).items).catch(() => { console.log("skipped: the wiki repo (apps/hub) is not checked out (git clone --recurse-submodules)"); process.exit(0); });
 const csv = await readFile(new URL("./fixture.csv", import.meta.url), "utf8");
 
 // CSV number parsing

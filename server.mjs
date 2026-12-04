@@ -12,7 +12,7 @@ const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const SHARED = resolve(ROOT, "..", "..", "..", "shared");
 import { createBuildToken } from "../../../shared/node/build-token.mjs";
 const buildToken = createBuildToken([ROOT, SHARED]);
-const DATA = resolve(ROOT, "..", "..", "data", "potion-market");
+const DATA = resolve(ROOT, "..", "hub", "data", "potion-market");
 const IMPORTS = join(DATA, "imports");
 const DB_FILE = join(DATA, "history.json");
 const PREFS_FILE = join(DATA, "prefs.json");

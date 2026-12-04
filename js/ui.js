@@ -1,3 +1,4 @@
+import { eyeButton } from "../../../../shared/js/bento.mjs";
 const fmt = (n, d = 2) => (n == null || Number.isNaN(n) ? "—" : n.toLocaleString("en-US", { maximumFractionDigits: d }));
 const fmtX = (n) => (n == null ? "—" : `${n.toFixed(2)}×`);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -14,10 +15,8 @@ export function ageText(iso, now = Date.now()) {
   return `${Math.round(hrs / 24)} d ago`;
 }
 
-const EYE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C5.6 5 2 12 2 12s3.6 7 10 7 10-7 10-7-3.6-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>`;
-const EYE_OFF = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.3 3.7 3.7 2.3l18 18-1.4 1.4-3.3-3.3A10.6 10.6 0 0 1 12 19C5.6 19 2 12 2 12a17.6 17.6 0 0 1 4.2-4.9L2.3 3.7zM12 5c6.4 0 10 7 10 7a17.4 17.4 0 0 1-2.9 3.9L15.9 12.7A4 4 0 0 0 11.3 8.1L8.9 5.6A10.3 10.3 0 0 1 12 5zm-3.8 4.6A4 4 0 0 0 14.4 15.8z"/></svg>`;
 
-const effectTag = (r) => `<span class="tag tag-${(r.type || "").toLowerCase()}">${r.type} +${fmt(r.value, 0)}</span>`;
+const effectTag = (r) => `<span class="badge badge--after badge--${(r.type || "").toLowerCase()}">${r.type} +${fmt(r.value, 0)}</span>`;
 
 /** Shops grouped by price: one line per price, towns listed once. */
 export function groupShops(soldBy = []) {
@@ -41,7 +40,7 @@ export function renderWhere(r) {
     const ended = e.end && new Date(`${e.end}T23:59:59Z`) < new Date();
     const full = [e.name, `${e.start} → ${e.end} (${e.end_time ?? ""})`, e.where].filter(Boolean).join(" · ");
     return `<div class="where-event" title="${esc(full)}">
-      <span><span class="tag tag-event">Event</span> <strong>${esc(e.short ?? e.name)}</strong></span>
+      <span><span class="badge badge--after badge--event">Event</span> <strong>${esc(e.short ?? e.name)}</strong></span>
       <span class="small">${esc(md(e.start))} – ${esc(md(e.end))}${ended ? " · ended" : ""}${e.source ? ` · <a href="${esc(e.source)}" target="_blank" rel="noopener">details</a>` : ""}</span>
     </div>`;
   }
@@ -51,7 +50,7 @@ export function renderWhere(r) {
     .map((g) => {
       const towns = [...g.towns].join(", ");
       const npcLinks = g.npcs.map((n) => `<a href="${esc(n.npc_url)}" target="_blank" rel="noopener">${esc(n.npc)}</a>`).join(", ");
-      const cit = [...g.citizenship].map((c) => `<span class="tag tag-cit">${esc(c)}</span>`).join(" ");
+      const cit = [...g.citizenship].map((c) => `<span class="badge badge--after badge--ratio">${esc(c)}</span>`).join(" ");
       return `<li>
         <span class="shop-price">${fmt(g.price, 0)} meso</span>
         <span class="shop-towns">${esc(towns)}</span>
@@ -65,7 +64,7 @@ export function renderWhere(r) {
 /** Drop cell: number of monsters that drop it (ms-classic "Dropped by" table). */
 export function renderDrops(r) {
   const d = r.drops || { count: 0, monsters: [] };
-  if (!d.count) return `<span class="tag tag-warn" title="${esc(d.note || "No monster drops listed on ms-classic")}">0 mobs</span>`;
+  if (!d.count) return `<span class="badge badge--after badge--warn" title="${esc(d.note || "No monster drops listed on ms-classic")}">0 mobs</span>`;
   const names = d.monsters.map((m) => `${m.name}${m.rate ? ` (${m.rate})` : ""}`).join("\n");
   return `<span class="drops-count" title="${esc(names)}">${d.count} mobs</span>`;
 }
@@ -108,8 +107,8 @@ export function renderItemsTable(el, rows, { filter = "all", action = "hide" } =
     .map((r) => {
       const missing = r.csv === "missing";
       const btn = action === "unhide"
-        ? `<button class="icon-btn eye-btn" type="button" data-unhide="${esc(r.id)}" aria-label="Unhide ${esc(r.name)}" title="Hidden. Click to show ${esc(r.name)} again">${EYE_OFF}</button>`
-        : `<button class="icon-btn eye-btn" type="button" data-hide="${esc(r.id)}" aria-label="Hide ${esc(r.name)}" title="Shown. Click to hide ${esc(r.name)}">${EYE}</button>`;
+        ? eyeButton({ hidden: true, label: r.name, attrs: `data-unhide="${esc(r.id)}"` })
+        : eyeButton({ hidden: false, label: r.name, attrs: `data-hide="${esc(r.id)}"` });
       return `
       <tr class="${missing ? "is-missing" : ""}">
         <td class="col-icon">${iconOf(r)}</td>
@@ -124,17 +123,17 @@ export function renderItemsTable(el, rows, { filter = "all", action = "hide" } =
         <td class="num col-ratio">${fmtX(r.npcVsMarket)}</td>
         <td class="num col-money">${r.npc_buy == null ? `<span class="dash">—</span>` : fmt(r.npc_buy, 0)}</td>
         <td class="num col-money">${missing ? `<span class="dash">No CSV</span>` : r.market?.suspect
-          ? `<s class="dash">${fmt(r.market.lowest_ask, 0)}</s><br><span class="tag tag-warn" title="${esc(r.market.suspect)}">Not counted</span>`
+          ? `<s class="dash">${fmt(r.market.lowest_ask, 0)}</s><br><span class="badge badge--after badge--warn" title="${esc(r.market.suspect)}">Not counted</span>`
           : fmt(r.market?.lowest_ask, 0)}</td>
         <td class="num col-money">${missing ? `<span class="dash">—</span>` : fmt(r.market?.sales, 0)}</td>
         <td class="col-where">${renderWhere(r)}</td>
-        <td class="col-match">${missing ? `<span class="tag tag-missing">No CSV</span>` : `<span class="tag tag-good">Matched</span>`}</td>
+        <td class="col-match">${missing ? `<span class="badge badge--after badge--muted">No CSV</span>` : `<span class="badge badge--after badge--good">Matched</span>`}</td>
         <td class="col-action">${btn}</td>
       </tr>`;
     })
     .join("");
   el.innerHTML = shown.length
-    ? `<table><thead>${head}</thead><tbody>${body}</tbody></table>`
+    ? `<table class="sort-table sort-table--sticky"><thead>${head}</thead><tbody>${body}</tbody></table>`
     : `<p class="empty">No items match these filters.</p>`;
 }
 
@@ -164,10 +163,10 @@ export function renderRanking(el, rows, rank, selectedId) {
   }
   el.innerHTML = rows
     .map((r) => `
-      <button class="rank-row${r.id === selectedId ? " is-selected" : ""}${rank === "HP" ? (r.mktGood ? " is-good" : "") : (r.mktGood ? " is-good" : "")}" data-id="${esc(r.id)}" type="button">
+      <button class="rank-item${r.id === selectedId ? " is-selected" : ""}${rank === "HP" ? (r.mktGood ? " is-good" : "") : (r.mktGood ? " is-good" : "")}" data-id="${esc(r.id)}" type="button">
         ${iconOf(r)}
         <div class="rank-main">
-          <div class="rank-name">${esc(r.name)} ${effectTag(r)}${r.lowVolume ? `<span class="tag tag-warn">low volume</span>` : ""}</div>
+          <div class="rank-name">${esc(r.name)} ${effectTag(r)}${r.lowVolume ? `<span class="badge badge--after badge--warn">low volume</span>` : ""}</div>
           <div class="rank-desc">${esc(r.description ?? "")}</div>
           <div class="rank-meta">${fmt(r.market?.lowest_ask, 0)} meso typical · ${fmt(r.market?.sales, 0)} sales${r.npc_buy != null ? ` · NPC ${fmt(r.npc_buy, 0)} (${fmtX(r.npcRatio)} of baseline)` : ""}</div>
         </div>
@@ -184,15 +183,15 @@ export function renderHistoryOptions(el, groups, items, selected) {
     + ["HP", "MP"].map((t) => byType(t).length ? `<optgroup label="${t} items">${byType(t).map((r) => opt(r.name, r.name)).join("")}</optgroup>` : "").join("");
 }
 
-const pct = (x) => (x == null ? `<span class="dash">—</span>` : `<span class="${x < 0 ? "chg-down" : x > 0 ? "chg-up" : ""}">${x > 0 ? "+" : ""}${(x * 100).toFixed(1)}%</span>`);
+const pct = (x) => (x == null ? `<span class="dash">—</span>` : `<span class="${x < 0 ? "delta is-good" : x > 0 ? "delta is-bad" : ""}">${x > 0 ? "+" : ""}${(x * 100).toFixed(1)}%</span>`);
 
 /** Group history: every item's meso per point, first and latest import, and the change. Cheapest first. */
 export function renderTrendTable(el, rows) {
   if (!rows.length) { el.innerHTML = ""; return; }
-  el.innerHTML = `<table class="trend-table"><thead><tr>
+  el.innerHTML = `<table class="sort-table trend-table"><thead><tr>
       <th>Item</th><th class="num">First</th><th class="num">Latest</th><th class="num">Change</th><th class="num">Vs baseline</th><th class="num">Imports</th>
     </tr></thead><tbody>${rows.map((r) => `<tr>
-      <td><span class="tag tag-${r.ref.effect.type.toLowerCase()}">${r.ref.effect.type}</span> ${esc(r.ref.name)}</td>
+      <td><span class="badge badge--after badge--${r.ref.effect.type.toLowerCase()}">${r.ref.effect.type}</span> ${esc(r.ref.name)}</td>
       <td class="num">${fmt(r.first)}</td>
       <td class="num strong">${fmt(r.last)}</td>
       <td class="num" title="Cheaper is green">${pct(r.change)}</td>
@@ -205,11 +204,11 @@ export function renderTrendTable(el, rows) {
 /** One item: every import with its price, meso per point, sales and source; prices that do not count are struck out. */
 export function renderItemPoints(el, ref, pts) {
   if (!pts.length) { el.innerHTML = ""; return; }
-  el.innerHTML = `<table class="trend-table"><thead><tr>
+  el.innerHTML = `<table class="sort-table trend-table"><thead><tr>
       <th>Import</th><th class="num">Price</th><th class="num">Meso per ${esc(ref.effect.type)}</th><th class="num">Sales</th><th>Source</th>
     </tr></thead><tbody>${[...pts].reverse().map((p) => `<tr>
       <td>${esc(new Date(p.t).toLocaleString())}</td>
-      <td class="num">${p.suspect ? `<s class="dash">${fmt(p.typical, 0)}</s> <span class="tag tag-warn" title="${esc(p.suspect)}">Not counted</span>` : fmt(p.typical, 0)}</td>
+      <td class="num">${p.suspect ? `<s class="dash">${fmt(p.typical, 0)}</s> <span class="badge badge--after badge--warn" title="${esc(p.suspect)}">Not counted</span>` : fmt(p.typical, 0)}</td>
       <td class="num">${p.perPt == null ? `<span class="dash">—</span>` : fmt(p.perPt)}</td>
       <td class="num">${fmt(p.sales, 0)}</td>
       <td>${esc(p.source)}</td>

@@ -5,21 +5,11 @@
   /* Wide enough for the whole items table on a full-HD screen. */
   --frame-max: 1560px;
 }
-:root[data-theme="dark"] {
-  /* base colours: /shared/design/themes/maplestory.css; only meaning colours here */
-  --hp: #ff6f6f; --mp: #5fb8ff; --good: #7ddf8a; --warn: #f0c24a;
-  --event: #c79bff; --shop: #7fd6a0; --ratio: #f5a95b; --money: #d6dbe3;
-  --good-bg: rgba(125, 223, 138, 0.16);
-}
-:root[data-theme="light"] {
-  --hp: #c42b2b; --mp: #1d64b5; --good: #1f7a36; --warn: #8a6410;
-  --event: #7a3fb3; --shop: #1f7a4a; --ratio: #a35a12; --money: #33383f;
-  --good-bg: rgba(31, 122, 54, 0.14);
-}
+/* colours: all from /shared/design (themes/maplestory.css, light and dark), including --hp and --mp */
 
 /* MapleStory cursor: shared (components.css, js/cursor.mjs), switched on by data-cursor="maplestory" in index.html.
    This app's own hand targets: */
-html[data-cursor] :is(.rank-row, .eye-btn, .gh-link, .seg__btn) { cursor: var(--cursor-hand); }
+html[data-cursor] :is(.rank-item, .eye-btn, .gh-link, .seg__btn) { cursor: var(--cursor-hand); }
 
 #theme-icon { line-height: 1; }
 .filters-bar { margin-top: var(--space-3); }
@@ -27,7 +17,6 @@ html[data-cursor] :is(.rank-row, .eye-btn, .gh-link, .seg__btn) { cursor: var(--
 /* HP and MP segments keep their own colour */
 .seg__btn.seg-hp:is(.is-active, [aria-pressed="true"]) { background: var(--hp); color: #fff; }
 .seg__btn.seg-mp:is(.is-active, [aria-pressed="true"]) { background: var(--mp); color: #fff; }
-.rank-head { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 12px 0; }
 
 /* Best cards */
 .cards { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); margin: var(--space-3) 0; }
@@ -42,63 +31,18 @@ html[data-cursor] :is(.rank-row, .eye-btn, .gh-link, .seg__btn) { cursor: var(--
 .best.is-hp .big, .best.is-mp .big { color: var(--accent); }
 
 /* Ranking rows */
-.rank-list { display: grid; gap: 6px; }
-.rank-row {
-  display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center;
-  background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--gold);
-  padding: 10px 12px; text-align: left; color: inherit; font: inherit; width: 100%;
-  transition: border-color var(--dur-hover) var(--ease), background-color var(--dur-hover) var(--ease);
-}
-.rank-row:hover, .rank-row.is-selected { border-color: var(--gold); }
-.rank-row:active { background: var(--panel-2); }
-.rank-row .pixel-icon { --icon-box: 48px; }
-.rank-main { display: grid; gap: 2px; min-width: 0; }
-.rank-name { font-weight: 700; }
-.rank-desc, .rank-meta { color: var(--muted); font-size: 0.84rem; }
-.rank-val { text-align: right; font-variant-numeric: tabular-nums; }
-.rank-val .big { font-size: 1.15rem; font-weight: 800; }
-.rank-row.is-good { background: var(--good-bg); }
-.rank-row.is-good .rank-val .big { color: var(--good); font-weight: 900; }
 
 /* Tags (item types) */
-.tag {
-  display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 1px 6px;
-  border: 1px solid currentColor; letter-spacing: 0.02em; margin-left: 6px; vertical-align: middle; white-space: nowrap;
-}
-.tag-hp { color: var(--hp); }
-.tag-mp { color: var(--mp); }
-.tag-event { color: var(--event); }
-.tag-cit { color: var(--ratio); }
-.tag-warn { color: var(--warn); }
-.tag-good { color: var(--good); }
-.tag-missing { color: var(--muted); }
 
 /* Items table: every column gets the room its content needs; the table scrolls sideways inside its frame
    when the window is narrower than all columns together (the first two columns stay in view). */
-.table-wrap { background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); overflow-x: auto; }
-.table-wrap table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: auto; font-size: 0.8rem; }
-.table-wrap th, .table-wrap td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; background: var(--panel); }
-.table-wrap th {
-  background: var(--panel-2); color: var(--muted); font-weight: 800; position: sticky; top: 0; z-index: 2;
-  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.03em; vertical-align: bottom; white-space: normal;
-}
-.table-wrap tbody tr:hover > td { background: color-mix(in srgb, var(--panel), var(--fg) 4%); }
-.table-wrap .num { text-align: right; font-variant-numeric: tabular-nums; }
-.table-wrap td.num { white-space: nowrap; }
-.table-wrap :is(th, td).col-icon { width: 52px; min-width: 52px; position: sticky; left: 0; z-index: 1; }
-.table-wrap :is(th, td).col-name { min-width: 130px; position: sticky; left: 52px; z-index: 1; box-shadow: 1px 0 0 var(--border); }
-.table-wrap th:is(.col-icon, .col-name) { z-index: 3; }
 .table-wrap td.col-desc { min-width: 150px; max-width: 190px; }
 .table-wrap td.col-effect, .table-wrap td.col-drops, .table-wrap td.col-match { white-space: nowrap; }
 .table-wrap :is(th, td).num { min-width: 56px; }
 .table-wrap th.num { max-width: 90px; }
 .table-wrap td.col-where { min-width: 180px; }
-.table-wrap :is(th, td).col-action { width: 56px; text-align: center; position: sticky; right: 0; z-index: 1; box-shadow: -1px 0 0 var(--border); }   /* Hide stays in view when the table scrolls */
-.table-wrap th.col-action { z-index: 3; }
-.table-wrap .tag { margin-left: 0; }
 td .pixel-icon { display: block; }
 .desc { color: var(--muted); font-size: 0.78rem; }
-tr.is-missing td { color: color-mix(in srgb, var(--fg), var(--panel) 30%); }   /* dimmed by colour, not opacity: pinned cells must stay solid */
 .dash { color: var(--muted); }
 .drops-count { font-weight: 700; color: var(--money); }
 .verified { font-size: 0.7rem; color: var(--muted); font-style: italic; white-space: nowrap; }
@@ -111,13 +55,8 @@ th.col-ratio { color: var(--ratio); }
 th.col-where { color: var(--shop); }
 th.col-price { color: var(--fg); }
 .col-money { color: var(--money); }
-td.is-good { font-weight: 900; color: var(--good) !important; background: var(--good-bg) !important; }
 
 /* Hide / show: an eye (shown) or a crossed-out eye (hidden); the colour on hover says what a click does. */
-.eye-btn { width: 34px; height: 34px; }
-.eye-btn svg { width: 20px; height: 20px; fill: currentColor; }
-.eye-btn[data-hide]:hover { color: var(--hp); border-color: var(--hp); }
-.eye-btn[data-unhide]:hover { color: var(--good); border-color: var(--good); }
 
 /* Shops and events */
 .shops { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
@@ -139,8 +78,6 @@ td.is-good { font-weight: 900; color: var(--good) !important; background: var(--
 .history-table { margin-top: var(--space-3); box-shadow: none; }
 .history-table:empty { display: none; }
 .trend-table td { white-space: nowrap; }
-.chg-down { color: var(--good); font-weight: 800; }
-.chg-up { color: var(--hp); font-weight: 800; }
 
 @media (max-width: 760px) {
   .topbar { grid-template-columns: 1fr; }

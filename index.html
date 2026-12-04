@@ -5,11 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="MapleStory Classic potion and food price checker: meso cost per HP and MP, from imported market snapshots.">
 <title>MSClassic Potion Market</title>
-<link rel="stylesheet" href="/shared/design/tokens.css">
-<link rel="stylesheet" href="/shared/design/layout.css?v=2">
-<link rel="stylesheet" href="/shared/design/components.css?v=15">
-<link rel="stylesheet" href="/shared/design/themes/maplestory.css?v=1">
-<link rel="stylesheet" href="/shared/design/shell.css?v=5">
+<link rel="stylesheet" href="/shared/design/ui.css?v=1">
 <link rel="stylesheet" href="css/styles.css?v=25">
 </head>
 <body>
@@ -57,7 +53,7 @@
   <main>
     <section id="view-ranking" class="view is-active" aria-label="Best value">
       <div class="cards" id="best-cards"></div>
-      <div id="ranking" class="rank-list" aria-live="polite"></div>
+      <div id="ranking" class="rank-list rank-list--row" aria-live="polite"></div>
     </section>
 
     <section id="view-items" class="view" aria-label="All items">

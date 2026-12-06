@@ -4,6 +4,7 @@
 //
 // Run:   node server.mjs      then open http://localhost:8765
 import { createServer } from "node:http";
+import { shield } from "../../../shared/node/guard.mjs";
 import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { join, extname, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -130,6 +131,7 @@ async function handleStatic(req, res, url) {
 }
 
 const server = createServer(async (req, res) => {
+  if (shield(req, res)) return;   // privacy headers, robots.txt, no scrapers, human-pace limit for anyone but this PC
   try {
     const url = new URL(req.url, `http://localhost:${PORT}`);
     if (url.pathname === "/__build") return send(res, 200, { token: await buildToken() });

@@ -11,6 +11,8 @@ import { initFeedback, toast, withBusy, flash } from "/shared/js/feedback.mjs";
 import { ask } from "/shared/js/dialog.mjs";
 import { initMapleCursor, bindCursorSize } from "./cursor.js";
 import { initShell } from "/shared/js/shell.mjs";
+import { addMathPanel } from "/shared/js/math-logic.mjs";
+import { potionsMath } from "http://127.0.0.1:8770/formulas/math/potions.mjs";
 import { mountSourceBar } from "/shared/js/source-bar.mjs";
 import { hubPriceList, hubUrl } from "/shared/js/hub.mjs";
 
@@ -167,6 +169,7 @@ function startShell(meta) {
   const own = [{ name: "cozy.markets", url: "https://cozy.markets/items?cat=Use", used: "usual prices, read by the Chrome extension into the hub", ageFrom: "cozy" }];
   const fromData = (meta?.sources || []).filter((s) => !/cozy/i.test(s.name)).map((s) => ({ name: s.name, url: s.url, used: s.used_for }));
   initShell({ appId: "potions", theme: false, cursor: false, footer: { sources: [...own, ...fromData], about: "Meso per HP and MP for potions and food, from market prices. Prices are read from cozy.markets by the Chrome extension, or imported from CSV." } });
+  setTimeout(() => addMathPanel({ render: potionsMath }), 600);
 }
 
 // ---- prices from the hub: the newest cozy.markets list for the Use category becomes a snapshot ----

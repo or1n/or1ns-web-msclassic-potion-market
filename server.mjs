@@ -3,7 +3,7 @@ import { makeSend, localOrigin, readBody as readBodyShared, writeRefusal } from 
 // Serves the app and keeps data in data/: imported snapshots (history.json), raw CSV copies (imports/),
 // and your hide/unhide choices (prefs.json). No dependencies: Node's built-in modules only.
 //
-// Run:   node server.mjs      then open http://localhost:8765
+// Served by the MSClassic hub only: http://localhost:8770/potions/
 import { createServer } from "node:http";
 import { shield } from "../../../shared/node/guard.mjs";
 import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
@@ -18,7 +18,7 @@ const DATA = resolve(ROOT, "..", "hub", "data", "potion-market");
 const IMPORTS = join(DATA, "imports");
 const DB_FILE = join(DATA, "history.json");
 const PREFS_FILE = join(DATA, "prefs.json");
-const PORT = Number(process.env.PORT) || 8765;
+const PORT = Number(process.env.PORT) || 8770;
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -136,5 +136,6 @@ export const handler = async (req, res) => {
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  createServer(handler).listen(PORT, "127.0.0.1", () => console.log(`MSClassic Potion Market (alone, for testing): http://127.0.0.1:${PORT}`));
+  console.log("Potion Market runs inside the MSClassic hub: start apps/hub/Start MSClassic Hub.cmd, then open http://localhost:8770/potions/");
+  process.exit(1);
 }

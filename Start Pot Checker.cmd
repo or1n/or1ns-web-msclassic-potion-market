@@ -1,6 +1,5 @@
 @echo off
-title MSClassic Pot Checker and Thief Planner
-cd /d "%~dp0"
-if /i not "%~1"=="/noopen" start "" http://localhost:8765/planner.html
-node server.mjs
-pause
+title MSClassic Potion Market
+rem The app lives in the MSClassic hub (port 8770): open its page, then start the hub.
+if /i not "%~1"=="/noopen" start "" http://localhost:8770/sin-funding/planner.html
+call "%~dp0..\hub\Start MSClassic Hub.cmd" /noopen

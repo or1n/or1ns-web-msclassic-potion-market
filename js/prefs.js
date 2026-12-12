@@ -14,7 +14,7 @@ function readLocal() {
 
 export async function initPrefs() {
   try {
-    const res = await fetch("/api/prefs", { cache: "no-store" });
+    const res = await fetch("api/prefs", { cache: "no-store" });
     if (res.ok) {
       prefs = await res.json();
       mode = "server";
@@ -30,7 +30,7 @@ export function prefsMode() { return mode; }
 
 async function save() {
   if (mode === "server") {
-    await fetch("/api/prefs", {
+    await fetch("api/prefs", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(prefs),

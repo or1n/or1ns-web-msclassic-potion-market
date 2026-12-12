@@ -8,7 +8,7 @@ import { createServer } from "node:http";
 import { shield } from "../../../shared/node/guard.mjs";
 import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { join, extname, normalize, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const SHARED = resolve(ROOT, "..", "..", "..", "shared");
@@ -116,7 +116,8 @@ async function handleStatic(req, res, url) {
   }
 }
 
-const server = createServer(async (req, res) => {
+// mounted by the hub under /potions/ (one server for every MSClassic app); `node server.mjs` alone still works for testing
+export const handler = async (req, res) => {
   if (shield(req, res)) return;   // privacy headers, robots.txt, no scrapers, human-pace limit for anyone but this PC
   const refused = writeRefusal(req);
   if (refused) return send(res, 403, { error: refused });
@@ -129,12 +130,11 @@ const server = createServer(async (req, res) => {
     if (url.pathname.startsWith("/shared/")) { const rel = decodeURIComponent(url.pathname.slice(8)); const f = normalize(join(SHARED, rel)); if (!f.startsWith(SHARED + sep)) return send(res, 403, "Forbidden", "text/plain"); return send(res, 200, await readFile(f), TYPES[extname(f).toLowerCase()] || "application/octet-stream"); }
     return await handleStatic(req, res, url);
   } catch (err) {
-    console.error(err);
+    req.suite?.log.error(`potions ${req.method} ${req.url} failed`, { err }); if (!req.suite) console.error(err);
     send(res, 500, { error: err.message });
   }
-});
+};
 
-server.listen(PORT, () => {
-  console.log(`MSClassic Potion Market: http://localhost:${PORT}`);
-  console.log(`Data folder: ${DATA}`);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  createServer(handler).listen(PORT, "127.0.0.1", () => console.log(`MSClassic Potion Market (alone, for testing): http://127.0.0.1:${PORT}`));
+}

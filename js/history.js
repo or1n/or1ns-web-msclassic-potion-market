@@ -20,7 +20,7 @@ function writeLocal(list) {
 /** Loads saved snapshots once at startup. Call and await before rendering. */
 export async function initHistory() {
   try {
-    const res = await fetch("/api/history", { cache: "no-store" });
+    const res = await fetch("api/history", { cache: "no-store" });
     if (res.ok) {
       const db = await res.json();
       cache = Array.isArray(db.snapshots) ? db.snapshots : [];
@@ -45,7 +45,7 @@ export async function addSnapshot(snapshot, csvText = "") {
   cache.push(snapshot);
   cache = cache.slice(-MAX);
   if (mode === "server") {
-    const res = await fetch("/api/import", {
+    const res = await fetch("api/import", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ snapshot, csv: csvText }),
@@ -89,7 +89,7 @@ export function priceHistory(name) {
 export async function clearHistory() {
   cache = [];
   if (mode === "server") {
-    await fetch("/api/clear", { method: "POST" });
+    await fetch("api/clear", { method: "POST" });
   } else {
     writeLocal([]);
   }

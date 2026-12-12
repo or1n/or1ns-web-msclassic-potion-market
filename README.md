@@ -21,7 +21,7 @@ Part of [or1n's web hub](https://github.com/or1n/or1ns-web-hub) · repo `or1ns-w
 
 ## Run
 
-`npm start` (or `Start Pot Checker.cmd`), then open http://127.0.0.1:8765/
+Served by the MSClassic hub: `Start Pot Checker.cmd` (starts the hub), then open http://127.0.0.1:8770/potions/
 
 ## Built with
 

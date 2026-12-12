@@ -1,3 +1,4 @@
+import { makeSend, localOrigin, readBody as readBodyShared, writeRefusal } from "../../../shared/node/http.mjs";
 // Local server for MSClassic Pot Checker.
 // Serves the app and keeps data in data/: imported snapshots (history.json), raw CSV copies (imports/),
 // and your hide/unhide choices (prefs.json). No dependencies: Node's built-in modules only.
@@ -57,24 +58,9 @@ async function readPrefs() {
   return { hidden: ids(p.hidden), unhidden: ids(p.unhidden) };
 }
 
-function send(res, status, body, type = "application/json; charset=utf-8") {
-  res.writeHead(status, { "Content-Type": type, "Cache-Control": "no-store" });
-  res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
-}
-
-function readBody(req, limit = 5 * 1024 * 1024) {
-  return new Promise((resolveBody, reject) => {
-    let size = 0;
-    const chunks = [];
-    req.on("data", (c) => {
-      size += c.length;
-      if (size > limit) { reject(new Error("Body too large")); req.destroy(); return; }
-      chunks.push(c);
-    });
-    req.on("end", () => resolveBody(Buffer.concat(chunks).toString("utf8")));
-    req.on("error", reject);
-  });
-}
+const sendTo = makeSend({ allowOrigin: localOrigin });
+const send = (res, status, body, type) => sendTo({ headers: {} }, res, status, body, type);
+const readBody = (req, limit = 5 * 1024 * 1024) => readBodyShared(req, limit);
 
 async function handleApi(req, res, url) {
   if (req.method === "GET" && url.pathname === "/api/history") {
@@ -132,6 +118,8 @@ async function handleStatic(req, res, url) {
 
 const server = createServer(async (req, res) => {
   if (shield(req, res)) return;   // privacy headers, robots.txt, no scrapers, human-pace limit for anyone but this PC
+  const refused = writeRefusal(req);
+  if (refused) return send(res, 403, { error: refused });
   try {
     const url = new URL(req.url, `http://localhost:${PORT}`);
     if (url.pathname === "/__build") return send(res, 200, { token: await buildToken() });

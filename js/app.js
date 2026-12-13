@@ -1,4 +1,4 @@
-import { loadItems } from "./data.js";
+import { loadItems, withGameEffects } from "./data.js";
 import { mergeAll, enrich, buildSnapshot, BASELINE, GOOD_BELOW } from "./model.js";
 import { addSnapshot, currentPrices, exportJson, clearHistory, listSnapshots, initHistory, storageMode } from "./history.js";
 import { initPrefs, isHidden, hideItem, unhideItem, prefsMode } from "./prefs.js";
@@ -13,7 +13,10 @@ import { initMapleCursor, bindCursorSize } from "./cursor.js";
 import { initShell } from "/shared/js/shell.mjs";
 import { addMathPanel } from "/shared/js/math-logic.mjs";
 import { mountSourceBar } from "/shared/js/source-bar.mjs";
-import { hubPriceList, hubUrl } from "/shared/js/hub.mjs";
+import { hubPriceList, hubUrl, hubGameItems, GAME_SOURCE } from "/shared/js/hub.mjs";
+// HP and MP values from the game client (potions 200xxxx, food and drinks 202xxxx); empty when the hub is off
+let GAME = null;
+const gameItems = async () => { if (!GAME) { try { GAME = [...(await hubGameItems({ prefix: 200 })), ...(await hubGameItems({ prefix: 202 }))]; } catch { GAME = []; } } return GAME; };
 
 initMapleCursor();
 bindCursorSize(document.getElementById("cursor-size"), document.getElementById("cursor-size-out"));
@@ -149,7 +152,7 @@ async function init() {
   buildFilters();
   try {
     const data = await loadItems();
-    state.reference = data.items.map((i) => ({ ...i, source: i.source_url }));
+    state.reference = withGameEffects(data.items, await gameItems()).map((i) => ({ ...i, source: i.source_url }));
     startShell(data.meta);
   } catch (err) {
     $("lastimport-text").textContent = err.message;
@@ -167,7 +170,7 @@ function startShell(meta) {
   shellStarted = true;
   const own = [{ name: "cozy.markets", url: "https://cozy.markets/items?cat=Use", used: "usual prices, read by the Chrome extension into the hub", ageFrom: "cozy" }];
   const fromData = (meta?.sources || []).filter((s) => !/cozy/i.test(s.name)).map((s) => ({ name: s.name, url: s.url, used: s.used_for }));
-  initShell({ appId: "potions", theme: false, cursor: false, footer: { sources: [...own, ...fromData], about: "Meso per HP and MP for potions and food, from market prices. Prices are read from cozy.markets by the Chrome extension, or imported from CSV." } });
+  initShell({ appId: "potions", theme: false, cursor: false, footer: { sources: [...own, ...fromData, { ...GAME_SOURCE, used: "HP and MP each potion restores. " + GAME_SOURCE.used }], about: "Meso per HP and MP for potions and food, from market prices. Prices are read from cozy.markets by the Chrome extension, or imported from CSV." } });
   // the Math and logic text comes from the hub; if the hub is off the app still works without it
   setTimeout(() => import("/formulas/math/potions.mjs").then((m) => addMathPanel({ render: m.potionsMath })).catch(() => {}), 600);
 }
@@ -293,7 +296,7 @@ const REFRESH_MS = 60000;
 setInterval(async () => {
   try {
     const data = await loadItems();
-    state.reference = data.items.map((i) => ({ ...i, source: i.source_url }));
+    state.reference = withGameEffects(data.items, await gameItems()).map((i) => ({ ...i, source: i.source_url }));
     refresh();
   } catch { /* keep showing the last good data */ }
 }, REFRESH_MS);

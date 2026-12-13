@@ -1,4 +1,4 @@
-import { makeSend, localOrigin, readBody as readBodyShared, writeRefusal } from "../../../shared/node/http.mjs";
+import { makeSend, servable, localOrigin, readBody as readBodyShared, writeRefusal } from "../../../shared/node/http.mjs";
 // Local server for MSClassic Pot Checker.
 // Serves the app and keeps data in data/: imported snapshots (history.json), raw CSV copies (imports/),
 // and your hide/unhide choices (prefs.json). No dependencies: Node's built-in modules only.
@@ -106,6 +106,7 @@ async function handleStatic(req, res, url) {
   if (p.endsWith("/")) p += "index.html";
   const file = normalize(join(ROOT, p));
   if (file !== ROOT && !file.startsWith(ROOT + sep)) return send(res, 403, "Forbidden", "text/plain");
+  if (!servable(p)) return send(res, 404, "Not found", "text/plain");
   try {
     const s = await stat(file);
     if (!s.isFile()) return send(res, 404, "Not found", "text/plain");

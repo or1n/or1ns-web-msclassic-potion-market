@@ -1,4 +1,4 @@
-import { makeSend, servable, localOrigin, readBody as readBodyShared, writeRefusal } from "../../../shared/node/http.mjs";
+import { makeSend, serveFile, localOrigin, readBody as readBodyShared, writeRefusal } from "../../../shared/node/http.mjs";
 // Local server for MSClassic Pot Checker.
 // Serves the app and keeps data in data/: imported snapshots (history.json), raw CSV copies (imports/),
 // and your hide/unhide choices (prefs.json). No dependencies: Node's built-in modules only.
@@ -18,20 +18,6 @@ const DATA = resolve(ROOT, "..", "hub", "data", "potion-market");
 const IMPORTS = join(DATA, "imports");
 const DB_FILE = join(DATA, "history.json");
 const PREFS_FILE = join(DATA, "prefs.json");
-const PORT = Number(process.env.PORT) || 8770;
-
-const TYPES = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".mjs": "text/javascript; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".svg": "image/svg+xml",
-  ".csv": "text/csv; charset=utf-8",
-  ".ico": "image/x-icon",
-};
 
 const ids = (arr) => (Array.isArray(arr) ? arr.filter((x) => typeof x === "string").slice(0, 1000) : []);
 
@@ -104,17 +90,8 @@ async function handleApi(req, res, url) {
 async function handleStatic(req, res, url) {
   let p = decodeURIComponent(url.pathname);
   if (p.endsWith("/")) p += "index.html";
-  const file = normalize(join(ROOT, p));
-  if (file !== ROOT && !file.startsWith(ROOT + sep)) return send(res, 403, "Forbidden", "text/plain");
-  if (!servable(p)) return send(res, 404, "Not found", "text/plain");
-  try {
-    const s = await stat(file);
-    if (!s.isFile()) return send(res, 404, "Not found", "text/plain");
-    const buf = await readFile(file);
-    return send(res, 200, buf, TYPES[extname(file).toLowerCase()] || "application/octet-stream");
-  } catch {
-    return send(res, 404, "Not found", "text/plain");
-  }
+  // the same shared file server every app uses (path check, A7 allow-list, types)
+  try { return await serveFile(res, ROOT, p); } catch { return send(res, 404, "Not found", "text/plain"); }
 }
 
 // mounted by the hub under /potions/ (one server for every MSClassic app); `node server.mjs` alone still works for testing
@@ -123,16 +100,17 @@ export const handler = async (req, res) => {
   const refused = writeRefusal(req);
   if (refused) return send(res, 403, { error: refused });
   try {
-    const url = new URL(req.url, `http://localhost:${PORT}`);
+    const url = new URL(req.url, "http://x");
     if (url.pathname === "/__build") return send(res, 200, { token: await buildToken() });
     if (url.pathname === "/__pid") return send(res, 200, { pid: process.pid, name: "potions" });
     if (url.pathname.startsWith("/api/")) return await handleApi(req, res, url);
-    if (url.pathname.startsWith("/data/")) { const f = normalize(join(DATA, decodeURIComponent(url.pathname.slice(6)))); if (!f.startsWith(DATA + sep)) return send(res, 403, "Forbidden", "text/plain"); return send(res, 200, await readFile(f), TYPES[extname(f).toLowerCase()] || "application/octet-stream"); }
-    if (url.pathname.startsWith("/shared/")) { const rel = decodeURIComponent(url.pathname.slice(8)); const f = normalize(join(SHARED, rel)); if (!f.startsWith(SHARED + sep)) return send(res, 403, "Forbidden", "text/plain"); return send(res, 200, await readFile(f), TYPES[extname(f).toLowerCase()] || "application/octet-stream"); }
+    for (const [prefix, base] of [["/data/", DATA], ["/shared/", SHARED]]) {
+      if (url.pathname.startsWith(prefix)) { try { return await serveFile(res, base, decodeURIComponent(url.pathname.slice(prefix.length))); } catch { return send(res, 404, "Not found", "text/plain"); } }
+    }
     return await handleStatic(req, res, url);
   } catch (err) {
     req.suite?.log.error(`potions ${req.method} ${req.url} failed`, { err }); if (!req.suite) console.error(err);
-    send(res, 500, { error: err.message });
+    send(res, 500, { error: "Something went wrong on the server; it is in the log." });
   }
 };
 

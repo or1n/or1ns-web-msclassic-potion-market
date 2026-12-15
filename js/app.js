@@ -21,6 +21,7 @@ const gameItems = async () => { if (!GAME) { try { GAME = [...(await hubGameItem
 initMapleCursor();
 bindCursorSize(document.getElementById("cursor-size"), document.getElementById("cursor-size-out"));
 
+/** @param {string} id @returns {any} */
 const $ = (id) => document.getElementById(id);
 const state = {
   reference: [],
@@ -131,7 +132,7 @@ function refresh() {
   // All items (filtered by HP/MP/Both and the range filters)
   renderItemsTable($("items-table"), visible.filter(passes), { filter: state.tableFilter, action: "hide" });
   document.querySelectorAll(".tf-btn").forEach((b) => {
-    const on = b.dataset.filter === state.tableFilter;
+    const on = /** @type {any} */ (b).dataset.filter === state.tableFilter;
     b.classList.toggle("is-active", on);
     b.setAttribute("aria-pressed", String(on));
   });
@@ -216,7 +217,7 @@ function mountSource() {
 // ---- events ------------------------------------------------------------
 $("csv").addEventListener("change", async (e) => {
   // One or more files (for example cozy.markets' potions and food exports together); each becomes a snapshot.
-  const files = [...(e.target.files || [])];
+  const files = [...(/** @type {any} */ (e.target).files || [])];
   if (!files.length) return;
   const label = document.querySelector('label[for="csv"]');
   label.setAttribute("aria-busy", "true");
@@ -240,18 +241,18 @@ $("csv").addEventListener("change", async (e) => {
   } else {
     $("status").textContent = "Nothing was imported.";
   }
-  e.target.value = "";
+  /** @type {any} */ (e.target).value = "";
   refresh();
 });
 
 
 document.querySelectorAll(".tf-btn").forEach((b) => b.addEventListener("click", () => {
-  state.tableFilter = b.dataset.filter;
+  state.tableFilter = /** @type {any} */ (b).dataset.filter;
   refresh();
 }));
 
 $("ranking").addEventListener("click", (e) => {
-  const row = e.target.closest(".rank-row");
+  const row = /** @type {any} */ (e.target).closest(".rank-row");
   if (!row) return;
   state.selectedId = row.dataset.id;
   refresh();
@@ -259,13 +260,13 @@ $("ranking").addEventListener("click", (e) => {
 
 // Hide / unhide buttons (event delegation on both tables)
 document.addEventListener("click", async (e) => {
-  const hideBtn = e.target.closest("[data-hide]");
-  const unhideBtn = e.target.closest("[data-unhide]");
+  const hideBtn = /** @type {any} */ (e.target).closest("[data-hide]");
+  const unhideBtn = /** @type {any} */ (e.target).closest("[data-unhide]");
   if (hideBtn) { await hideItem(hideBtn.dataset.hide); refresh(); }
   if (unhideBtn) { await unhideItem(unhideBtn.dataset.unhide); refresh(); }
 });
 
-$("history-item").addEventListener("change", (e) => { state.historyItem = e.target.value; refresh(); });
+$("history-item").addEventListener("change", (e) => { state.historyItem = /** @type {any} */ (e.target).value; refresh(); });
 
 $("export").addEventListener("click", () => {
   const blob = new Blob([exportJson()], { type: "application/json" });

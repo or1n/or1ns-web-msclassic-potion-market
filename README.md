@@ -1,5 +1,8 @@
 # MSClassic Potion Market (or1ns-web-msclassic-potion-market)
 
+> **ARCHIVED, DISCONTINUED (December 2026).** This was a small test project I built for my own coding and learning. I no longer use it and it is not developed or
+> maintained any more. It is no longer part of the MSClassic suite: the hub does not serve it. The code stays here, read only, as a record of what I tried and learned.
+
 <!-- shared:begin -->
 > **How this is made.** I'm a software developer (or1n). I build and learn in the open and use AI coding assistants, mainly Claude (Anthropic), to draft, review and explain code. I design, test and decide every change myself. This is stated openly.
 <!-- shared:end -->

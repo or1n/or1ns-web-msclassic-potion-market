@@ -56,6 +56,7 @@ const median = (xs) => {
  * counts(ref, item) decides which items take part (the page's sales filter), so the history matches the ranking.
  * -> { series: [{ key, name, points: [{ t, y, note }] }], rows: [{ ref, first, last, change, points }] }
  */
+/** @param {any} reference @param {any[]} snapshots @param {any} group @param {(ref: any, it: any) => boolean} [counts] */
 export function groupTrend(reference, snapshots, group, counts = () => true) {
   const types = group === "all" ? ["HP", "MP"] : [group];
   const refs = reference.filter((r) => types.includes(r.effect?.type));

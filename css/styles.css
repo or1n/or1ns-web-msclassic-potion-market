@@ -15,8 +15,8 @@ html[data-cursor] :is(.rank-item, .eye-btn, .gh-link, .seg__btn) { cursor: var(-
 .filters-bar { margin-top: var(--space-3); }
 
 /* HP and MP segments keep their own colour */
-.seg__btn.seg-hp:is(.is-active, [aria-pressed="true"]) { background: var(--hp); color: #fff; }
-.seg__btn.seg-mp:is(.is-active, [aria-pressed="true"]) { background: var(--mp); color: #fff; }
+.seg__btn.seg-hp:is(.is-active, [aria-pressed="true"]) { background: var(--hp); color: var(--ms-head-ink); }
+.seg__btn.seg-mp:is(.is-active, [aria-pressed="true"]) { background: var(--mp); color: var(--ms-head-ink); }
 
 /* Best cards */
 .cards { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); margin: var(--space-3) 0; }

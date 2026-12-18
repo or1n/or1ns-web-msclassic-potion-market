@@ -1,11 +1,38 @@
 # MSClassic Potion Market (or1ns-web-msclassic-potion-market)
 
+**Archived: potion prices per HP and MP (discontinued December 2026)**
+
 > **ARCHIVED, DISCONTINUED (December 2026).** This was a small test project I built for my own coding and learning. I no longer use it and it is not developed or
 > maintained any more. It is no longer part of the MSClassic suite: the hub does not serve it. The code stays here, read only, as a record of what I tried and learned.
 
 <!-- shared:begin -->
 > **How this is made.** I'm a software developer (or1n). I build and learn in the open and use AI coding assistants, mainly Claude (Anthropic), to draft, review and explain code. I design, test and decide every change myself. This is stated openly.
 <!-- shared:end -->
+
+<!-- showcase:begin -->
+
+![Public after history clean-up](https://img.shields.io/badge/Public%20after-history%20clean--up-8b949e?style=for-the-badge&logo=github)
+
+**MSClassic:** Hub (Wiki) (public after history clean-up) · [Sin Builder](https://github.com/or1n/or1ns-web-msclassic-sin-builder) · [Scroll Lab](https://github.com/or1n/or1ns-web-msclassic-scroll-lab) · [Market](https://github.com/or1n/or1ns-web-msclassic-market) · NX Portfolio (public after history clean-up) · [Chrome extension](https://github.com/or1n/or1ns-web-msclassic-market-chromium-extension) · [Tray](https://github.com/or1n/or1ns-web-msclassic-tray)  
+**Personal:** [Planner](https://github.com/or1n/or1ns-web-personal-planner) · Resume Builder (public after history clean-up) · [Invoices](https://github.com/or1n/or1ns-web-personal-invoices) · [Expense Splitter](https://github.com/or1n/or1ns-web-personal-splitter) · [App Inventory](https://github.com/or1n/or1ns-web-personal-app-inventory) · [Tray](https://github.com/or1n/or1ns-web-personal-tray)  
+**Monoframe:** [Monoframe site](https://github.com/or1n/or1ns-web-monoframe)  
+**Shared base:** Shared UI/UX library (public after history clean-up)
+
+**Theme.** The pixel-art MapleStory style, used only by the MapleStory Classic web apps, MWatch and the Chrome extension. It has a pixel loading bar with percent and time left.
+
+
+### Screenshots
+
+| Screenshot (planned) | File | What it shows |
+| --- | --- | --- |
+| 01-hero | `docs/screenshots/01-hero.png` | Last state before archiving |
+
+Dark theme, transparent PNG, one isolated element, rounded corners, tight crop; one light-theme shot per repo.
+<!-- screenshot slot: uncomment when the files exist
+![01-hero.png](docs/screenshots/01-hero.png)
+-->
+
+<!-- showcase:end -->
 
 <!-- credits:begin -->
 ## Thanks and credits
@@ -26,11 +53,11 @@ Part of [or1n's web apps](https://github.com/or1n/or1ns-web-apps) · repo `or1ns
 
 ## Run
 
-Served by the MSClassic hub: `Start Pot Checker.cmd` (starts the hub), then open http://127.0.0.1:8770/potions/
+Archived: the hub no longer serves it. To look at it, run `node server.mjs` here or `Start Potion Market.cmd`.
 
 ## Built with
 
-Node.js server, vanilla JavaScript on the shared UI.
+Plain Node server (`server.mjs`) and vanilla JavaScript modules (`js/calc.js` holds the cost-per-HP/MP maths, `csv.js` the import, `chart.js` and `trends.js` the history views). Test: `npm test` runs `tests/calc.test.mjs`. Local only, no secrets.
 
 ## Related repos
 
@@ -42,7 +69,7 @@ Node.js server, vanilla JavaScript on the shared UI.
 
 ## Data and privacy
 
-This repo holds methods (code, algorithms, parsers, tests). Personal data (saved profiles, holdings, databases, raw captures of other sites) stays on the PC and is never committed.
+This repo holds methods (code, algorithms, parsers, tests). Personal data (saved profiles, holdings, databases, downloaded copies of other sites) stays on the PC and is never committed.
 
 ## Saving changes
 

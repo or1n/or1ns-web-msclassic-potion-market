@@ -13,3 +13,7 @@ data/scripts/
 data/logs/
 data/history.json
 *.tmp
+
+# Game art stays local; icons come from the hub
+assets/icons/
+assets/cursor/

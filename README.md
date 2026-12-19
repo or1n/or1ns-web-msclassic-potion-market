@@ -18,19 +18,12 @@
 **Monoframe:** [Monoframe site](https://github.com/or1n/or1ns-web-monoframe)  
 **Shared base:** [Shared UI/UX library](https://github.com/or1n/or1ns-web-shared)
 
-**Theme.** The pixel-art MapleStory style, used only by the MapleStory Classic web apps, MWatch and the Chrome extension. It has a pixel loading bar with percent and time left.
+**Theme.** The pixel-art MapleStory style, used only by the MapleStory Classic web apps, MWatch and the Chrome extension. It shows a round loader with percent and time left.
 
 
 ### Screenshots
 
-| Screenshot (planned) | File | What it shows |
-| --- | --- | --- |
-| 01-hero | `docs/screenshots/01-hero.png` | Last state before archiving |
-
-Dark theme, transparent PNG, one isolated element, rounded corners, tight crop; one light-theme shot per repo.
-<!-- screenshot slot: uncomment when the files exist
-![01-hero.png](docs/screenshots/01-hero.png)
--->
+This app is archived and no longer served, so it has no current screenshots. Run it locally (see Run) to see it.
 
 <!-- showcase:end -->
 
@@ -45,6 +38,12 @@ Open source, and no credit is taken for any dataset. Only what the game client d
 > Price checker for potions and food: meso per HP and per MP, so you can see the cheapest way to recover.
 
 Part of [or1n's web apps](https://github.com/or1n/or1ns-web-apps) · repo `or1ns-web-msclassic-potion-market` · app
+
+## Features
+
+- **Cost per HP and MP.** Imports the market CSV and ranks potions and food by what one point of HP or MP costs.
+- **Live prices.** Uses the hub's prices when the hub is running, and the CSV when it is not.
+- **Archived.** Kept as a record; the hub no longer serves it.
 
 ## What it does
 
